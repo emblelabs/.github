@@ -21,6 +21,12 @@ Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.
 
 We used Qwen3-0.6B with LangGraph and scripted approvals. The first 16 fictional emails informed the checks. This notebook evaluates only the 12 follow-ups. The sample measures the final queue in this experiment. It cannot tell you how often a real team would make these errors.
 
+## Would a reviewer have enough information?
+
+We captured the approval step for all 12 follow-ups. Six paused for review, but the action and employee ID produced only two distinct prompts. With just those two fields, even the best fixed rule in hindsight got only four of six right. The original messages were still in the workflow when it paused.
+
+[Read the decision table](profile/approval-context.ipynb) · [Inspect the replay script](profile/replay_approval.py)
+
 ## Test the next system too
 
 For F03, a correct draft was only the beginning. We passed it to a local Gitea project, simulated a lost confirmation and retried. Looking only for open tickets duplicated a closed one. A search including closed tickets fixed that case but still allowed two workers to race.

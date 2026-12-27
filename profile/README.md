@@ -43,6 +43,12 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 
 </details>
 
+### What could the reviewer see?
+
+The new hire who needed a pass and the employee who only needed a parking map produced the same approval message. We checked the six requests that paused for review. The action and employee ID alone left only two distinct messages. The original email was still available for all six.
+
+[Compare the two requests and replay the approval step](https://github.com/emblelabs/.github/blob/main/profile/approval-context.ipynb)
+
 ### What happened after approval?
 
 We sent the approved draft from email F03 to a local Gitea issue tracker. A retry that checked only open tickets created a second ticket after someone closed the first. Searching closed tickets too caught it. Two workers could still duplicate the request when both read the empty queue before writing.
@@ -52,6 +58,12 @@ We sent the approved draft from email F03 to a local Gitea issue tracker. A retr
 ### Evaluating a booking workflow?
 
 Ask two people to request the same slot, then have one retry after a timeout. [Take a fillable two-page checklist to the demo](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf). It includes space to record which appointments and messages each person sees.
+
+### How many support requests need human review?
+
+In a separate test on 3,080 public BANKING77 requests, a linear classifier sent 371 for review. Raising the target from 95% to 98% added 313 reviews. Of those, 243 assignments already matched the original label.
+
+[Inspect all 77 queues and reproduce both routing methods](https://github.com/emblelabs/support-ticket-routing)
 
 ### Research on GP phone access in England
 
