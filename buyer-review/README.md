@@ -6,6 +6,8 @@
 
 Two projects used IBM software. In [one of them](https://www.ibm.com/case-studies/iguazu-wxo), two people at IGUAZU built the agents themselves. In [the other](https://www.ibm.com/case-studies/starlink), StarLink worked with IBM Build Engineering. If you need someone to implement your workflow, the second example answers a question the first leaves open.
 
+[See how Emble Labs scores on its own worksheet](emble-labs.md). We use our own integration to book calls. That makes us the user as well as the builder. This example is separate from the 19 sources above.
+
 **Need a task for your shortlist?** [Download the supplier brief and evaluator sheet](rfp/README.md). Ask each team to cancel one of two visits and show which reminder will go out.
 
 ## Use the worksheet

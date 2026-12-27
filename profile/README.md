@@ -3,7 +3,7 @@
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
 
 * **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeats in this batch test. [Try a later retry](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb) after two other requests.
-* **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). Use the worksheet to separate customer projects, internal builds and forecasts.
+* **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). We also [scored our own booking integration](https://github.com/emblelabs/.github/blob/main/buyer-review/emble-labs.md). See which parts Google runs and what we tested ourselves.
 * **Writing an RFP?** [Give suppliers the same two service visits](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/README.md). [Swap which visit gets cancelled](https://github.com/emblelabs/.github/blob/main/skills/ai-agent-supplier-test/SKILL.md) to catch a workflow that always cancels the later one.
 * **Connecting an ERP?** [Check six Odoo receipt histories](https://github.com/emblelabs/odoo-receipt-replay). Five purchase orders showed all twelve cartons received. Only one closed on the right delivery.
 * **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
