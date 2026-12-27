@@ -1,0 +1,30 @@
+# Emble Labs · Evaluating enterprise AI agents
+
+**Would you hire a team whose AI agent got eight of twelve requests right?** We got that result three ways. One rule opened three unwanted tickets. Another missed three valid requests. The third declined every draft.
+
+[Open the worked example](profile/enterprise-agent-costs.ipynb) · [Try different limits in Colab](https://colab.research.google.com/github/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb) · [Print the vendor demo checklist](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf)
+
+## Two emails that look similar
+
+Both messages mention a building pass and the North office. Only one asks for a pass.
+
+* **F09.** The sender corrected South to North. The extra check blocked a valid request.
+* **F11.** The sender asked to change a booklet’s delivery address. The old instructions quoted in the email were about a building pass. The agent drafted a pass request and both approval rules let it through.
+
+Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. For your own evaluation, define the expected records first. Hold some requests back until the provider has finished tuning the checks.
+
+## Run the comparison
+
+1. Open the notebook above. It includes the exact follow-up rows from the [source CSV](https://emblelabs.com/assets/research/langgraph-inbox/results.csv) and works with standard Python 3. The saved results are readable without running code.
+2. Set the minimum number of useful tickets and the maximum number of unwanted tickets. Change the two error weights if you have evidence that one mistake costs more.
+3. Run all cells. A low cost can still fail a required limit. Ask what happens to requests held for review and how long the sender waits.
+
+We used Qwen3-0.6B with LangGraph and scripted approvals. The first 16 fictional emails informed the checks. This notebook evaluates only the 12 follow-ups. The sample measures the final queue in this experiment. It cannot tell you how often a real team would make these errors.
+
+## Test the next system too
+
+For F03, a correct draft was only the beginning. We passed it to a local Gitea project, simulated a lost confirmation and retried. Looking only for open tickets duplicated a closed one. A search including closed tickets fixed that case but still allowed two workers to race.
+
+[Replay five tracker cases](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#gitea-retry) · [Compare providers on seven approval tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
+
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents and workflows for teams that need to connect existing systems. We ran these tests ourselves. The results describe our experiments and carry no customer endorsement.

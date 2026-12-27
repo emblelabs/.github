@@ -18,7 +18,7 @@ We used 16 synthetic emails to refine the checks, then tried 12 new ones. Four n
 
 ### Would any of these rules pass your test?
 
-Suppose you need at least two valid tickets and will tolerate one unwanted ticket. All three rules fail. Lower the minimum to one valid ticket and only the extra checks pass. Counting the cost of errors alone would never put that rule in first place on its own for these 12 emails.
+Suppose you need at least two valid tickets and will tolerate one unwanted ticket. All three rules fail. Lower the minimum to one valid ticket and only the extra checks pass. If you score only the cost of the two errors, the extra checks can tie for first but never win outright on these 12 emails.
 
 [Try your own limits in Colab](https://colab.research.google.com/github/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb) · [Read the analysis on GitHub](https://github.com/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb)
 
@@ -48,6 +48,10 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 We sent the approved draft from email F03 to a local Gitea issue tracker. A retry that checked only open tickets created a second ticket after someone closed the first. Searching closed tickets too caught it. Two workers could still duplicate the request when both read the empty queue before writing.
 
 [Inspect all five Gitea tests and replay them locally](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#gitea-retry)
+
+### Evaluating a booking workflow?
+
+Ask two people to request the same slot, then have one retry after a timeout. [Take a fillable two-page checklist to the demo](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf). It includes space to record which appointments and messages each person sees.
 
 ### Research on GP phone access in England
 
