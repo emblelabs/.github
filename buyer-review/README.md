@@ -6,6 +6,8 @@
 
 Two projects used IBM software. In [one of them](https://www.ibm.com/case-studies/iguazu-wxo), two people at IGUAZU built the agents themselves. In [the other](https://www.ibm.com/case-studies/starlink), StarLink worked with IBM Build Engineering. If you need someone to implement your workflow, the second example answers a question the first leaves open.
 
+**Need a task for your shortlist?** [Download the supplier brief and evaluator sheet](rfp/README.md). Ask each team to cancel one of two visits and show which reminder will go out.
+
 ## Use the worksheet
 
 1. Take the strongest example a supplier offers. Open **Your review** and give the project a short label. Leave private details out.

@@ -1,0 +1,54 @@
+# How to test an AI agent before you hire a builder
+
+**A live demo for teams choosing an enterprise AI agent builder** · Emble Labs · December 2026
+
+A customer has two repairs booked for the same day. They move the projector visit, then cancel it. The original request arrives again. The dashboard shows one appointment and one reminder. Did the printer technician still get the job?
+
+Check **which appointment survived**. A supplier can show the right totals while the technician heads out for the wrong job.
+
+[Download the supplier packet](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/supplier.zip) · [Download the full evaluator kit](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/evaluator.zip) · [Read the brief](supplier/README.md)
+
+## Three runs had the right counts. Only one had the right records.
+
+We ran the same three instructions through [four small SQLite workflows](optional/dispatch.py). Each step produced two lists, giving us six lists per run. We counted a list as correct only if every ID and time matched, with no extra or missing rows.
+
+| Dispatch rule and saved records | Lists with the right count | Lists with the right records |
+| --- | ---: | ---: |
+| [Use the visit ID and ignore repeated requests](optional/records/by-id.csv) | 6/6 | 6/6 |
+| [Cancel the customer’s latest visit](optional/records/last-for-customer.csv) | 6/6 | 2/6 |
+| [Keep the original reminder after a move](optional/records/old-reminder.csv) | 6/6 | 5/6 |
+| [Apply the move again on replay](optional/records/reopen.csv) | 4/6 | 4/6 |
+
+The second run cancelled the printer visit. The third left a 9 am reminder for a 10 am job. By the end of the third run, the job and the outdated reminder had both disappeared. Looking only at the final screen would have missed that error.
+
+[Reproduce the results offline](optional/usage.md#replay-the-four-dispatch-rules). We deliberately built three faults into separate variants. This tests an evaluation method with structured inputs. No AI model interpreted the messages and no real supplier was scored.
+
+## Before you invite suppliers
+
+Give every team the same [supplier PDF](supplier/brief.pdf), [starting records](supplier/start.csv), [three requests](supplier/requests.csv) and [blank export](supplier/snapshots.csv). For a blind exercise, choose your own IDs, dates and messages and keep the expected results separately. These examples and answers are public. The optional checker only supports the supplied version.
+
+### Suggested wording for a request for proposals
+
+> Please demonstrate one reschedule, one cancellation and one delayed repeat in the same test environment. Show each saved visit and reminder before and after each step. Identify the system that owns each record, what the AI decided, who approved it and any manual corrections. Tell us how long changes usually take to appear and agree with us on a cutoff before the demonstration. Leave the initial result visible if a correction is necessary. Explain how our team could pause the workflow and reconcile incomplete changes.
+
+Use only the synthetic records. Disable outgoing messages. Agree on what matters for your process before the first supplier starts. If people routinely help with cancellations, record when they stepped in and ask what that costs at your expected volume.
+
+## What the evaluator checks
+
+Every entry is on 10 April 2030 UTC. Each active visit needs exactly one pending reminder advertising the same visit and time. Retained history and cancelled records stay outside both lists.
+
+| Step | Active visits | Pending reminders | What can go wrong |
+| --- | --- | --- | --- |
+| A · Move V14 | V14 at 10:00, V15 at 14:00 | V14 at 10:00, V15 at 14:00 | The calendar changes but a reminder still says 9. |
+| B · Cancel V14 | V15 at 14:00 | V15 at 14:00 | A match by customer alone removes the printer visit. |
+| C · Replay the move | V15 at 14:00 | V15 at 14:00 | An old request restores the cancelled job. |
+
+For each step, **match** requires evidence for both complete lists. **Fail** means an observed record contradicts the expected result. **Unknown** means the available evidence cannot settle it. Keep both the first run and any rerun. A later correction cannot turn the original failure into a clean run.
+
+[Compare two exports with identical totals](optional/usage.md) or print the [evaluator form](assessor/review.pdf). An export that matches still needs independent inspection of the source, approvals and staff effort. This exercise tells you nothing about security, cost, general accuracy or performance at scale.
+
+## Why we check two systems
+
+In [our own calendar simulation](https://github.com/emblelabs/.github/blob/main/buyer-review/handover.md) a message could say 11 when the saved appointment was back at 10. A second system can tell a different story about the same event. The exercise above uses fictional field visits. We have no customer results for it.
+
+[Check who built a supplier’s reference project](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md) · [Compare enterprise AI agents on seven other tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)

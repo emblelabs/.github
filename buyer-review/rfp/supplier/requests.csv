@@ -1,0 +1,4 @@
+step,request_id,customer_id,visit_id,action,appointment_utc,message
+A,M21,C8,V14,move,2030-04-10T10:00Z,Please push the projector visit back one hour to 10 am. The printer visit still works for us.
+B,C22,C8,V14,cancel,,We fixed the projector. Please cancel that visit and keep the printer appointment.
+C,M21,C8,V14,move,2030-04-10T10:00Z,Please push the projector visit back one hour to 10 am. The printer visit still works for us.

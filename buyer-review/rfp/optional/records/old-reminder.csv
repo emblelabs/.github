@@ -1,0 +1,9 @@
+step,type,visit_id,appointment_utc
+A,visit,V14,2030-04-10T10:00Z
+A,visit,V15,2030-04-10T14:00Z
+A,reminder,V14,2030-04-10T09:00Z
+A,reminder,V15,2030-04-10T14:00Z
+B,visit,V15,2030-04-10T14:00Z
+B,reminder,V15,2030-04-10T14:00Z
+C,visit,V15,2030-04-10T14:00Z
+C,reminder,V15,2030-04-10T14:00Z

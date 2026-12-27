@@ -1,5 +1,7 @@
 # Emble Labs · Evaluating enterprise AI agents
 
+**Comparing suppliers?** [Run one field service demo with every team](buyer-review/rfp/README.md). Three of our four workflows returned all six counts correctly. Only one saved the correct visits and reminders every time.
+
 **Would you hire a team whose AI agent got eight of twelve requests right?** We got that result three ways. One rule opened three unwanted tickets. Another missed three valid requests. The third declined every draft.
 
 [Open the worked example](profile/enterprise-agent-costs.ipynb) · [Try different limits in Colab](https://colab.research.google.com/github/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb) · [Print the vendor demo checklist](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf)
