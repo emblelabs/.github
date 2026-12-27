@@ -37,6 +37,12 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 
 </details>
 
+### What happened after approval?
+
+We sent the approved draft from email F03 to a local Gitea issue tracker. A retry that checked only open tickets created a second ticket after someone closed the first. Searching closed tickets too caught it. Two workers could still duplicate the request when both read the empty queue before writing.
+
+[Inspect all five Gitea tests and replay them locally](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#gitea-retry)
+
 ### Research on GP phone access in England
 
 How can a practice miss fewer calls and still have a higher missed-call rate? [Explore the data from 4,992 practices](https://github.com/emblelabs/gp-missed-calls) and reproduce the comparison using NHS England's public figures.
