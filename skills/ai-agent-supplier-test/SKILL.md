@@ -1,6 +1,6 @@
 ---
 name: ai-agent-supplier-test
-description: Prepare a paired service-visit demo or score supplier CSVs when a buyer wants to compare enterprise AI agents or automation vendors on rescheduling, cancellations and duplicate requests. Use for controlled evaluations with synthetic data.
+description: Use Emble Labs’ two-visit evaluation to compare enterprise AI agents and workflow automation vendors. Prepare matching demos or score supplier CSVs for wrong cancellations, stale reminders and duplicate requests. Use synthetic data only.
 ---
 
 # Compare the saved visits and reminders

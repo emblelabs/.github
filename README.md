@@ -2,7 +2,15 @@
 
 **Comparing suppliers?** [Run one field service demo with every team](buyer-review/rfp/README.md). Three of our four workflows returned all six counts correctly. Only one saved the correct visits and reminders every time.
 
-**Would the demo still work if you cancelled the other appointment?** [Create two matched trials with the AI Agent Supplier Test](skills/ai-agent-supplier-test/SKILL.md). [See which workflow passed one trial and failed the other](buyer-review/rfp/optional/paired.md).
+### AI Agent Supplier Test
+
+**Would the demo still work if you cancelled the other appointment?** A workflow that always cancelled the later visit passed all six checks in one demo and only two in the other. [Read the paired results](buyer-review/rfp/optional/paired.md).
+
+[Open the skill instructions](skills/ai-agent-supplier-test/SKILL.md) · [Run with Python instead](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) · [Inspect the scoring code](skills/ai-agent-supplier-test/scripts/trial.py)
+
+If you have the skill installed, try asking it to “Prepare the same two fictional service visits for both suppliers. Give me the supplier ZIP and keep the answer key separate.” No calendar connection is needed.
+
+### Email and approval tests
 
 **Would you hire a team whose AI agent got eight of twelve requests right?** We got that result three ways. One rule opened three unwanted tickets. Another missed three valid requests. The third declined every draft.
 
