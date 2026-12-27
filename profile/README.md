@@ -57,7 +57,7 @@ We sent the approved draft from email F03 to a local Gitea issue tracker. A retr
 
 ### What if the same employee sends two different requests?
 
-[Run the n8n example](https://github.com/emblelabs/.github/tree/main/n8n). A rule that kept one message per employee dropped valid requests. We changed the delivery order three ways to see which ones survived.
+[Run the n8n example](https://github.com/emblelabs/.github/blob/main/n8n/README.md). A rule that kept one message per employee dropped valid requests. We changed the delivery order three ways to see which ones survived.
 
 ### Evaluating a booking workflow?
 
@@ -68,6 +68,8 @@ Ask two people to request the same slot, then have one retry after a timeout. [T
 In a separate test on 3,080 public BANKING77 requests, a linear classifier sent 371 for review. Raising the target from 95% to 98% added 313 reviews. Of those, 243 assignments already matched the original label.
 
 [Inspect all 77 queues and reproduce both routing methods](https://github.com/emblelabs/support-ticket-routing)
+
+We tried two ways of picking 600 requests for review. Checking disagreements between the models left 122 automatic mismatches. Checking the narrowest gaps between the classifier’s top two choices left 49. One lost-card request still went to the top-up queue. [Inspect ticket 477 and the five categories that got worse](https://github.com/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb).
 
 ### Research on GP phone access in England
 

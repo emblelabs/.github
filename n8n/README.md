@@ -4,7 +4,7 @@ Two emails mention E-101. F02 names two possible recipients for a building pass.
 
 Emble Labs replayed the six follow-up emails that reached the approval step in its [fictional inbox study](https://emblelabs.com/enterprise-ai-agents#inbox-test). We added an identical second delivery of F03. Each case ID stands in for a message ID.
 
-[Download the inactive workflow](https://github.com/emblelabs/.github/raw/refs/heads/main/n8n/draft-replay.json) · [Inspect each delivery order](results.json) · [Compare two providers on the same requests](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
+[Download the inactive workflow](https://github.com/emblelabs/.github/raw/refs/heads/main/n8n/draft-replay.json) · [Read the workflow JSON](draft-replay.json) · [Inspect each delivery order](results.json) · [Compare two providers on the same requests](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
 ## Try it
 

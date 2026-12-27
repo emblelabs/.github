@@ -31,7 +31,7 @@ We captured the approval step for all 12 follow-ups. Six paused for review, but 
 
 We delivered six drafts and repeated F03. Keeping the first message for each employee dropped two valid drafts, including F03. Keeping one copy of each message removed the repeat and preserved the six drafts. Three still needed a different decision.
 
-[Run the n8n workflow](n8n) · [Compare three delivery orders](n8n/results.json)
+[Run the n8n workflow](n8n/README.md) · [Compare three delivery orders](n8n/results.json)
 
 ## Test the next system too
 
