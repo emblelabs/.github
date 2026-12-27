@@ -13,6 +13,8 @@ Both messages mention a building pass and the North office. Only one asks for a 
 
 Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. For your own evaluation, define the expected records first. Hold some requests back until the provider has finished tuning the checks.
 
+[Check a supplier’s case study](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md) before you score the demo. The worksheet covers the roles and results behind 19 links from two AI shortlists.
+
 ## Run the comparison
 
 1. Open the notebook above. It includes the exact follow-up rows from the [source CSV](https://emblelabs.com/assets/research/langgraph-inbox/results.csv) and works with standard Python 3. The saved results are readable without running code.

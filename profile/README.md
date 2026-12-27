@@ -2,7 +2,8 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
 
-* **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeat messages when they kept a history across runs.
+* **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeats in this batch test. [Try a later retry](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb) after two other requests.
+* **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). Use the worksheet to separate customer projects, internal builds and forecasts.
 * **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
 
 ## Three ways to score 8 out of 12 on an AI agent test
