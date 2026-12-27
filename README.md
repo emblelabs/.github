@@ -11,6 +11,8 @@ Both messages mention a building pass and the North office. Only one asks for a 
 * **F09.** The sender corrected South to North. The extra check blocked a valid request.
 * **F11.** The sender asked to change a booklet’s delivery address. The old instructions quoted in the email were about a building pass. The agent drafted a pass request and both approval rules let it through.
 
+[Compare two workflows](https://github.com/emblelabs/ai-agent-email-evaluation) or [open F09 in the browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#F09). The draft named the right person. Only one rule let the ticket through.
+
 Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. For your own evaluation, define the expected records first. Hold some requests back until the provider has finished tuning the checks.
 
 [Check a supplier’s case study](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md) before you score the demo. The worksheet covers the roles and results behind 19 links from two AI shortlists.

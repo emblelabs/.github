@@ -22,6 +22,8 @@ We used 16 synthetic emails to refine the checks, then tried 12 new ones. Four n
 
 **Ask a provider to show what the agent missed as well as what it did wrong.** Declining everything earned the same score as either approval rule. The last column only checks the ticket record. It doesn’t tell you whether the agent asked a useful follow-up question.
 
+[Try two providers on the same 28 emails](https://github.com/emblelabs/ai-agent-email-evaluation). Give each team the blank packet and compare its proposals against the saved records. You can run the comparison offline.
+
 [Read the emails and inspect the LangGraph run](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) · [Get the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) · [Compare two providers on seven tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
 ### Would any of these rules pass your test?
