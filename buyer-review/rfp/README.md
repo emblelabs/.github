@@ -8,6 +8,8 @@ Check **which appointment survived**. A supplier can show the right totals while
 
 [Download the supplier packet](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/supplier.zip) · [Download the full evaluator kit](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/evaluator.zip) · [Read the brief](supplier/README.md)
 
+**Preparing a written RFP?** Use the [editable supplier brief](template/README.md) and [worked buyer review](template/review.md). This two-run exercise uses a fresh pair of July appointments. Start each run from the records in the brief. The ZIP files above use a separate example.
+
 ## What if you cancel the other visit?
 
 A workflow that always cancels the later visit passed all six checks in one demo. When we asked it to cancel the earlier visit it passed only two. [See the side-by-side results](optional/paired.md).

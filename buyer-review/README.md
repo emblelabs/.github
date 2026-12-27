@@ -2,6 +2,8 @@
 
 **A worksheet for evaluating enterprise AI agent providers** · Emble Labs · December 27, 2026
 
+Already have a shortlist? [Send the same RFP to each team](rfp/template/README.md) and [check each reply](rfp/template/review.md).
+
 [Download the Excel worksheet](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/enterprise-ai-vendor-evidence.xlsx) · [View all 19 records](https://github.com/emblelabs/.github/blob/main/buyer-review/source-review.csv)
 
 Two projects used IBM software. In [one of them](https://www.ibm.com/case-studies/iguazu-wxo), two people at IGUAZU built the agents themselves. In [the other](https://www.ibm.com/case-studies/starlink), StarLink worked with IBM Build Engineering. If you need someone to implement your workflow, the second example answers a question the first leaves open.
