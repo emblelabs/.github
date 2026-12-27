@@ -63,7 +63,7 @@ def describe(rows):
     return ' | '.join(f'{key} {time}' for key, time in rows) or 'EMPTY'
 
 
-def one_pair(root, seed):
+def one_pair(root, seed, variants=dispatch.RULES):
     packet = root / 'exercise'
     run_tool('prepare', packet, '--seed', str(seed))
     starts = [(packet / 'supplier' / case / 'start.csv').read_bytes() for case in CASES]
@@ -74,7 +74,7 @@ def one_pair(root, seed):
         folder = packet / 'supplier' / case
         position, reference = oracle(folder)
         positions.append(position)
-        for rule in dispatch.RULES:
+        for rule in variants:
             # Change only the input directory. Each run opens a fresh SQLite database.
             with patch.object(dispatch, 'FILES', folder):
                 rows = dispatch.run(rule)
@@ -93,7 +93,7 @@ def one_pair(root, seed):
                     reports.append([seed, case, position, rule, step, kind, describe(wanted),
                                     describe(actual), int(len(actual) == len(wanted)), verdict])
     require(sorted(positions) == ['earlier', 'later'], 'Missing counterpart')
-    for rules in (dispatch.RULES, dispatch.RULES[::-1]):
+    for rules in (variants, variants[::-1]):
         output = run_tool('score', packet, *(root / rule for rule in rules))
         checks = {}
         names = {str(i): rule for i, rule in enumerate(rules, 1)}

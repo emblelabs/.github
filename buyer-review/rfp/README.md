@@ -12,6 +12,8 @@ Check **which appointment survived**. A supplier can show the right totals while
 
 A workflow that always cancels the later visit passed all six checks in one demo. When we asked it to cancel the earlier visit it passed only two. [See the side-by-side results](optional/paired.md).
 
+[Choose which records to inspect](optional/which-records.ipynb). Four pairs caught all three original problems. [See what those same pairs missed](optional/cutoff.md) when the cancelled job still had a reminder.
+
 For a fresh comparison, use the [AI Agent Supplier Test skill](../../skills/ai-agent-supplier-test/SKILL.md) or run [the same script](../../skills/ai-agent-supplier-test/scripts/trial.py) from the repository root with Python 3.10 or newer. The two commands below are separate steps. Choose unused names for the trial folder and output file.
 
 ```sh

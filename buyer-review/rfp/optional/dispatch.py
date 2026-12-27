@@ -1,4 +1,4 @@
-"""Exercise four deliberate design choices with fictional visits in memory.
+"""Exercise deliberate design choices with fictional visits in memory.
 Python 3.10+, standard library. Writes one CSV to stdout, never sends messages."""
 import csv
 from pathlib import Path
@@ -9,8 +9,11 @@ FILES = Path(__file__).resolve().parents[1] / 'supplier'
 RULES = ('by-id', 'last-for-customer', 'old-reminder', 'reopen')
 
 
+ADDITIONAL_RULES = ('first-for-customer', 'late-cleanup')
+
+
 def run(rule):
-    if rule not in RULES:
+    if rule not in RULES + ADDITIONAL_RULES:
         raise ValueError('Unknown rule')
     db = sqlite3.connect(':memory:')
     try:
@@ -29,6 +32,10 @@ def run(rule):
             for r in csv.DictReader(f):
                 step, event, client, key, action, when = (r[k] for k in ('step','request_id','customer_id','visit_id','action','appointment_utc'))
                 with db:
+                    if rule == 'late-cleanup':
+                        # A scheduled sweep runs before processing the next delivery.
+                        # It runs even if the request itself will be ignored.
+                        db.execute('DELETE FROM reminder WHERE id NOT IN (SELECT id FROM visit)')
                     new = db.execute('INSERT OR IGNORE INTO done VALUES (?)', (event,)).rowcount
                     if new or rule == 'reopen':
                         if action == 'move':
@@ -38,8 +45,11 @@ def run(rule):
                         elif action == 'cancel':
                             if rule == 'last-for-customer':
                                 key, = db.execute('SELECT id FROM visit WHERE client=? ORDER BY appointment DESC, id LIMIT 1', (client,)).fetchone()
+                            elif rule == 'first-for-customer':
+                                key, = db.execute('SELECT id FROM visit WHERE client=? ORDER BY appointment, id LIMIT 1', (client,)).fetchone()
                             db.execute('DELETE FROM visit WHERE id=?', (key,))
-                            db.execute('DELETE FROM reminder WHERE id=?', (key,))
+                            if rule != 'late-cleanup':
+                                db.execute('DELETE FROM reminder WHERE id=?', (key,))
                         else:
                             raise ValueError('Unexpected action')
                 for table in ('visit', 'reminder'):
@@ -51,8 +61,8 @@ def run(rule):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2 or sys.argv[1] not in RULES:
-        sys.exit('Choose one of ' + ', '.join(RULES))
+    if len(sys.argv) != 2 or sys.argv[1] not in RULES + ADDITIONAL_RULES:
+        sys.exit('Choose one of ' + ', '.join(RULES + ADDITIONAL_RULES))
     out = csv.writer(sys.stdout, lineterminator='\n')
     out.writerow(['step','type','visit_id','appointment_utc'])
     out.writerows(run(sys.argv[1]))

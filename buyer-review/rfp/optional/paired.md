@@ -17,6 +17,8 @@ The shortcut got **every count right**. When asked to cancel the earlier job it 
 
 The workflow with the outdated reminder failed only at the first step. By the end, cancellation had removed the evidence of that mistake.
 
+[Try your own combination of checks](which-records.ipynb) · [What changed when we added two more faults?](cutoff.md)
+
 [Check all 48 comparisons](paired.csv) · [Create a fresh pair for a supplier demo](../../../skills/ai-agent-supplier-test/SKILL.md)
 
 ## Reproduce the comparison
