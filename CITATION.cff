@@ -7,7 +7,7 @@ title: "Emble Labs enterprise AI agent evaluation with LangGraph and 28 fictiona
 version: "1"
 date-released: "2026-12-27"
 url: "https://emblelabs.com/enterprise-ai-agents#inbox-test"
-repository-artifact: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"
+repository: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"
 repository-code: "https://github.com/emblelabs/.github"
 abstract: "Scripted approvals applied to AI drafts for 16 initial building pass requests and 12 follow-up cases. The analysis compares the costs of missed and unwanted tickets using only the follow-up cases."
 keywords:
