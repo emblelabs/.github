@@ -4,6 +4,8 @@
 
 [Open the worked example](profile/enterprise-agent-costs.ipynb) · [Try different limits in Colab](https://colab.research.google.com/github/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb) · [Print the vendor demo checklist](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf)
 
+**If a manager approves an old proposal, what happens to work assigned since then?** [Run all 24 approval orders in LangGraph](https://github.com/emblelabs/langgraph-approval-tests). The same repository includes a printable supplier test and separate saved records from our project and booking applications.
+
 ## Two emails that look similar
 
 Both messages mention a building pass and the North office. Only one asks for a pass.

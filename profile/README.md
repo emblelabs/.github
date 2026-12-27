@@ -6,6 +6,14 @@
 * **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). Use the worksheet to separate customer projects, internal builds and forecasts.
 * **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
 
+## What if two managers approve overlapping work?
+
+One supplier wins the job of matching invoice lines. A second manager still has a proposal on screen for the whole project. Can that approval slip through? Can someone else still take the reporting task?
+
+We ran [all 24 approval orders](https://github.com/emblelabs/langgraph-approval-tests) in LangGraph. A check on the entire board left work open in 18 orders after one pass. Checking the tasks covered by each decision let the unrelated work proceed. We also tried the same orders on our own project board and compared all 96 saved states.
+
+[Print the two-page supplier test](https://github.com/emblelabs/langgraph-approval-tests/releases/download/v1.0.0/approval-check.pdf) · [Check the records from two concurrent approvals](https://github.com/emblelabs/langgraph-approval-tests/blob/main/observations/board-race.json)
+
 ## Three ways to score 8 out of 12 on an AI agent test
 
 We tested whether an agent could read an email and decide when to open a building pass ticket.
