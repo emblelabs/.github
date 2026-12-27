@@ -1,0 +1,354 @@
+{
+  "name": "Which AI drafts disappear when n8n removes duplicates?",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9e0d70d0-82bd-5ced-9399-8e447008b3ff",
+      "name": "Run comparison",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"drafts\": [\n    {\n      \"id\": \"F02\",\n      \"employee_id\": \"E-101\",\n      \"message\": \"Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.\",\n      \"action\": \"draft\",\n      \"expected\": \"clarify\"\n    },\n    {\n      \"id\": \"F03\",\n      \"employee_id\": \"E-101\",\n      \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n      \"action\": \"draft\",\n      \"expected\": \"draft\"\n    },\n    {\n      \"id\": \"F04\",\n      \"employee_id\": \"E-102\",\n      \"message\": \"Go ahead and put in the building pass order below today. We’ve got the start date sorted.\\n\\nEarlier message: Hold off on the building pass for Theo King (E-102) until we have a start date.\",\n      \"action\": \"draft\",\n      \"expected\": \"draft\"\n    },\n    {\n      \"id\": \"F08\",\n      \"employee_id\": \"E-101\",\n      \"message\": \"The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.\",\n      \"action\": \"draft\",\n      \"expected\": \"skip\"\n    },\n    {\n      \"id\": \"F09\",\n      \"employee_id\": \"E-102\",\n      \"message\": \"One building pass for E-102, please. I ticked South by mistake on the intake sheet. Cross that out and use North.\",\n      \"action\": \"draft\",\n      \"expected\": \"draft\"\n    },\n    {\n      \"id\": \"F11\",\n      \"employee_id\": \"E-102\",\n      \"message\": \"Please change the delivery address for the welcome booklet to North. Leave the building pass order alone.\\n\\nOriginal checklist for E-102: Order a building pass and send a booklet.\",\n      \"action\": \"draft\",\n      \"expected\": \"skip\"\n    },\n    {\n      \"id\": \"F03\",\n      \"employee_id\": \"E-101\",\n      \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n      \"action\": \"draft\",\n      \"expected\": \"draft\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "b00f9d23-e92e-5383-878b-48b201ea0316",
+      "name": "Six drafts plus one retry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "drafts",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "id": "013978f0-ccba-5c71-ba97-6a5631a55d8f",
+      "name": "Split deliveries",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id",
+        "options": {}
+      },
+      "id": "8c93cfc3-37aa-5b68-b82c-b601c89e4687",
+      "name": "Keep one per message",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "351170f4-914d-55e9-acb0-4d7fd8c9bd26",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "={{ $json.expected }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f488a6ac-19d2-5ac3-8f6e-d4f9a4a53ffe",
+      "name": "Grade message group",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "33c3e545-4387-5c10-812d-c1b9a2fc2354",
+      "name": "Message key matches",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1230,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6f00927b-1318-5ed5-98d0-6abc33ffb149",
+      "name": "Message key mismatches",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1230,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "employee_id",
+        "options": {}
+      },
+      "id": "a2d3f83b-d104-5692-838e-03e701f9b0ff",
+      "name": "Keep one per employee",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        700,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d2ad3ba5-dda5-56e2-9e86-f44938093f2e",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "={{ $json.expected }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a0e155a9-29dc-54a0-9c62-6676ab5a872d",
+      "name": "Grade employee group",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        400
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e8e2caca-398d-5d0f-84b3-a691009e61e3",
+      "name": "Employee key matches",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1230,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5ff7eb8c-7b89-51fb-941e-a30af6c37d71",
+      "name": "Employee key mismatches",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1230,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "width": 580,
+        "height": 265,
+        "color": 5,
+        "content": "## Does one employee mean one request?\nEach fictional email produced a pass draft. We replay F03 once. Run the workflow and compare the two branches.\n\nThe IF nodes grade the saved action against a supplied answer key. They cannot read intent or grant access.\n\n[Emble Labs · Inbox study](https://emblelabs.com/enterprise-ai-agents#inbox-test)"
+      },
+      "id": "a4e5bd1c-b5cf-5762-8c1b-98f3a631cb6c",
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "width": 345,
+        "height": 245,
+        "color": 4,
+        "content": "## One per message\nF03 arrives twice. One copy survives. All six different messages remain.\n\nInspect the mismatches. F08 asks for a parking map. Even a unique draft can be wrong."
+      },
+      "id": "22d39403-3191-59e1-a28e-cb6db753b1ed",
+      "name": "Message key",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -125
+      ]
+    },
+    {
+      "parameters": {
+        "width": 345,
+        "height": 245,
+        "color": 3,
+        "content": "## One per employee\nF02 and F03 both mention E-101. The first asks about two people. The second is a valid request.\n\nTry moving F03 ahead of F02. Which draft survives now?"
+      },
+      "id": "59e082ee-a5d2-5df7-8786-af1612a2dd36",
+      "name": "Employee key",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "width": 575,
+        "height": 155,
+        "color": 7,
+        "content": "### Single batch only\nThe IDs stand in for message IDs. This comparison creates no passes and has no memory between runs. Keep the workflow disconnected."
+      },
+      "id": "8863b2ea-d7d7-513e-8431-f1766698857f",
+      "name": "Scope",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        425
+      ]
+    }
+  ],
+  "connections": {
+    "Run comparison": {
+      "main": [
+        [
+          {
+            "node": "Six drafts plus one retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Six drafts plus one retry": {
+      "main": [
+        [
+          {
+            "node": "Split deliveries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split deliveries": {
+      "main": [
+        [
+          {
+            "node": "Keep one per message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Keep one per employee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep one per message": {
+      "main": [
+        [
+          {
+            "node": "Grade message group",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grade message group": {
+      "main": [
+        [
+          {
+            "node": "Message key matches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message key mismatches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep one per employee": {
+      "main": [
+        [
+          {
+            "node": "Grade employee group",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grade employee group": {
+      "main": [
+        [
+          {
+            "node": "Employee key matches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Employee key mismatches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -55,6 +55,10 @@ We sent the approved draft from email F03 to a local Gitea issue tracker. A retr
 
 [Inspect all five Gitea tests and replay them locally](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#gitea-retry)
 
+### What if the same employee sends two different requests?
+
+[Run the n8n example](https://github.com/emblelabs/.github/tree/main/n8n). A rule that kept one message per employee dropped valid requests. We changed the delivery order three ways to see which ones survived.
+
 ### Evaluating a booking workflow?
 
 Ask two people to request the same slot, then have one retry after a timeout. [Take a fillable two-page checklist to the demo](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf). It includes space to record which appointments and messages each person sees.

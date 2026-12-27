@@ -27,6 +27,12 @@ We captured the approval step for all 12 follow-ups. Six paused for review, but 
 
 [Read the decision table](profile/approval-context.ipynb) · [Inspect the replay script](profile/replay_approval.py)
 
+## Which request would n8n drop?
+
+We delivered six drafts and repeated F03. Keeping the first message for each employee dropped two valid drafts, including F03. Keeping one copy of each message removed the repeat and preserved the six drafts. Three still needed a different decision.
+
+[Run the n8n workflow](n8n) · [Compare three delivery orders](n8n/results.json)
+
 ## Test the next system too
 
 For F03, a correct draft was only the beginning. We passed it to a local Gitea project, simulated a lost confirmation and retried. Looking only for open tickets duplicated a closed one. A search including closed tickets fixed that case but still allowed two workers to race.

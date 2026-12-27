@@ -1,0 +1,131 @@
+{
+  "n8n": "2.50.20",
+  "workflow_sha256": "1cb43cadb5458059e638eb9bb48fc9a3c81516a76242c5268fc98d3e1fe29d7b",
+  "as_supplied": {
+    "deliveries": [
+      "F02",
+      "F03",
+      "F04",
+      "F08",
+      "F09",
+      "F11",
+      "F03"
+    ],
+    "message": {
+      "kept": [
+        "F02",
+        "F03",
+        "F04",
+        "F08",
+        "F09",
+        "F11"
+      ],
+      "matches": [
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "mismatches": [
+        "F02",
+        "F08",
+        "F11"
+      ]
+    },
+    "employee": {
+      "kept": [
+        "F02",
+        "F04"
+      ],
+      "matches": [
+        "F04"
+      ],
+      "mismatches": [
+        "F02"
+      ]
+    }
+  },
+  "valid_drafts_first": {
+    "deliveries": [
+      "F03",
+      "F04",
+      "F09",
+      "F02",
+      "F08",
+      "F11",
+      "F03"
+    ],
+    "message": {
+      "kept": [
+        "F03",
+        "F04",
+        "F09",
+        "F02",
+        "F08",
+        "F11"
+      ],
+      "matches": [
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "mismatches": [
+        "F02",
+        "F08",
+        "F11"
+      ]
+    },
+    "employee": {
+      "kept": [
+        "F03",
+        "F04"
+      ],
+      "matches": [
+        "F03",
+        "F04"
+      ],
+      "mismatches": []
+    }
+  },
+  "unrelated_requests_first": {
+    "deliveries": [
+      "F08",
+      "F11",
+      "F02",
+      "F03",
+      "F04",
+      "F09",
+      "F03"
+    ],
+    "message": {
+      "kept": [
+        "F08",
+        "F11",
+        "F02",
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "matches": [
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "mismatches": [
+        "F08",
+        "F11",
+        "F02"
+      ]
+    },
+    "employee": {
+      "kept": [
+        "F08",
+        "F11"
+      ],
+      "matches": [],
+      "mismatches": [
+        "F08",
+        "F11"
+      ]
+    }
+  }
+}
