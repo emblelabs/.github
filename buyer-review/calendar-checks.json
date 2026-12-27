@@ -1,0 +1,369 @@
+{
+  "scope": "Local simulation of private organizer alerts. Fictional appointments, mock mail, in-memory state. No guest invitations, inbox delivery or live calendar behavior tested.",
+  "method": "Each case starts fresh. Each check runs in a fresh context five simulated minutes after the last. Only the stored properties persist. All appointments last ten minutes and start at least a day after the initial check.",
+  "clock": "Pacific time on January 2, 2030. A is 10 a.m., B is 11 a.m., C is noon and D is 1 p.m. The first check runs at 10 a.m. the previous day. The mock formatter uses UTC internally.",
+  "legend": {
+    "calendar": "Slots returned to the alert script in the order shown. A, B and C are alternate times of one appointment. D belongs to a different appointment. Empty means no events returned.",
+    "fault": "reject stops the first mail attempt before acceptance. write fails interrupts the first alert-state update after mock mail acceptance. No fault means normal operation.",
+    "attempts": "Slots passed to the simulated mail service on this check.",
+    "accepted": "Slots the simulated mail service accepted on this check, in order.",
+    "saved": "Last notified slots recorded by the alert script at the end of this check. The ledger is separate from the calendar."
+  },
+  "cases": [
+    {
+      "name": "Move and return, no fault",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "B"
+          ],
+          "fault": null,
+          "attempts": [
+            "B"
+          ],
+          "accepted": [
+            "B"
+          ],
+          "saved": [
+            "B"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 15,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alert for the move rejected, then return",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "B"
+          ],
+          "fault": "reject",
+          "attempts": [
+            "B"
+          ],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 15,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alert for the move accepted but state write fails, then return",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "B"
+          ],
+          "fault": "write fails",
+          "attempts": [
+            "B"
+          ],
+          "accepted": [
+            "B"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 15,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alert for the move rejected, then move to a third time",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "B"
+          ],
+          "fault": "reject",
+          "attempts": [
+            "B"
+          ],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [
+            "C"
+          ],
+          "fault": null,
+          "attempts": [
+            "C"
+          ],
+          "accepted": [
+            "C"
+          ],
+          "saved": [
+            "C"
+          ]
+        },
+        {
+          "minute": 15,
+          "calendar": [
+            "C"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alert for the move rejected, then cancel",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A"
+          ],
+          "fault": null,
+          "attempts": [
+            "A"
+          ],
+          "accepted": [
+            "A"
+          ],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "B"
+          ],
+          "fault": "reject",
+          "attempts": [
+            "B"
+          ],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        },
+        {
+          "minute": 15,
+          "calendar": [],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "First send fails with an unrelated appointment waiting",
+      "checks": [
+        {
+          "minute": 0,
+          "calendar": [
+            "A",
+            "D"
+          ],
+          "fault": "reject",
+          "attempts": [
+            "A"
+          ],
+          "accepted": [],
+          "saved": []
+        },
+        {
+          "minute": 5,
+          "calendar": [
+            "A",
+            "D"
+          ],
+          "fault": null,
+          "attempts": [
+            "A",
+            "D"
+          ],
+          "accepted": [
+            "A",
+            "D"
+          ],
+          "saved": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "minute": 10,
+          "calendar": [
+            "A",
+            "D"
+          ],
+          "fault": null,
+          "attempts": [],
+          "accepted": [],
+          "saved": [
+            "A",
+            "D"
+          ]
+        }
+      ]
+    }
+  ]
+}

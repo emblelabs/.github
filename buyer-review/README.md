@@ -13,6 +13,8 @@ Two projects used IBM software. In [one of them](https://www.ibm.com/case-studie
 3. The final column suggests the next question. For StarLink, separate the reported development time from projected annual hours saved. What did staff actually record after launch?
 4. [Ask the teams to run the same task](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Check the records saved after approval and after a retry.
 
+**Who will run the workflow after launch?** In our own scheduling example, the last alert can show a different time from the calendar. [See the handover, check six scenarios and try a recovery rule](handover.md).
+
 ## Source review
 
 We asked two assistants to suggest five firms for a buyer. We read 18 direct sources. One further link pointed to a search, so we left the URL cell empty. Each row classifies one example, even if a page covers several.

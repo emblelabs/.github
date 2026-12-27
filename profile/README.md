@@ -81,9 +81,9 @@ We sent the approved draft from email F03 to a local Gitea issue tracker. A retr
 
 ### Evaluating a booking workflow?
 
-We booked a ten-minute slot on our own Google Calendar. The time disappeared, the guest confirmation and our separate organizer alert arrived, and canceling brought the slot back. [See what we checked and where we reproduced a duplicate alert in a simulation](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#retry-results).
+We built the organizer alerts for our own Google Calendar. A live test booking showed up correctly. Then we tried a failure in a simulation. The meeting moved from 10 to 11 and back. The calendar said 10, but the last alert said 11.
 
-For a supplier demo, ask two people to request the same test slot. Have one retry after a timeout. [Use the two-page checklist](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf) to record which appointments and messages each person sees.
+[Check the six scenarios and a possible recovery rule](https://github.com/emblelabs/.github/blob/main/buyer-review/handover.md) · [See what happened in the live booking test](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#retry-results) · [Get the supplier checklist](https://emblelabs.com/assets/resources/enterprise-ai-agent-vendor-checklist.pdf)
 
 ### How many support requests need human review?
 
