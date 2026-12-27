@@ -1,5 +1,7 @@
 # Emble Labs · Evaluating enterprise AI agents
 
+**Choosing a team to build a custom AI agent?** [Read the RFP template](buyer-review/rfp/template/README.md) or [download both Word documents](https://github.com/emblelabs/.github/releases/tag/ai-agent-rfp-v1.0.0). Send the supplier brief on its own. Use the [worked review](buyer-review/rfp/template/review.md) to score the demo.
+
 **Comparing suppliers?** [Run one field service demo with every team](buyer-review/rfp/README.md). Three of our four workflows returned all six counts correctly. Only one saved the correct visits and reminders every time.
 
 ### AI Agent Supplier Test
