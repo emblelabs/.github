@@ -49,6 +49,8 @@ The new hire who needed a pass and the employee who only needed a parking map pr
 
 [Compare the two requests and replay the approval step](https://github.com/emblelabs/.github/blob/main/profile/approval-context.ipynb)
 
+[Follow those two emails into the ticket queue](https://github.com/emblelabs/.github/blob/main/recovery/README.md). Two configurations left a single ticket with the same title. We had to check the request ID to find the one that came from the parking map email.
+
 ### What happened after approval?
 
 We sent the approved draft from email F03 to a local Gitea issue tracker. A retry that checked only open tickets created a second ticket after someone closed the first. Searching closed tickets too caught it. Two workers could still duplicate the request when both read the empty queue before writing.

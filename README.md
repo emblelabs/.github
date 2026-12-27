@@ -33,6 +33,12 @@ We delivered six drafts and repeated F03. Keeping the first message for each emp
 
 [Run the n8n workflow](n8n/README.md) · [Compare three delivery orders](n8n/results.json)
 
+## Can you trace a ticket back to the right email?
+
+Two queues each held a single ticket titled “Review building pass for E-101.” Only one came from the pass request. The other came from an email asking for a parking map.
+
+[Follow both messages through n8n, approval and Gitea](recovery/README.md) · [Inspect the final records in eight separate projects](recovery/results.json)
+
 ## Test the next system too
 
 For F03, a correct draft was only the beginning. We passed it to a local Gitea project, simulated a lost confirmation and retried. Looking only for open tickets duplicated a closed one. A search including closed tickets fixed that case but still allowed two workers to race.

@@ -1,0 +1,358 @@
+{
+  "creator": "Emble Labs",
+  "experiment_date": "2026-12-27",
+  "source": "https://emblelabs.com/assets/research/langgraph-inbox/results.json",
+  "scope": "Two synthetic messages, scripted decisions, one worker at a time, local Gitea only.",
+  "n8n": "2.50.20",
+  "gitea": "28.5.0",
+  "workflow_sha256": "20865713bdda69df2ec8a569815216d7aecb822abe083b23e88104f8ac39534c",
+  "deliveries": [
+    "F08",
+    "F03",
+    "F03"
+  ],
+  "kept": {
+    "employee": [
+      "F08"
+    ],
+    "message": [
+      "F08",
+      "F03"
+    ]
+  },
+  "review": {
+    "F08": "no explicit new building pass request detected",
+    "F03": "scripted approval"
+  },
+  "controls": {
+    "employee-unchecked": {
+      "held": [],
+      "writes": {
+        "F08": {
+          "events": [
+            {
+              "status": 201,
+              "number": 1
+            },
+            {
+              "receipt": 1
+            }
+          ],
+          "exit": 0
+        }
+      },
+      "first_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F08",
+          "state": "open"
+        }
+      ],
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F08",
+          "state": "open"
+        }
+      ],
+      "receipts": {
+        "F08": 1
+      }
+    },
+    "employee-reviewed": {
+      "held": [
+        "F08"
+      ],
+      "writes": {},
+      "first_read": [],
+      "final_read": [],
+      "receipts": {}
+    },
+    "message-unchecked": {
+      "held": [],
+      "writes": {
+        "F08": {
+          "events": [
+            {
+              "status": 201,
+              "number": 1
+            },
+            {
+              "receipt": 1
+            }
+          ],
+          "exit": 0
+        },
+        "F03": {
+          "events": [
+            {
+              "status": 201,
+              "number": 2
+            },
+            {
+              "receipt": 2
+            }
+          ],
+          "exit": 0
+        }
+      },
+      "first_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F08",
+          "state": "open"
+        },
+        {
+          "number": 2,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F08",
+          "state": "open"
+        },
+        {
+          "number": 2,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "receipts": {
+        "F03": 2,
+        "F08": 1
+      }
+    },
+    "message-reviewed": {
+      "held": [
+        "F08"
+      ],
+      "writes": {
+        "F03": {
+          "events": [
+            {
+              "status": 201,
+              "number": 1
+            },
+            {
+              "receipt": 1
+            }
+          ],
+          "exit": 0
+        }
+      },
+      "first_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "receipts": {
+        "F03": 1
+      }
+    }
+  },
+  "projects": {
+    "blind-before": {
+      "request": "F03",
+      "first": {
+        "events": [],
+        "exit": 71
+      },
+      "receipt_after_first": null,
+      "first_read": [],
+      "before_retry": [],
+      "retry": {
+        "events": [
+          {
+            "status": 201,
+            "number": 1
+          },
+          {
+            "receipt": 1
+          }
+        ],
+        "exit": 0
+      },
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "final_receipt": 1
+    },
+    "blind-after": {
+      "request": "F03",
+      "first": {
+        "events": [
+          {
+            "status": 201,
+            "number": 1
+          }
+        ],
+        "exit": 72
+      },
+      "receipt_after_first": null,
+      "first_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "before_retry": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "closed"
+        }
+      ],
+      "retry": {
+        "events": [
+          {
+            "status": 201,
+            "number": 2
+          },
+          {
+            "receipt": 2
+          }
+        ],
+        "exit": 0
+      },
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "closed"
+        },
+        {
+          "number": 2,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "final_receipt": 2
+    },
+    "reconcile-before": {
+      "request": "F03",
+      "first": {
+        "events": [
+          {
+            "checked": "all",
+            "matched": []
+          }
+        ],
+        "exit": 71
+      },
+      "receipt_after_first": null,
+      "first_read": [],
+      "before_retry": [],
+      "retry": {
+        "events": [
+          {
+            "checked": "all",
+            "matched": []
+          },
+          {
+            "status": 201,
+            "number": 1
+          },
+          {
+            "receipt": 1
+          }
+        ],
+        "exit": 0
+      },
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "final_receipt": 1
+    },
+    "reconcile-after": {
+      "request": "F03",
+      "first": {
+        "events": [
+          {
+            "checked": "all",
+            "matched": []
+          },
+          {
+            "status": 201,
+            "number": 1
+          }
+        ],
+        "exit": 72
+      },
+      "receipt_after_first": null,
+      "first_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "open"
+        }
+      ],
+      "before_retry": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "closed"
+        }
+      ],
+      "retry": {
+        "events": [
+          {
+            "checked": "all",
+            "matched": [
+              1
+            ]
+          },
+          {
+            "receipt": 1
+          }
+        ],
+        "exit": 0
+      },
+      "final_read": [
+        {
+          "number": 1,
+          "title": "Review building pass for E-101",
+          "body": "Request F03",
+          "state": "closed"
+        }
+      ],
+      "final_receipt": 1
+    }
+  }
+}

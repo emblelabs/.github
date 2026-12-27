@@ -6,6 +6,8 @@ Emble Labs replayed the six follow-up emails that reached the approval step in i
 
 [Download the inactive workflow](https://github.com/emblelabs/.github/raw/refs/heads/main/n8n/draft-replay.json) · [Read the workflow JSON](draft-replay.json) · [Inspect each delivery order](results.json) · [Compare two providers on the same requests](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
+[What happens in the ticket tracker?](../recovery/README.md) We followed two of these requests through approval, stopped the worker on either side of a write and inspected the saved records.
+
 ## Try it
 
 1. In an empty n8n workflow, [import from file](https://docs.n8n.io/workflows/export-import/) and choose `draft-replay.json`. Leave it inactive.
