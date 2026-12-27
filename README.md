@@ -33,6 +33,8 @@ We delivered six drafts and repeated F03. Keeping the first message for each emp
 
 [Run the n8n workflow](n8n/README.md) · [Compare three delivery orders](n8n/results.json)
 
+[Compare n8n and LangGraph across four runs](https://github.com/emblelabs/n8n-vs-langgraph-retries). In both systems the first batch looked right. The difference between the two settings appeared when we replayed it.
+
 ## Can you trace a ticket back to the right email?
 
 Two queues each held a single ticket titled “Review building pass for E-101.” Only one came from the pass request. The other came from an email asking for a parking map.

@@ -1,6 +1,13 @@
+## Enterprise AI agents and workflow automation
+
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
+
+* **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeat messages when they kept a history across runs.
+* **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
+
 ## Three ways to score 8 out of 12 on an AI agent test
 
-[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for enterprise workflows. We tested whether an agent could read an email and decide when to open a building pass ticket.
+We tested whether an agent could read an email and decide when to open a building pass ticket.
 
 One email asked for a booklet to go to a different address. It also quoted an old instruction to order a pass. The agent tried to order the pass.
 

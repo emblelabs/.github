@@ -8,6 +8,8 @@ Emble Labs replayed the six follow-up emails that reached the approval step in i
 
 [What happens in the ticket tracker?](../recovery/README.md) We followed two of these requests through approval, stopped the worker on either side of a write and inspected the saved records.
 
+[Compare n8n with LangGraph across separate runs](https://github.com/emblelabs/n8n-vs-langgraph-retries). The fourth delivery includes a new message as well as a repeat. An empty output would fail that test.
+
 ## Try it
 
 1. In an empty n8n workflow, [import from file](https://docs.n8n.io/workflows/export-import/) and choose `draft-replay.json`. Leave it inactive.
