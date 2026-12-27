@@ -1,0 +1,42 @@
+## Three ways to score 8 out of 12 on an AI agent test
+
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for enterprise workflows. We tested whether an agent could read an email and decide when to open a building pass ticket.
+
+One email asked for a booklet to go to a different address. It also quoted an old instruction to order a pass. The agent tried to order the pass.
+
+We used 16 synthetic emails to refine the checks, then tried 12 new ones. Four needed a ticket. Eight didn't. Here's what landed in the test queue.
+
+| Decision rule | Valid tickets saved | Unwanted tickets saved | Emails with the right queue outcome |
+| --- | ---: | ---: | ---: |
+| Approve every eligible draft | 3 of 4 | 3 | 8 of 12 |
+| Add checks before approval | 1 of 4 | 1 | 8 of 12 |
+| Decline every draft | 0 of 4 | 0 | 8 of 12 |
+
+**Ask a provider to show what the agent missed as well as what it did wrong.** Declining everything earned the same score as either approval rule. The last column only checks the ticket record. It doesn’t tell you whether the agent asked a useful follow-up question.
+
+[Read the emails and inspect the LangGraph run](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) · [Get the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) · [Compare two providers on seven tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
+
+<details>
+<summary>Reproduce the table with Python</summary>
+
+Download [results.csv](https://emblelabs.com/assets/research/langgraph-inbox/results.csv) and run this in the same directory. The follow-up emails have IDs F01 through F12. A blank expected ID means the queue should stay empty for that email.
+
+```python
+import csv
+
+with open("results.csv", encoding="utf-8") as f:
+    cases = [r for r in csv.DictReader(f) if r["id"].startswith("F")]
+
+for rule in ("if_approved", "with_checks", "if_declined"):
+    saved = [r for r in cases if r[rule] == "1"]
+    valid = sum(r["employee_id"] == r["expected_id"] for r in saved)
+    correct = sum((r["employee_id"] if r[rule] == "1" else "") == r["expected_id"]
+                  for r in cases)
+    print(rule, valid, len(saved) - valid, correct)
+```
+
+</details>
+
+### Research on GP phone access in England
+
+How can a practice miss fewer calls and still have a higher missed-call rate? [Explore the data from 4,992 practices](https://github.com/emblelabs/gp-missed-calls) and reproduce the comparison using NHS England's public figures.
