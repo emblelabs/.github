@@ -2,6 +2,10 @@
 
 Google Calendar offers times, reserves the slot and confirms the booking with the guest. We embedded the schedule on the Emble Labs site and wrote a separate Google Apps Script to alert the organizer. No AI model books the call.
 
+[Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf) · [Discuss a workflow with us](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief)
+
+For an AI example, [inspect six approval decisions](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c58f3d3e90d09f08ef775ed17780a0753bcf7701/approval-review/README.md) from our fictional inbox. Extra checks prevented two unnecessary orders and blocked two genuine ones. We ran that experiment separately from this booking system.
+
 ## How we would score this reference
 
 Emble Labs · December 27, 2026 · [Download the supplier worksheet and open Your review](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/enterprise-ai-vendor-evidence.xlsx)

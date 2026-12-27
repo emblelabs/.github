@@ -2,6 +2,8 @@
 
 **A worksheet for evaluating enterprise AI agent providers** · Emble Labs · December 27, 2026
 
+**Evaluating Emble Labs?** Start with [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf). [Check our booking example](emble-labs.md) to separate the work we did from the service Google provides.
+
 Already have a shortlist? [Send the same RFP to each team](rfp/template/README.md) and [check each reply](rfp/template/review.md).
 
 [Download the Excel worksheet](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/enterprise-ai-vendor-evidence.xlsx) · [View all 19 records](https://github.com/emblelabs/.github/blob/main/buyer-review/source-review.csv)
