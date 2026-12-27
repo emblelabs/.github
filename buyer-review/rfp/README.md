@@ -8,6 +8,24 @@ Check **which appointment survived**. A supplier can show the right totals while
 
 [Download the supplier packet](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/supplier.zip) · [Download the full evaluator kit](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/evaluator.zip) · [Read the brief](supplier/README.md)
 
+## What if you cancel the other visit?
+
+A workflow that always cancels the later visit passed all six checks in one demo. When we asked it to cancel the earlier visit it passed only two. [See the side-by-side results](optional/paired.md).
+
+For a fresh comparison, use the [AI Agent Supplier Test skill](../../skills/ai-agent-supplier-test/SKILL.md) or run [the same script](../../skills/ai-agent-supplier-test/scripts/trial.py) from the repository root with Python 3.10 or newer. The two commands below are separate steps. Choose unused names for the trial folder and output file.
+
+```sh
+python3 -B skills/ai-agent-supplier-test/scripts/trial.py prepare trial
+```
+
+Give each team the same `trial/supplier.zip`. Keep the original folder intact and the evaluator key private. Save each team's two completed case folders under a separate directory, such as `return-A/case-1/` and `return-A/case-2/`. The downloads above are for the original single case.
+
+```sh
+python3 -B skills/ai-agent-supplier-test/scripts/trial.py score --require-match trial return-A return-B > checks.csv
+```
+
+Check the first difference in each team's saved records. A missing list leaves a question open. Ask to see the export before making a decision.
+
 ## Three runs had the right counts. Only one had the right records.
 
 We ran the same three instructions through [four small SQLite workflows](optional/dispatch.py). Each step produced two lists, giving us six lists per run. We counted a list as correct only if every ID and time matched, with no extra or missing rows.

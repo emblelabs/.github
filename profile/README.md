@@ -4,7 +4,7 @@
 
 * **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeats in this batch test. [Try a later retry](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb) after two other requests.
 * **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). Use the worksheet to separate customer projects, internal builds and forecasts.
-* **Writing an RFP?** [Give suppliers the same two service visits](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/README.md). Check which appointment survives a cancellation and a delayed request.
+* **Writing an RFP?** [Give suppliers the same two service visits](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/README.md). [Swap which visit gets cancelled](https://github.com/emblelabs/.github/blob/main/skills/ai-agent-supplier-test/SKILL.md) to catch a workflow that always cancels the later one.
 * **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
 
 ## What if two managers approve overlapping work?

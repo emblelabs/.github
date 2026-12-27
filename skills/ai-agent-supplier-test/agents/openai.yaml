@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Agent Supplier Test"
+  short_description: "Score saved records in two matched supplier demos"
+  default_prompt: "Use $ai-agent-supplier-test to prepare the same two blind dispatch tasks for both providers."
