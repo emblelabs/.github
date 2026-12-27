@@ -16,6 +16,12 @@ We used 16 synthetic emails to refine the checks, then tried 12 new ones. Four n
 
 [Read the emails and inspect the LangGraph run](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) · [Get the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) · [Compare two providers on seven tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
+### Would any of these rules pass your test?
+
+Suppose you need at least two valid tickets and will tolerate one unwanted ticket. All three rules fail. Lower the minimum to one valid ticket and only the extra checks pass. Counting the cost of errors alone would never put that rule in first place on its own for these 12 emails.
+
+[Try your own limits in Colab](https://colab.research.google.com/github/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb) · [Read the analysis on GitHub](https://github.com/emblelabs/.github/blob/main/profile/enterprise-agent-costs.ipynb)
+
 <details>
 <summary>Reproduce the table with Python</summary>
 
