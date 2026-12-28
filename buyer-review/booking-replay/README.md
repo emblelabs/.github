@@ -30,7 +30,7 @@ We tried all six orders, each with three conditions and with C either present or
 
 For a supplier demo, ask for each booking’s attempted alert, mail acceptance and saved start time after a failed poll and its retry. Check what happens to a booking that disappears between those polls.
 
-[Try a recovery plan for the same 36 cases](recovery/README.md). Check whether C gets its own alert while the operator investigates B.
+[In the recovery experiment](recovery/README.md), saving all three changes before sending let the simulated service accept C on the first check in all 36 cases. Twelve alerts for B still required review. [Compare the same ABC failure with both designs](recovery/comparison.csv?plain=1#L7).
 
 ## What the evidence covers
 
@@ -40,4 +40,4 @@ In the CSV, `B10` and `B11` are the same booking at different hours. `new-` and 
 
 Mock acceptance does not establish inbox delivery. These deliberately chosen cases do not measure live failure rates, calendar ordering, guest confirmations or cancellation handling.
 
-[See what Emble Labs built for its own calendar](../emble-labs.md) · [Compare the booking and alert records](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#retry-results)
+[See what Emble Labs built for its own calendar](../emble-labs.md) · [See the three-booking test on the enterprise page](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#booking-replay)

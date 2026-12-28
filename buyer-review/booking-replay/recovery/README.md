@@ -43,4 +43,4 @@ The [worker](../../../skills/ai-agent-supplier-test/scripts/recovery.py) uses se
 
 This is a single-worker experiment. A reviewer must independently verify any receipt. The code checks the decision and reference, and cannot authenticate an external record. Superseded and absent alerts need a separate manual review. There is no live calendar, client deployment, throughput test or automated correction here.
 
-Emble Labs builds custom AI agents and workflows. Use [our booking workflow and original results](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#retry-results) to compare the supplier’s evidence with ours, or [book a 10-minute review](https://emblelabs.com/book?utm_source=github&utm_medium=referral).
+Emble Labs builds custom AI agents and workflows. Use [the original three-booking example](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#booking-replay) to compare the supplier’s evidence with ours, or [book a 10-minute review](https://emblelabs.com/book?utm_source=github&utm_medium=referral).
