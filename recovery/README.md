@@ -30,6 +30,8 @@ Each cell in both tables used a fresh private project. Gitea restarted before th
 
 Give the provider a request and an unrelated email about the same person. Ask to see the source of the saved ticket. Then interrupt the handoff twice, once before the tracker saves the ticket and once just after. Can the provider recover the first request and leave completed work closed in the second case? Suppressing every retry would lose the request that never arrived.
 
+Next, keep the ticket and change the customer. In a [separate Gitea and Odoo CRM exercise](https://github.com/emblelabs/support-ticket-routing/tree/main/crm-handoff), a retry found the original task but missed an account correction. [Score the six cases yourself](https://github.com/emblelabs/support-ticket-routing/releases/tag/crm-handoff-v1).
+
 ## Scope
 
 The [inactive n8n workflow](deliveries.json) receives only message IDs, text, predicted actions and employee IDs from [Emble Labs’ earlier LangGraph evaluation](https://emblelabs.com/assets/research/langgraph-inbox/results.json). We replayed two fictional messages in one order. The model and LangGraph did not run again.
