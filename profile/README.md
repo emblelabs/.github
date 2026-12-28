@@ -2,6 +2,8 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
 
+[Try a failure in our booking workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/README.md). Three alerts, two bookings. Run the offline test to find out which booking the organizer would miss.
+
 [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf) · [Discuss a workflow with us](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief)
 
 * **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeats in this batch test. [Try a later retry](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb) after two other requests. [Check the saved order](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/792392220e65686de235f32630edb1776fb6b516/idempotency/README.md) if a reply goes missing.
