@@ -12,6 +12,8 @@ Check **which appointment survived**. A supplier can show the right totals while
 
 **Preparing a written RFP?** Use the [editable supplier brief](template/README.md) and [worked buyer review](template/review.md). This two-run exercise uses a fresh pair of July appointments. Start each run from the records in the brief. The ZIP files above use a separate example.
 
+**Choosing a service desk integration?** Ask each supplier to close one repair, then sign in as a crew member and find the second job on the same block. One rule lost the second repair from the queue even though the system kept every report. [See the five-report Odoo test](https://github.com/emblelabs/support-ticket-routing/blob/main/service-requests/README.md) and [compare both suppliers on one worksheet](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/service-requests/dispatch.xlsx).
+
 **Do the suppliers charge for retries?** Count billable runs per 100 requests and the staff minutes per request. [Put both proposals in the same worksheet](quotes/README.md) to see when their order changes.
 
 ## What if you cancel the other visit?
