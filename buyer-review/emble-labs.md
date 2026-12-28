@@ -1,4 +1,8 @@
-# What did Emble Labs build for its own booking system?
+# What does Emble Labs use in its own operations?
+
+[How we checked a software release](#release-check) · [What we built for booking](#booking) · [How to assess this reference](#how-we-would-score-this-reference)
+
+## Booking
 
 Google Calendar offers times, reserves the slot and confirms the booking with the guest. We embedded the schedule on the Emble Labs site and wrote a separate Google Apps Script to alert the organizer. No AI model books the call.
 
@@ -27,3 +31,23 @@ Emble Labs is both the builder of the integration and the team that uses it. We 
 ## What to ask before a pilot
 
 Can the agent change the right visit? Give each team [two fictional repair appointments](rfp/README.md). Move the projector visit, cancel it, then replay the original move request. Ask the team to show the printer appointment and the reminder still due to go out.
+
+
+## Release check
+
+**The download worked. The new exercise was missing.** On December 28, 2026 UTC, Emble Labs used coding agents to compare the appointment tool on our website with the instructions we published on GitHub. The original appointment checks still ran. Anyone trying to investigate a duplicate reschedule alert needed three more files.
+
+| What a buyer would try | Old download | Rebuilt package |
+| --- | --- | --- |
+| Compare two appointments | Available | Available |
+| Review the reschedule alert with staff | No worksheet | [Worksheet](../skills/ai-agent-supplier-test/references/alerts.md) |
+| Run the crash exercise | No script or input | [Python replay](../skills/ai-agent-supplier-test/scripts/recovery.py) and [144 observations](../skills/ai-agent-supplier-test/assets/alert-polls.csv) |
+| Compare all seven files against the approved source | Three matched, one had older instructions, three were absent | All seven matched |
+
+**Who did what?** Coding agents inspected the catalog and the repository, identified the gap and prepared the repair. A script compared the files by name and contents. We changed our packaging process so a difference between the approved file list and the pinned source stops the build. We also checked the ZIP on a staged Vercel deployment. Passing the original appointment test alone would have missed this problem.
+
+**How to check the record.** Compare [the previous four-file ZIP](https://emblelabs.com/assets/resources/ai-agent-supplier-test-b5cc61150669.zip) and [the seven-file comparison](release-files.csv). Each row shows the SHA-256 of the file inside the package and the corresponding [GitHub source at ef6f2be](https://github.com/emblelabs/.github/commit/ef6f2be3abc7f6514f1b6d8442fe250975b9e905). A blank digest means the file was missing. The [current discovery index](https://emblelabs.com/.well-known/agent-skills/index.json) identifies the version offered today. The rebuilt archive has SHA-256 `44b5d8b80607859a8a840b013ff633357fc3facaa0b78b6125b628e875b7f4cc`.
+
+This was our own release. It establishes a packaging error and a verified correction. It tells you nothing about a customer's savings or whether an email reached an inbox.
+
+[Open the supplier tools](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#evaluation-skills) · [Discuss an integration](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
