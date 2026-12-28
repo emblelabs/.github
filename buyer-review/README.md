@@ -29,6 +29,8 @@ Two projects used IBM software. In [one of them](https://www.ibm.com/case-studie
 
 **Who will run the workflow after launch?** In our own scheduling example, the last alert can show a different time from the calendar. [See the handover, check six scenarios and try a recovery rule](handover.md).
 
+**Could another team take over?** Give a colleague the [offline handover kit](https://raw.githubusercontent.com/emblelabs/ai-agent-email-evaluation/7d523eaaa29dd6c0859a23b3c13cb91a44295279/knowledge/pass-desk-handover.zip) and the [operator guide](https://github.com/emblelabs/ai-agent-email-evaluation/blob/7d523eaaa29dd6c0859a23b3c13cb91a44295279/knowledge/HANDOVER.md). Ask them to reproduce the 108 support decisions, find the outdated answer and explain when they would stop automatic replies. In this fictional exercise, a page can change without its revision number changing.
+
 ## Which report covers the weekend?
 
 In Essex, **55.72%** of answered GP calls were picked up within two minutes in October 2026. [Two calculations using NHS England data](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/windows.csv) round to that figure. Weekday core hours give 279,927 / 502,338. The full week gives 282,596 / 507,160. A screenshot of the percentage would pass either way.
