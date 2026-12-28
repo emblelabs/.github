@@ -8,7 +8,7 @@
 
 [Download the data for seven studies](buyer-review/data/README.md). Five orders in our Odoo test showed twelve cartons received. Only one matched the delivery notes. [Recalculate the results offline](buyer-review/data/README.md#recalculate-the-findings-offline) or [inspect the counts](buyer-review/data/findings.json). No sign-in required.
 
-**What changes at twice the volume?** The lower invoice turned into the more expensive offer when we counted staff time in our fictional bids. [Compare two proposals at three volumes](buyer-review/rfp/quotes/README.md). The worksheet runs offline.
+**Who covers a missed run on Friday evening?** A $120 monthly support fee reversed the cheaper bid in our fictional example. [Compare two proposals at three volumes](buyer-review/rfp/quotes/README.md) and [check a handover](buyer-review/handover.md#what-if-the-person-who-set-up-the-schedule-leaves) without the original builder.
 
 **Preparing a shortlist?** [Check the original records for thirteen buyer questions](buyer-review/sources/README.md). Compare what two systems saved, [save the 46 cited files at the exact revisions](buyer-review/sources/README.md#save-the-cited-files) and export the sources for your review.
 

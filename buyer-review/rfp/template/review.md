@@ -23,6 +23,10 @@ Choose one result from the proposal. [Check the units against a second source](.
 
 Customer [ ] · Implementing team [ ] · Task and dates [ ] · Baseline [ ] · Measured or projected [ ] · Customer confirmation [ ] · Outstanding question [ ]
 
+### Operations after launch
+
+For a scheduled workflow, keep the incoming operator’s run ID, the saved result and the old schedule’s retirement evidence together. Note who covers missed work, the promised hours and time zone, the response and recovery deadlines, and any additional monthly fee. Mark missing evidence unknown. [Compare the two support offers](../quotes/README.md).
+
 ### Decision
 
 - Results [matches] + [failures] + [unknowns] = 12. First discrepancy [step, ID, source and time].

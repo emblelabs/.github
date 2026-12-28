@@ -27,6 +27,8 @@ We want to improve [one workflow] for [team]. It starts when [request arrives] a
 5. Quote setup, pilot and monthly operating costs separately in [currency]. At the workload above, include model usage, software, monitoring, support and staff review hours. Flag exclusions and show what changes at twice the volume.
 6. Explain what our team would receive at handover and how we would restore the previous workflow if the pilot ended.
 
+**Add this question if the workflow runs on a schedule.** Our scheduled job fails at [time and time zone]. Its original builder is unavailable. Who detects the missed run, who covers the work manually, and when will service resume? Specify covered hours, the response deadline, the recovery deadline and any monthly charge outside the base fee. [Show a replacement operator completing the job](../../handover.md#what-if-the-person-who-set-up-the-schedule-leaves) in a test environment.
+
 [See a sample Emble Labs pilot proposal for a help desk and Odoo CRM](../crm-pilot.md). It covers permissions, stop conditions and handover. The scheduling exercise below is a separate test.
 
 ## 2. Demonstration for every team

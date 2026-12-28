@@ -49,6 +49,25 @@ For a custom build, ask who gets the source, configuration, logs and instruction
 
 [See the Emble Labs workflow and booking tests](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#retry-results) · [Try the provider comparison](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
+## What if the person who set up the schedule leaves?
+
+A booking and the alert about it are separate steps. Google Calendar can reserve a slot even if the script that tells us about it stops running. An incoming operator could still see the appointments and assume everything works.
+
+[Google’s Apps Script documentation](https://developers.google.com/apps-script/guides/triggers/installable#restrictions) explains that an installed trigger runs as its creator. A second editor can miss the first account’s trigger entirely. A [team using n8n with a shared mailbox](https://community.n8n.io/t/how-to-move-away-with-personal-credentials-for-outlook/307002) raised a related question about an individual's connection. Check who owns the schedule **and** the connections it needs.
+
+**A handover test to put in a supplier brief**
+
+Use a separate test calendar, a fictional event and a local record of attempted notifications. Disable live delivery. Ask the original operator to leave the demonstration after recording the old schedule and how to retire it.
+
+| Ask the replacement operator to show | Keep this evidence |
+| --- | --- |
+| Wait for the next scheduled check. Avoid pressing Run. | Expected and actual start, the executing test account and one run ID. |
+| Follow the event through each connected step, including an approval if required. | One event ID, its current time, one simulated alert and the saved state. |
+| Check the old schedule from an account with visibility into it. Repeat with the same event. | Evidence of retirement and no second alert. Leave the old schedule unverified if nobody can inspect it. |
+| Withhold one scheduled check in the test system. | Who noticed, when that person responded, who handled the missed work and when service resumed. |
+
+This is a proposed acceptance test. We have not transferred the live Emble Labs schedule. The [original booking observation](emble-labs.md#what-you-can-verify) and the simulated cases above answer different questions. [Compare the price of support after launch](rfp/quotes/README.md).
+
 ## Check the data yourself
 
 Read [the 23 observations](calendar-checks.json). Each scenario starts fresh. A, B and C are 10 am, 11 am and noon for one fictional meeting. D is a second meeting at 1 pm. The simulated checks are five minutes apart. There is no estimate of how often these failures occur.

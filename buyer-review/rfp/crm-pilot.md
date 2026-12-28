@@ -45,7 +45,9 @@ Before a trial, agree on a delivery lead, dates and a name beside each decision.
 | Reconcile unfinished work | Emble Labs supplies the saved task IDs and warnings. Your Sales lead checks them against Odoo. | Every disputed account has a reviewer who can find the task. Leave unresolved tickets on hold. |
 | Restart the trial | Your lead authorizes a restart and your administrator restores test access. We’d replay a previously handled ticket with the administrator present. | No duplicate warning appears and the staff edit survives. If either check fails, return to manual review. |
 
-A pilot ends with a handover. Your team decides whether to deploy. Agree separately on the production operator, incident coverage, response times, data retention and support fees. [Compare first-year costs at normal and double volume](quotes/README.md), including staff review time.
+A pilot ends with a handover. Your team decides whether to deploy. Before agreeing to production support, have a replacement operator demonstrate a scheduled handoff in the test queue. [Check the schedule and each connection](../handover.md#what-if-the-person-who-set-up-the-schedule-leaves), then verify the warning and CRM task without help from the original builder.
+
+Agree separately on service hours, response and recovery targets, retention and support fees. [Compare what each quote covers](quotes/README.md) at normal and double volume. The pilot proposal includes no ongoing coverage commitment.
 
 These are proposed steps based on fictional tickets. Ask for a comparable customer reference separately.
 

@@ -141,6 +141,57 @@
     footer { margin-top:6pt; padding:4pt 0 }
     tr,.result, .instructions div { break-inside:avoid }
   }
+  #operations[hidden], .break[hidden] { display:none }
+  .scope { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:clamp(28px,4vw,59px); align-items:start;
+    margin-top:32px; padding-top:20px; border-top:2px solid var(--ink) }
+  .scopeIntro h2 { max-width:18ch; font:normal clamp(1.65rem,2.6vw,2.2rem)/1.04 "Iowan Old Style",Georgia,serif; letter-spacing:-.03em }
+  .scopeIntro p { font-size:.93rem; margin-top:10px }
+  #scopeNext { border-inline-start:2px solid var(--teal); color:var(--teal); padding-left:12px; font-weight:550 }
+  .scope th:first-child { width:53% }
+  .scope thead th { font-size:.86rem; border-bottom:1px solid var(--ink); color:var(--muted) }
+  .scope thead th:not(:first-child) { text-align:left; padding-left:14px }
+  select { width:100%; border-radius:4px; font:550 1rem var(--font); min-height:42px; color:var(--ink);
+    border:1px solid var(--line); padding:6px; background:#fffef9 }
+  select[data-status=gap] { color:var(--error); background:#fff4e6; border-color:currentColor }
+  #scopeStatus { font-size:.85rem; color:var(--muted); margin:2px 0 8px }
+  #scopeStatus.gap { color:var(--error); font-weight:600 }
+  .break { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 0; margin-bottom:16px; border-block:1px solid #96b7b0 }
+  #switchpoint { font-size:.93rem; flex:1 1 215px; text-wrap:pretty; overflow-wrap:anywhere }
+  #switchpoint strong { font-weight:700; color:var(--teal) }
+  #tryFee, #revertFee { border-color:var(--teal); color:var(--teal); background:var(--paper); font-size:.82rem }
+  #tryFee:hover, #revertFee:hover { color:white; background:var(--teal) }
+  @media screen and (max-width:920px) {
+    .scope { grid-template-columns:1fr; gap:12px }
+    .scopeIntro h2 { max-width:none }
+  }
+  @media screen and (max-width:550px) {
+    .scope table,.scope tbody { display:block }
+    .scope tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    .scope th:first-child { grid-column:1/-1; width:auto; border:0; padding:12px 0 0 }
+    .scope thead { display:none }
+    .scope td { text-align:left; padding:0 0 13px }
+    .scope td::before { display:block; font-size:.82rem; margin-bottom:4px; color:var(--muted); content:"Bid B" }
+    .scope td:nth-child(2)::before { content:"Bid A" }
+  }
+  @media print {
+    @page { margin:10mm }
+    .controls,select,#tryFee,#revertFee,.intro,.instructions { display:none }
+    .break { margin:0; border:0; padding:2pt 0 }
+    #scopeStatus,#switchpoint,.scopeIntro p,.scope th,.scope .onlyprint,.scope thead th,.onlyprint { font-size:8.5pt }
+    #scopeStatus,.scopeIntro p { margin:3pt 0 }
+    .scope { display:block; margin:6pt 0 0; padding:4pt 0 0; break-inside:avoid }
+    .scopeIntro h2 { max-width:none; font:600 11pt var(--font) }
+    .scopeIntro #scopeNext { border:none; padding:0 }
+    .scope th:first-child { width:70% }
+    .scope thead th:not(:first-child) { text-align:right; padding-left:0 }
+    .scope th small { display:inline; margin-left:4pt }
+    .scope td,.scope th { padding:2pt 1pt }
+    h1 { font-size:18pt; margin:5pt 0 }
+    .note { margin-top:3pt }
+    .result { margin-top:5pt }
+    .inputs td,.inputs th,.account th,.account td { padding:2pt 1pt }
+    p.verdict {font-size:12pt}
+  }
 </style>
 </head>
 <body>
@@ -184,7 +235,7 @@
   </div>
 </header>
 <h1>Which bid costs less <em>at scale?</em></h1>
-<p class="intro">Compare two AI workflow proposals over 12 months. Start with the same jobs for each supplier, then count the runs they bill and the work your staff still do.</p>
+<p class="intro">Compare the first year of two AI workflow bids. Include staff time and the cost of keeping the same service running after launch.</p>
 <noscript>Open this file with JavaScript enabled to compare the bids. The calculations run on your device.</noscript>
 <div class="spread">
 <section aria-labelledby="bidtitle">
@@ -195,12 +246,17 @@
     <thead><tr><th scope="col">Terms in USD</th><th scope="col">Bid A</th><th scope="col">Bid B</th></tr></thead>
     <tbody id="terms"></tbody>
   </table>
-  <p class="note">A job is one incoming request. One job can trigger multiple paid runs, including retries. Ask each supplier what counts. A blank means unknown. Enter 0 only when confirmed.</p>
+  <p class="note">Count one incoming request as one job. Add support only if the fixed fee leaves it out. Enter 0 for confirmed inclusions. Leave unknown fees blank.</p>
 </section>
 <section aria-label="First-year cost comparison">
   <div class="result">
     <div class="key">First year · USD</div>
+    <p id="scopeStatus" role="status"></p>
     <p class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="break" id="difference" hidden>
+      <p id="switchpoint"></p>
+      <button type="button" id="tryFee" hidden>Try $120/mo</button><button type="button" id="revertFee" hidden>Undo $120/mo</button>
+    </div>
     <figure aria-hidden="true" id="graphic" hidden>
       <div class="legend"><span><i class="cash"></i>Supplier fees</span><span><i class="staff"></i>Value of staff time</span></div>
       <div id="bars"></div>
@@ -216,9 +272,20 @@
   </div>
 </section>
 </div>
+<section class="scope" aria-labelledby="scopeTitle" hidden id="operations">
+  <div class="scopeIntro">
+    <h2 id="scopeTitle">Who takes over after launch?</h2>
+    <p>Give both teams the same incident. A scheduled job misses a run after the builder leaves. Ask for two times. When will someone respond? When will staff be able to work again?</p>
+    <p id="scopeNext" role="status"></p>
+  </div>
+  <table aria-label="Support checks for each bid">
+    <thead><tr><th scope="col">Evidence to request</th><th scope="col">Bid A</th><th scope="col">Bid B</th></tr></thead>
+    <tbody id="scopeRows"></tbody>
+  </table>
+</section>
 <div class="instructions">
-  <div><h2>Check the invoice</h2><p>Year one includes setup once, then 12 months of fixed fees and excess runs. Half volume rounds up to a whole job. Runs round up each month before the allowance. Each scenario assumes stable monthly demand and a single excess rate.</p></div>
-  <div><h2>Check the outcome</h2><p>Staff time is a planning value, separate from cash paid to the supplier. Include manual exceptions in average minutes. Verify completion, limits, taxes, exclusions and service quality separately. The example prices are fictional. Confirm actual rates with each supplier.</p></div>
+  <div><h2>Check the invoice</h2><p>Year one includes setup once, then 12 months of base fees, added support and excess runs. Half volume rounds up to a whole job. Runs round up each month before the allowance. Each scenario assumes stable monthly demand and a single excess rate.</p></div>
+  <div><h2>Check the outcome</h2><p>Staff time is a planning value, separate from cash paid to the supplier. Include manual exceptions in average minutes. Price on-call staffing separately if your team covers it. Verify completion, limits, taxes, exclusions and service quality separately. The example prices are fictional. Confirm actual rates with each supplier.</p></div>
 </div>
 <footer><span>Values stay in this tab. Print to keep a copy.</span><a href="https://emblelabs.com/enterprise-ai-agents?utm_source=bid_comparison&amp;utm_medium=html#choose" target="_blank" rel="noreferrer noopener">Compare implementation options at Emble Labs ↗</a></footer>
 </main>
@@ -236,7 +303,8 @@ const common = [
 ];
 const terms = [
   ['setup','One-time cost','Pilot and implementation',2000,6000,10000000,2],
-  ['fixed','Fixed per month','Licences and support',300,700,1000000,2],
+  ['fixed','Fixed per month','Base fee and licences',300,700,1000000,2],
+  ['support','Extra support per month','Outside the base fee',0,0,1000000,2],
   ['included','Runs included','Each month',0,1000,5000000,0],
   ['extra','Price per extra run','Beyond the allowance',1,0.25,1000,2],
   ['runs','Runs per 100 jobs','Include billed retries',110,100,10000,0],
@@ -282,6 +350,69 @@ for (const [id,label,hint,a,b,max,precision] of terms) {
   row.append(term);
   bids.forEach((bid,i)=>row.insertCell().append(input(id+bid,label+' for bid '+bid,[a,b][i],0,max,precision)));
 }
+const scopes=[];
+const proof=[
+  ['operator','Missed runs','Who notices, pauses the workflow and handles unfinished work?',[
+    ['supplier','Supplier'],['team','Our team'],['both','Shared']]],
+  ['recovery','Service hours','Does the price cover the agreed hours, response and recovery times?',[
+    ['yes','Covered']]],
+  ['handover','Handover','Can a new operator run the schedule, complete approval and verify the saved result?',[
+    ['yes','Shown']]]
+];
+for (const [key,title,help,choices] of proof) {
+  const tr=byId('scopeRows').insertRow();
+  const th=document.createElement('th');
+  th.scope='row';
+  const hint=document.createElement('small');
+  hint.id=key+'Help';
+  hint.textContent=help;
+  th.append(title,hint);
+  tr.append(th);
+  for (const bid of bids) {
+    const node=document.createElement('select');
+    node.id=key+bid;
+    node.autocomplete='off';
+    node.setAttribute('aria-label',title+' for bid '+bid);
+    node.setAttribute('aria-describedby',hint.id);
+    for (const [value,name] of [['','Unknown'],...choices,['gap','Gap']]) {
+      node.add(new Option(name,value));
+    }
+    const paper=document.createElement('span');
+    paper.className='onlyprint';
+    tr.insertCell().append(node,paper);
+    scopes.push({key,bid,title,node,paper});
+  }
+}
+byId('operations').hidden=false;
+function reviewScope() {
+  const open=scopes.filter(({node})=>!node.value);
+  const gaps=scopes.filter(({node})=>node.value==='gap');
+  for(const {node,paper} of scopes) {
+    paper.textContent=node.selectedOptions[0].text;
+    node.dataset.status=node.value;
+  }
+  const next=gaps[0] || open[0];
+  const different=byId('operatorA').value!==byId('operatorB').value;
+  let status='Costs only · ';
+  if(gaps.length) status+=gaps.length+' service '+(gaps.length===1?'gap':'gaps')+(open.length?' · '+open.length+' unknown':'');
+  else if(open.length) status+='scope unconfirmed · '+open.length+' unknown';
+  else status+=different?'different operators':'all six checks recorded';
+  byId('scopeStatus').textContent=status;
+  byId('scopeStatus').classList.toggle('gap',Boolean(gaps.length));
+  const step=byId('scopeNext');
+  if (next) {
+    const ask={
+      operator:'Get a named operator and backup for missed jobs.',
+      recovery:'Ask for priced hours and separate response and recovery targets.',
+      handover:'Have the replacement operator show the next scheduled run through the final write.'
+    };
+    step.textContent='Bid '+next.bid+' · '+next.title+(gaps.length?' gap. ':' unconfirmed. ')+ask[next.key];
+  } else if (different) {
+    step.textContent='The operators differ. Account for any on-call work your team would take on before comparing totals.';
+  } else {
+    step.textContent='Keep the supporting terms and test records with both bids. Check any exclusions before choosing.';
+  }
+}
 function parse(field) {
   const {node,precision,min,max}=field;
   const raw=node.value.trim();
@@ -295,7 +426,7 @@ function annual(input, bid, jobs) {
   const get = key => input[key+bid];
   const runs=Math.ceil(jobs*get('runs')/100);
   const extra=Math.max(0,runs-get('included'));
-  const cash=get('setup')+12*(get('fixed')+extra*get('extra'));
+  const cash=get('setup')+12*(get('fixed')+get('support')+extra*get('extra'));
   // jobs × tenths of a minute × cents/hour × 12 months / (10 × 60)
   const staff=Math.floor((jobs*get('minutes')*input.rate+25)/50);
   return {bid,runs,extra,cash,staff,total:cash+staff};
@@ -322,7 +453,13 @@ function render() {
       }
     } else input[node.id]=value;
   }
-  byId('mode').textContent=changed?'Edited comparison':'Fictional example';
+  reviewScope();
+  const example=!changed && !scopes.some(({node})=>node.value);
+  byId('mode').textContent=(!changed || preview)?'Fictional example':'Edited comparison';
+  byId('tryFee').hidden=!example;
+  byId('revertFee').hidden=!preview;
+  byId('difference').hidden=Boolean(missing);
+  byId('switchpoint').replaceChildren();
   byId('graphic').hidden=byId('ledger').hidden=Boolean(missing);
   for (const id of ['low','plan','double','bars','details']) byId(id).replaceChildren();
   if (missing) {
@@ -341,6 +478,16 @@ function render() {
   const fees=lower(a.cash,b.cash,'bills','both bids have equal fees');
   const combined=lower(a.total,b.total,'costs','the two bids tie');
   byId('verdict').textContent='At '+count.format(input.jobs)+' jobs a month, '+fees+'. With staff time, '+combined+'.';
+  const delta=Math.abs(a.total-b.total);
+  const point=byId('switchpoint');
+  if (delta===0) {
+    point.textContent='The combined costs tie. Any added monthly fee breaks the tie.';
+  } else {
+    const amount=document.createElement('strong');
+    amount.textContent=money(Math.floor(delta/12)+1);
+    const cheaper=a.total<b.total?'A':'B';
+    point.append('Another ',amount,' per month for bid '+cheaper+' would make '+(cheaper==='B'?'A':'B')+' cheaper with staff time.');
+  }
   byId('details').textContent='At the planned volume, A uses '+count.format(a.runs)+' runs a month ('+count.format(a.extra)+' extra). B uses '+count.format(b.runs)+' ('+count.format(b.extra)+' extra).';
   for (const {id,title,jobs,rows} of scenarios) {
     const series=document.createElement('div');
@@ -387,28 +534,45 @@ function render() {
     }
   }
 }
-let prior=null;
+const controls=[...fields,...scopes];
+let prior=null, preview=false;
 function setValues(values) {
-  fields.forEach(({node},i)=>node.value=values[i]);
+  controls.forEach(({node},i)=>node.value=values[i]);
   render();
 }
-function replaceValues(example) {
-  prior=fields.map(f=>f.node.value);
+function remember() {
+  prior=controls.map(f=>f.node.value);
   byId('undo').hidden=false;
-  setValues(fields.map(f=>example?String(f.example):''));
 }
-for (const {node} of fields) node.addEventListener('input',()=>{
-  prior=null;
+function replaceValues(example) {
+  remember();
+  preview=false;
+  setValues(controls.map(f=>example && f.example!==undefined?String(f.example):''));
+}
+byId('tryFee').addEventListener('click',()=>{
+  remember();
+  preview=true;
+  byId('supportB').value='120';
+  render();
+  byId('revertFee').focus();
+});
+byId('revertFee').addEventListener('click',()=>{
+  byId('undo').click();
+  byId('tryFee').focus();
+});
+for (const {node} of controls) node.addEventListener(node.tagName==='SELECT'?'change':'input',()=>{
+  prior=null; preview=false;
   byId('undo').hidden=true;
   render();
 });
 byId('reset').addEventListener('click',()=>replaceValues(true));
 byId('clear').addEventListener('click',()=>replaceValues(false));
 byId('undo').addEventListener('click',()=>{
+  preview=false;
   if (prior) setValues(prior);
   byId('undo').hidden=true;
   prior=null;
-  byId('jobs').focus();
+  byId('jobs').focus({preventScroll:true});
 });
 byId('print').addEventListener('click',()=>window.print());
 render();
