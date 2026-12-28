@@ -1,0 +1,127 @@
+{
+  "verified_files": 17,
+  "studies": {
+    "inbox": {
+      "sources": [
+        "inbox/decisions.csv"
+      ],
+      "counts": {
+        "fictional_followup_emails": 12,
+        "policies": {
+          "if_approved": {
+            "right_queue": 8,
+            "right_proposal_and_queue": 3
+          },
+          "with_checks": {
+            "right_queue": 8,
+            "right_proposal_and_queue": 1
+          },
+          "if_declined": {
+            "right_queue": 8,
+            "right_proposal_and_queue": 0
+          }
+        }
+      }
+    },
+    "routing": {
+      "sources": [
+        "routing/summary.csv"
+      ],
+      "counts": {
+        "BANKING77_requests_per_setting": 3080,
+        "settings": 8,
+        "review_limit": 400,
+        "automatic_label_mismatch_limit": 50,
+        "settings_meeting_both": 0
+      }
+    },
+    "approvals": {
+      "sources": [
+        "approvals/decisions.csv"
+      ],
+      "counts": {
+        "scripted_orders": 24,
+        "orders_distinguishing_all_rules_by_step": {
+          "awards": {
+            "2": 0,
+            "3": 8
+          },
+          "outcome": {
+            "2": 12,
+            "3": 18
+          }
+        }
+      }
+    },
+    "retries": {
+      "sources": [
+        "retries/batches.csv"
+      ],
+      "counts": {
+        "sequential_filter_trials": {
+          "n8n": {
+            "batch_only": {
+              "deliveries": 12,
+              "passed_filter": 8
+            },
+            "with_history": {
+              "deliveries": 12,
+              "passed_filter": 3
+            }
+          },
+          "LangGraph": {
+            "batch_only": {
+              "deliveries": 12,
+              "passed_filter": 8
+            },
+            "with_history": {
+              "deliveries": 12,
+              "passed_filter": 3
+            }
+          }
+        }
+      }
+    },
+    "odoo": {
+      "sources": [
+        "odoo/final.csv"
+      ],
+      "counts": {
+        "fictional_orders": 6,
+        "received_twelve": 5,
+        "matching_both_delivery_notes_and_quantities": [
+          "P00004"
+        ]
+      }
+    },
+    "gp": {
+      "sources": [
+        "gp/gp-phone-access-oct-2026.csv",
+        "gp/gp-weekday-calls-oct-2026.csv"
+      ],
+      "counts": {
+        "october_2026_ICBs_by_minimum_reporting_percent": {
+          "0": {
+            "areas": 36,
+            "monday_8_to_10_at_least_50pct_above_10_to_12": 8
+          },
+          "80": {
+            "areas": 30,
+            "monday_8_to_10_at_least_50pct_above_10_to_12": 4
+          }
+        }
+      }
+    },
+    "matched": {
+      "sources": [
+        "matched/gp-missed-calls-sep-oct-2026.csv"
+      ],
+      "counts": {
+        "ICBs": 36,
+        "ICBs_with_lower_october_rate": 36,
+        "matched_practices": 4992,
+        "practices_with_higher_october_rate": 2018
+      }
+    }
+  }
+}

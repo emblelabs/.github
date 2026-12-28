@@ -2,7 +2,7 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents that connect help desks, inboxes and business systems. Choosing a provider? Ask to see what the system saved.
 
-We tested three workflows using fictional data.
+We tested three workflows using fictional data. [Check seven related studies against their source files](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md#recalculate-the-findings-offline).
 
 * **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). After a restart, ticket 20 showed only a correction number. Ticket 25 also told the rep which account to check. [See how we’d scope a CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
 * **ERP receiving.** [Two Odoo orders](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) both showed 12 cartons. P00015 waited for fresh approval after an edit. P00010 used the old approval.
@@ -87,4 +87,4 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 * [Support routing across 77 queues](https://github.com/emblelabs/support-ticket-routing). Among 3,080 BANKING77 requests, reviewing the 600 closest calls left 49 automatic mismatches. Reviewing 600 model disagreements left 122. [Inspect ticket 477](https://github.com/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb) or [test what happens when review slots run out](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/capacity/README.md).
 * [GP phone access in England](https://github.com/emblelabs/gp-missed-calls). Why can a practice miss fewer calls and still have a higher missed-call rate? Reproduce the comparison across 4,992 practices. [Compare two UK phone plans](https://github.com/emblelabs/gp-missed-calls/blob/main/phone-queue/monthly/README.md) over the same 900 billed minutes with different monthly volumes.
 
-[Source records and methods](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md) · [Download seven studies](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md) · [Inbox data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails)
+[Source records and methods](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md) · [Check the results of seven studies](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md) · [Inbox data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails)

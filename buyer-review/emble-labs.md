@@ -2,6 +2,10 @@
 
 [How we checked a software release](#release-check) · [What we built for booking](#booking) · [How to assess this reference](#how-we-would-score-this-reference)
 
+**Comparing implementation partners?** Emble Labs built the integration below for our own team. For a customer reference, check which team wrote the integration and who reported the result. [Compare three named examples from other providers](references/README.md), [inspect all 19 source records](source-review.csv) or [compare first-year quotes](rfp/quotes/README.md).
+
+For a technical evaluation, [check seven results against our data](data/README.md). The test records can show how we handle duplicate requests and corrections. They cannot establish a client's savings.
+
 ## Booking
 
 Google Calendar offers times, reserves the slot and confirms the booking with the guest. We embedded the schedule on the Emble Labs site and wrote a separate Google Apps Script to alert the organizer. No AI model books the call.

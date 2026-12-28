@@ -4,7 +4,7 @@
 
 [Did the team check every change?](buyer-review/release-coverage/README.md) Compare the changes in five Emble Labs releases with the files we checked before launch. Verify the routing tool against the saved record.
 
-[Download the data for seven studies](buyer-review/data/README.md). Choose a single CSV or save all seven studies in separate folders and verify the files offline. No sign-in required.
+[Download the data for seven studies](buyer-review/data/README.md). Five orders in our Odoo test showed twelve cartons received. Only one matched the delivery notes. [Recalculate the results offline](buyer-review/data/README.md#recalculate-the-findings-offline) or [inspect the counts](buyer-review/data/findings.json). No sign-in required.
 
 **What changes at twice the volume?** The lower invoice turned into the more expensive offer when we counted staff time in our fictional bids. [Compare two proposals at three volumes](buyer-review/rfp/quotes/README.md). The worksheet runs offline.
 

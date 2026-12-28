@@ -1,5 +1,56 @@
 # Download the data behind seven Emble Labs studies
 
+**Which delivery closed the order?** Five test orders in Odoo showed all twelve cartons received. Only P00004 had ten from GRN-318 and two from GRN-319. During a demo, ask the supplier to open the two transfers and match the numbers to the delivery notes.
+
+[Check the results from all seven studies](#check-the-results) · [Download individual files](#download-individual-files) · [Recalculate the findings offline](#recalculate-the-findings-offline)
+
+## Check the results
+
+Emble Labs builds custom AI agents and integrations. These are our own experiments and analyses. Use them to choose a test for a potential supplier. For examples of other providers’ customer work, [check who implemented each project](../references/README.md).
+
+| Kaggle study | How we tested it | Result and scope |
+| --- | --- | --- |
+| [LangGraph approvals](https://www.kaggle.com/datasets/emblelabs/langgraph-approval-tests-for-enterprise-ai-agents) | [Try the four proposals in different orders](https://github.com/emblelabs/langgraph-approval-tests/blob/ef9946522b3ef4acf584efafce792b738929631e/README.md) | After two sequential approvals, saved assignments distinguished all three rules in 0 of 24 orders. Status messages distinguished them in 12. [Check one example](#ask-for-the-response-too). |
+| [Inbox decisions](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) | [Compare an email with the saved ticket](https://github.com/emblelabs/ai-agent-email-evaluation/blob/38027274d8375c2d1b1ca9b1484009d225779369/README.md) | On 12 fictional follow-up emails, basic approval, extra checks and automatic rejection each left eight correct queues. Requiring a correct proposal too gave scores of 3, 1 and 0. |
+| [BANKING77 routing](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) | [Set a limit on manual reviews](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/README.md) | None of eight settings kept both reviews at or below 400 and automatic label mismatches at or below 50 on 3,080 benchmark requests. No staff decisions were measured. |
+| [Odoo receipts](https://www.kaggle.com/datasets/emblelabs/odoo-goods-receipt-tests-for-ai-agents) | [Trace each transfer to its delivery note](https://github.com/emblelabs/odoo-receipt-replay/blob/2cde4ea58ca7dde315c40616b0810493341e621f/README.md) | Five of six fictional orders posted twelve cartons. Only P00004 matched both delivery notes and quantities. We tested our own connectors in Odoo. |
+| [n8n and LangGraph retries](https://www.kaggle.com/datasets/emblelabs/n8n-vs-langgraph-for-ai-workflow-retries) | [Replay four batches of emails](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/9d8ef664b9fc784a196f8dad099c20b88a515bcb/README.md) | With 12 sequential deliveries, each filter passed eight messages using only the batch, and three with history. The test stopped before orders were written. |
+| [GP calls in October](https://www.kaggle.com/datasets/emblelabs/gp-phone-access-in-england-october-2026) | [Rank the Monday surge by volume and percentage](https://github.com/emblelabs/gp-missed-calls/blob/3a8e3186cfc0f0de05e85f23020ba27ed255e123/monday/README.md) | In 8 of 36 areas, Monday calls from 8 to 10 am exceeded the next two hours by at least 50%. Requiring 80% practice coverage left 4 of 30 areas. The missing volumes are unknown. |
+| [GP calls across two months](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026) | [Compare area rates with individual practices](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/README.md) | From September to October, the pooled missed-call rate fell in all 36 areas. It rose at 2,018 of the 4,992 matched practices. Repeat calls count. |
+
+For the inbox comparison, a blanket rejection can leave the queue empty on the right emails even when the agent misunderstood them. [Inspect the proposals and the saved tickets](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral). For the English GP studies, each area is an integrated care board area.
+
+## Ask for the response too
+
+Suppose A offers to match invoice lines. W offers to do that **and** report any differences. Only one person can own each task. Approve A, then W. Ask the supplier to show both the assignment list and the reply to W.
+
+| Rule in our test | Saved assignments | Reply to W |
+| --- | --- | --- |
+| Reject only identical proposals | A and W | `assigned` |
+| Ask for another review after a change | A | `review again` |
+| Reject overlapping work | A | `conflict` |
+
+The last two lists look identical. One sends the manager back to review. The other flags the overlap. Ask who will handle the unassigned reporting work in each case.
+
+To verify, open [the approval records](https://emblelabs.com/assets/research/langgraph-approvals/decisions.csv). Filter `approval_order` to `AWCB` and `step` to 2. Compare `awards` and `outcome` for `exact`, `version` and `overlap`. The separate board exercise is excluded.
+
+Across all 24 orders, look at the history through step three. The saved awards distinguish the three rules in eight orders and the replies in 18. These counts tell you which demonstrations reveal a difference. They cannot tell you how often a conflict will happen at work.
+
+## Recalculate the findings offline
+
+[View the seven results and source filenames as JSON](findings.json). To check the arithmetic, save [fetch.py](fetch.py), [manifest.json](manifest.json) and [reproduce.py](reproduce.py) together in a clean directory. Use Python 3.10 or later. No additional packages are needed.
+
+```sh
+python3 -I -B fetch.py all ./studies
+python3 -I -B reproduce.py ./studies
+```
+
+The first command downloads 17 files into a new directory. Run it once. The second works offline. It checks all 17 files against the manifest, reads eight CSVs and prints the counts for each study. A missing or altered file stops the comparison. If you already have a complete collection, give its path to the second command.
+
+This checks the published data. It does not run the original models, contact a business system or open the ZIP. The methods above explain how each set of records was produced.
+
+## Download individual files
+
 Three studies include a file named `decisions.csv`. One records 28 email decisions, another tracks 384 approval steps, and the third contains 6,160 routing decisions. Keep the files in separate folders so a later download cannot replace an earlier one.
 
 Use a question to read the method or pick a file to open it directly. The numbers in parentheses count data rows. No sign-in is needed.
