@@ -1,10 +1,14 @@
 ## Enterprise AI agents and workflow automation
 
-[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents that connect help desks, inboxes and business systems. Choosing a provider? Ask to see what the system saved.
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents that connect help desks, inboxes and business systems.
+
+**When should you bring in Emble Labs?** Consider us when a change in one system can leave another team working from the wrong record. If your current software can already keep both records in sync and preserve staff edits, start there.
+
+For example, a support rep corrects the customer on a ticket after Sales has already opened a task. [Our proposed CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md) shows what the next rep should see and who decides which customer to contact.
 
 We tested three workflows using fictional data. [Check seven related studies against their source files](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md#recalculate-the-findings-offline).
 
-* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). When the rep left, moving the opportunity alone cost us the open task in a separate lab. [Compare six Odoo handovers](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md). [See how we’d scope a CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
+* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). When the rep left, moving the opportunity alone cost us the open task in a separate lab. [Compare six Odoo handovers](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md).
 * **ERP receiving.** [Two Odoo orders](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) both showed 12 cartons. P00015 waited for fresh approval after an edit. P00010 used the old approval.
 * **Inbox approvals.** [Extra checks in LangGraph](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) cut unwanted tickets from three to one. Two required tickets went missing. [Catch both regressions in a release check](https://github.com/emblelabs/ai-agent-email-evaluation/blob/main/regression/README.md).
 
@@ -28,7 +32,7 @@ In our own release process, [coding agents caught three missing files](https://g
 
 ### Which account should the rep contact?
 
-[Try five support tickets offline](https://github.com/emblelabs/support-ticket-routing/releases/download/desk-review-v1/desk-review.html). For ticket 25, the rep needs to check activity 25 on account 25-C071 before contacting 25-C017. Does the warning on ticket 20 tell you which account to check?
+[Read the warnings on tickets 20 and 25](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/README.md#one-comment-two-very-different-outcomes). Both tickets had a correction number. Only ticket 25 told the rep which account to check before calling. [Try five support tickets offline](https://github.com/emblelabs/support-ticket-routing/releases/download/desk-review-v1/desk-review.html).
 
 ### Which delivery completed the order?
 
@@ -40,7 +44,7 @@ We followed [six fictional orders](https://github.com/emblelabs/odoo-receipt-rep
 
 One manager awards part of a project while another still sees a bid for the whole job. In [24 approval orders](https://github.com/emblelabs/langgraph-approval-tests), checking the entire project left work open 18 times after one pass. Checking only the tasks covered by each decision let unrelated work proceed.
 
-[Print the two-page test](https://github.com/emblelabs/langgraph-approval-tests/releases/download/v1.0.0/approval-check.pdf) · [Inspect two concurrent approvals](https://github.com/emblelabs/langgraph-approval-tests/blob/main/observations/board-race.json)
+[Save the editable two-page form](https://raw.githubusercontent.com/emblelabs/langgraph-approval-tests/main/approval-check.pdf) and record each decision during the demo. [Compare all 96 steps](https://github.com/emblelabs/langgraph-approval-tests/blob/2a895cab975b96d6eced0ad103217fda5abb1de2/returns/README.md#use-your-saved-pdf) to catch a missed award even if the final assignments look right. [Inspect two concurrent approvals](https://github.com/emblelabs/langgraph-approval-tests/blob/main/observations/board-race.json).
 
 ### Three ways to score 8 out of 12 on an AI agent test
 
