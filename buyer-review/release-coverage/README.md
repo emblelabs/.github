@@ -4,7 +4,7 @@
 
 Our team checked 58 files on a staged website. All 58 matched the public release. We still had a gap. Of the 42 files we had added or changed, **11 had no recorded staging comparison**.
 
-One of those files delivered JavaScript for the homepage. We had checked the page itself. Its HTML pointed to a new script with a new filename. Our staging checklist followed the scripts for three other pages and missed that one. Later, all 11 files matched the public site. We found no broken script in this comparison.
+One of those files delivered JavaScript for the homepage. We had checked the page itself. Its HTML pointed to a new script with a new filename. Our staging checklist followed the scripts for three other pages and missed that one. After launch, all 11 public copies matched the build byte for byte. This check cannot tell us whether a script ran correctly.
 
 ## What a buyer can ask for
 
@@ -23,6 +23,12 @@ We compared consecutive builds of our own website. Each row counts files once wi
 For release 5, we generated the staging list from the changes and kept 58 existing checks. We required a matching digest for every item before promotion. The [new ticket audit](https://github.com/emblelabs/support-ticket-routing/blob/5c1926e8ca51815985f7e2cd2f4ba8e19cb54bc8/skills/ticket-routing-audit/SKILL.md) was one of the five changes. Its sample has one wrong assignment under each system. T02 got worse while T04 improved.
 
 [Try the routing audit](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#evaluation-skills) or [book a 10-minute pilot discussion](https://emblelabs.com/book?utm_source=github&utm_medium=referral). Bring a fictional record that an agent could get wrong even when a summary total looks right.
+
+## Check the run without signing in
+
+The [first public run](https://github.com/emblelabs/.github/actions/runs/52270157613) checked the [record at revision 329c8a7](https://github.com/emblelabs/.github/blob/329c8a7593acafb619ac39858c9a31ef040dff2e/buyer-review/release-coverage/files.csv). GitHub requires a sign-in for detailed logs. Anyone can open the [public job results](https://api.github.com/repos/emblelabs/.github/actions/runs/52270157613/jobs) and look under `steps` for both comparisons. GitHub ran our code. We supplied the historical records and wrote the checks.
+
+For the homepage script, filter the CSV to F0073. It first appears in release 1. The build and public values match. The staging field is blank. Compare it with F0300 in release 5, which has the same value in all three fields.
 
 ## Reproduce the counts
 
