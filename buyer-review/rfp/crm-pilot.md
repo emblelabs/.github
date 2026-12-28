@@ -17,6 +17,12 @@ In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-ro
 
 [Check both accounts in Odoo](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/final.csv#L50-L51). A script ran this test. No customer was contacted. With just one automated write allowed, **16 of 25** tickets passed. Allowing one repair of the deliberately shortened text raised that to **17 of 25**. Someone could have removed the text on purpose, so we’d start with manual review.
 
+## Before we switch off the connector
+
+Have someone on your team rebuild the queue from the exports. In our [25-ticket handover](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/desk/README.md), a comment-only export could lose ticket 2. The CRM still held its task.
+
+Then have a second rep find a reassigned task under their own login. In a [separate Odoo 19 trial](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md), we moved the opportunity and archived the original user. The review disappeared. Transferring both first kept the original task. [Run the offline check with a supplier](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/exit-review/crm-handover.zip) using a fictional renewal.
+
 ## What the pilot would cover
 
 1. **Before we connect.** Supply a test queue, two fictional accounts and a saved CRM activity. Your administrator would grant read access to that activity and permission to post one warning in the test queue. Keep production records and outgoing messages disabled.
