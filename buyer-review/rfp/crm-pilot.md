@@ -8,7 +8,7 @@ Emble Labs builds custom AI agents and workflow integrations. We’d propose thi
 
 ## What a sales rep could see
 
-In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md), we used 25 fictional tickets. On two of them, we stopped the connector after it posted a warning. We removed the instructions, leaving just a correction number, then restarted the connector and retried twice. We checked the result through a second account with read access.
+In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md), we used 25 fictional tickets. We shortened five warnings to just the correction number. Here are two of those tickets after a restart and two retries. We checked the result through a second account with read access.
 
 | Ticket | After both retries | Decision |
 | --- | --- | --- |
@@ -29,6 +29,18 @@ Then have a second rep find a reassigned task under their own login. In a [separ
 2. **Where we stop.** We’d compare the approved and current codes after a restart. Stop if a rep can’t identify the task and both accounts, if a retry duplicates the warning, or if any staff edit disappears. Hold incomplete warnings for a person to resolve. Sales keeps final approval.
 3. **What you take away.** We’d provide the rule, [five repeatable checks](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/supplier-test.pdf), the saved results and instructions to switch the connector off. Your administrator would revoke its test access and return the queue to manual review.
 
-This example covers our lab work. Ask for a comparable customer reference separately. Before starting a pilot, we’d agree on a delivery lead, dates, retention and support. Ask for separate setup and monthly quotes at normal and double volume.
+## Who takes over if the integration stops?
+
+Before a trial, agree on a delivery lead, dates and a name beside each decision. This is the split we’d propose for the test queue.
+
+| Decision | Who acts | What to check |
+| --- | --- | --- |
+| Pause the connector | Your administrator revokes the test permission. | A new test ticket stays in the manual queue. No automated comment appears. |
+| Reconcile unfinished work | Emble Labs supplies the saved task IDs and warnings. Your Sales lead checks them against Odoo. | Every disputed account has a reviewer who can find the task. Leave unresolved tickets on hold. |
+| Restart the trial | Your lead authorizes a restart and your administrator restores test access. We’d replay a previously handled ticket with the administrator present. | No duplicate warning appears and the staff edit survives. If either check fails, return to manual review. |
+
+A pilot ends with a handover. Your team decides whether to deploy. Agree separately on the production operator, incident coverage, response times, data retention and support fees. [Compare first-year costs at normal and double volume](quotes/README.md), including staff review time.
+
+These are proposed steps based on fictional tickets. Ask for a comparable customer reference separately.
 
 [Compare our earlier CRM test on tickets 18 and 24](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#crm-handoff) · [Discuss a pilot with Emble Labs in 10 minutes](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
