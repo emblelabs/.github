@@ -14,6 +14,8 @@ Two projects used IBM software. In [one of them](https://www.ibm.com/case-studie
 
 **Need a task for your shortlist?** [Download the supplier brief and evaluator sheet](rfp/README.md). Ask each team to cancel one of two visits and show which reminder will go out.
 
+**Is that a measured saving or a projection?** [Follow the three named customer examples](references/README.md). In the StarLink example, IBM and the joint announcement describe one comparison time differently. [Inspect the nine claims across seven sources](references/claims.csv) before using a figure in a budget.
+
 ## Use the worksheet
 
 1. Take the strongest example a supplier offers. Open **Your review** and give the project a short label. Leave private details out.

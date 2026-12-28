@@ -8,6 +8,7 @@
 
 * **Choosing a platform?** [Compare n8n and LangGraph](https://github.com/emblelabs/n8n-vs-langgraph-retries) on the same twelve deliveries. Both caught repeats in this batch test. [Try the n8n workflow](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/7e7725a9203faf8ee827b62ad35f73a3b4e70aa6/n8n/corrections/README.md) to see what happens when the same request ID arrives with a different office. [Try a later retry](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb) after two other requests. [Check the saved order](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/792392220e65686de235f32630edb1776fb6b516/idempotency/README.md) if a reply goes missing.
 * **Checking a reference?** [See who built the workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md). We also [scored our own booking integration](https://github.com/emblelabs/.github/blob/main/buyer-review/emble-labs.md). [Check how our team caught an incomplete release](https://github.com/emblelabs/.github/blob/main/buyer-review/emble-labs.md#release-check).
+* **Estimating savings?** [Compare the published accounts for StarLink, Radisson and BMW](https://github.com/emblelabs/.github/blob/main/buyer-review/references/README.md). Check which task the customer measured before applying a number to your own team.
 * **Writing an RFP?** [Edit the enterprise AI agent brief](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/template/README.md) and [see what the final screen hides](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/template/review.md).
 * **Running a demo?** [Give suppliers the same two visits](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/README.md). [Swap which visit gets cancelled](https://github.com/emblelabs/.github/blob/main/skills/ai-agent-supplier-test/SKILL.md) and ask both teams to show the reminders.
 * **Testing an inbox agent?** [Write a private test for two suppliers](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/private-trial/README.md). Use fictional emails and keep the answer key offline. Check whether a ticket appeared before approval, even if someone deleted it later.
@@ -101,6 +102,8 @@ In a separate test on 3,080 public BANKING77 requests, a linear classifier sent 
 [Inspect all 77 queues and reproduce both routing methods](https://github.com/emblelabs/support-ticket-routing)
 
 We tried two ways of picking 600 requests for review. Checking disagreements between the models left 122 automatic mismatches. Checking the narrowest gaps between the classifier’s top two choices left 49. One lost-card request still went to the top-up queue. [Inspect ticket 477 and the five categories that got worse](https://github.com/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb).
+
+[What happens when staff have no review slots left?](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/capacity/README.md) At the 98% setting, 684 requests were flagged for 600 slots. What should happen to the other 84? Try the calculation with your own totals.
 
 ### Research on GP phone access in England
 

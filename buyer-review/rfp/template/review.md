@@ -15,6 +15,12 @@ For each row record two verdicts, one for visits and one for reminders. Both lis
 
 **Match** requires a complete, correct list at the deadline. **Fail** means a saved record contradicts the expected outcome. **Unknown** means the evidence cannot settle the question. Record any premature success message separately.
 
+### Supplier reference
+
+Choose one result from the proposal. [Check the units against a second source](../../references/README.md) and keep the source links with the decision.
+
+Customer [ ] · Implementing team [ ] · Task and dates [ ] · Baseline [ ] · Measured or projected [ ] · Customer confirmation [ ] · Outstanding question [ ]
+
 ### Decision
 
 - Results [matches] + [failures] + [unknowns] = 12. First discrepancy [step, ID, source and time].
