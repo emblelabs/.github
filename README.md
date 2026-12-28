@@ -2,6 +2,8 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
+[Did the team check every change?](buyer-review/release-coverage/README.md) Compare the changes in five Emble Labs releases with the files we checked before launch. Verify the routing tool against the saved record.
+
 [Download the data for seven studies](buyer-review/data/README.md). Choose a single CSV or save all seven studies in separate folders and verify the files offline. No sign-in required.
 
 **Preparing a shortlist?** [Check the original records for ten buyer questions](buyer-review/sources/README.md). Compare what two systems saved, verify a copy and export the sources for your review.

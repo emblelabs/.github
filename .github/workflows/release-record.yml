@@ -1,0 +1,35 @@
+name: Verify the Emble Labs release record
+on:
+  push:
+    branches: [main]
+    paths:
+      - buyer-review/release-coverage/**
+      - .github/workflows/release-record.yml
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'emblelabs/.github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read this public revision
+        run: |
+          git init -q
+          git fetch --quiet --depth=1 --no-tags https://github.com/emblelabs/.github.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Compare the recorded checks with all added and changed files
+        working-directory: buyer-review/release-coverage
+        run: |
+          python3 -B -m unittest test_coverage
+          python3 -B coverage.py --check latest >> "$GITHUB_STEP_SUMMARY"
+          result=0
+          python3 -B coverage.py --check all || result=$?
+          test "$result" = 1
+      - name: Compare the public ZIP with the staged and published records
+        working-directory: buyer-review/release-coverage
+        run: |
+          echo >> "$GITHUB_STEP_SUMMARY"
+          python3 -B package_check.py >> "$GITHUB_STEP_SUMMARY"
