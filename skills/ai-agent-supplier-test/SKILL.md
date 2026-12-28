@@ -7,6 +7,10 @@ description: Use Emble Labs’ two-visit evaluation to compare enterprise AI age
 
 One customer has two appointments. In one case the customer changes the earlier visit, in the other the later one. A workflow that always cancels the last visit can look perfect in a single demo.
 
+## If the question is about resending an organizer alert
+
+Use [the separate recovery exercise](references/alerts.md) when a worker stopped during an alert or a buyer asks whether a retry is safe. A clean reminder list cannot settle that question. Capture each operator’s first decision before revealing the mock mail log. Run [recovery.py](scripts/recovery.py) from this folder with Python 3.10 or later for the offline comparison. Never send messages or use a real calendar in this exercise. Report this decision separately from the 12 checks below.
+
 ## Prepare a trial
 
 Work locally. Use [the brief](assets/brief.md) and [trial.py](scripts/trial.py) in this skill folder. The script needs Python 3.10 or later and no packages or credentials. Resolve paths to the skill even if the user keeps their files elsewhere.

@@ -1,0 +1,145 @@
+order,fault_at_minute_5,C_after_minute_5,minute,events,attempts,accepted,saved,outcome
+ABC,none,present,0,B10,new-B10,new-B10,B10,ok
+ABC,none,present,5,A09 B11 C12,new-A09 move-B11 new-C12,new-A09 move-B11 new-C12,A09 B11 C12,ok
+ABC,none,present,10,A09 B11 C12,,,A09 B11 C12,ok
+ABC,none,present,15,A09 B11 C12,,,A09 B11 C12,ok
+ABC,none,absent,0,B10,new-B10,new-B10,B10,ok
+ABC,none,absent,5,A09 B11 C12,new-A09 move-B11 new-C12,new-A09 move-B11 new-C12,A09 B11 C12,ok
+ABC,none,absent,10,A09 B11,,,A09 B11 C12,ok
+ABC,none,absent,15,A09 B11,,,A09 B11 C12,ok
+ABC,reject,present,0,B10,new-B10,new-B10,B10,ok
+ABC,reject,present,5,A09 B11 C12,new-A09 move-B11,new-A09,A09 B10,rejected
+ABC,reject,present,10,A09 B11 C12,move-B11 new-C12,move-B11 new-C12,A09 B11 C12,ok
+ABC,reject,present,15,A09 B11 C12,,,A09 B11 C12,ok
+ABC,reject,absent,0,B10,new-B10,new-B10,B10,ok
+ABC,reject,absent,5,A09 B11 C12,new-A09 move-B11,new-A09,A09 B10,rejected
+ABC,reject,absent,10,A09 B11,move-B11,move-B11,A09 B11,ok
+ABC,reject,absent,15,A09 B11,,,A09 B11,ok
+ABC,write,present,0,B10,new-B10,new-B10,B10,ok
+ABC,write,present,5,A09 B11 C12,new-A09 move-B11,new-A09 move-B11,A09 B10,unsaved
+ABC,write,present,10,A09 B11 C12,move-B11 new-C12,move-B11 new-C12,A09 B11 C12,ok
+ABC,write,present,15,A09 B11 C12,,,A09 B11 C12,ok
+ABC,write,absent,0,B10,new-B10,new-B10,B10,ok
+ABC,write,absent,5,A09 B11 C12,new-A09 move-B11,new-A09 move-B11,A09 B10,unsaved
+ABC,write,absent,10,A09 B11,move-B11,move-B11,A09 B11,ok
+ABC,write,absent,15,A09 B11,,,A09 B11,ok
+ACB,none,present,0,B10,new-B10,new-B10,B10,ok
+ACB,none,present,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12 move-B11,A09 B11 C12,ok
+ACB,none,present,10,A09 C12 B11,,,A09 B11 C12,ok
+ACB,none,present,15,A09 C12 B11,,,A09 B11 C12,ok
+ACB,none,absent,0,B10,new-B10,new-B10,B10,ok
+ACB,none,absent,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12 move-B11,A09 B11 C12,ok
+ACB,none,absent,10,A09 B11,,,A09 B11 C12,ok
+ACB,none,absent,15,A09 B11,,,A09 B11 C12,ok
+ACB,reject,present,0,B10,new-B10,new-B10,B10,ok
+ACB,reject,present,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12,A09 B10 C12,rejected
+ACB,reject,present,10,A09 C12 B11,move-B11,move-B11,A09 B11 C12,ok
+ACB,reject,present,15,A09 C12 B11,,,A09 B11 C12,ok
+ACB,reject,absent,0,B10,new-B10,new-B10,B10,ok
+ACB,reject,absent,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12,A09 B10 C12,rejected
+ACB,reject,absent,10,A09 B11,move-B11,move-B11,A09 B11 C12,ok
+ACB,reject,absent,15,A09 B11,,,A09 B11 C12,ok
+ACB,write,present,0,B10,new-B10,new-B10,B10,ok
+ACB,write,present,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12 move-B11,A09 B10 C12,unsaved
+ACB,write,present,10,A09 C12 B11,move-B11,move-B11,A09 B11 C12,ok
+ACB,write,present,15,A09 C12 B11,,,A09 B11 C12,ok
+ACB,write,absent,0,B10,new-B10,new-B10,B10,ok
+ACB,write,absent,5,A09 C12 B11,new-A09 new-C12 move-B11,new-A09 new-C12 move-B11,A09 B10 C12,unsaved
+ACB,write,absent,10,A09 B11,move-B11,move-B11,A09 B11 C12,ok
+ACB,write,absent,15,A09 B11,,,A09 B11 C12,ok
+BAC,none,present,0,B10,new-B10,new-B10,B10,ok
+BAC,none,present,5,B11 A09 C12,move-B11 new-A09 new-C12,move-B11 new-A09 new-C12,A09 B11 C12,ok
+BAC,none,present,10,B11 A09 C12,,,A09 B11 C12,ok
+BAC,none,present,15,B11 A09 C12,,,A09 B11 C12,ok
+BAC,none,absent,0,B10,new-B10,new-B10,B10,ok
+BAC,none,absent,5,B11 A09 C12,move-B11 new-A09 new-C12,move-B11 new-A09 new-C12,A09 B11 C12,ok
+BAC,none,absent,10,B11 A09,,,A09 B11 C12,ok
+BAC,none,absent,15,B11 A09,,,A09 B11 C12,ok
+BAC,reject,present,0,B10,new-B10,new-B10,B10,ok
+BAC,reject,present,5,B11 A09 C12,move-B11,,B10,rejected
+BAC,reject,present,10,B11 A09 C12,move-B11 new-A09 new-C12,move-B11 new-A09 new-C12,A09 B11 C12,ok
+BAC,reject,present,15,B11 A09 C12,,,A09 B11 C12,ok
+BAC,reject,absent,0,B10,new-B10,new-B10,B10,ok
+BAC,reject,absent,5,B11 A09 C12,move-B11,,B10,rejected
+BAC,reject,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11,ok
+BAC,reject,absent,15,B11 A09,,,A09 B11,ok
+BAC,write,present,0,B10,new-B10,new-B10,B10,ok
+BAC,write,present,5,B11 A09 C12,move-B11,move-B11,B10,unsaved
+BAC,write,present,10,B11 A09 C12,move-B11 new-A09 new-C12,move-B11 new-A09 new-C12,A09 B11 C12,ok
+BAC,write,present,15,B11 A09 C12,,,A09 B11 C12,ok
+BAC,write,absent,0,B10,new-B10,new-B10,B10,ok
+BAC,write,absent,5,B11 A09 C12,move-B11,move-B11,B10,unsaved
+BAC,write,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11,ok
+BAC,write,absent,15,B11 A09,,,A09 B11,ok
+BCA,none,present,0,B10,new-B10,new-B10,B10,ok
+BCA,none,present,5,B11 C12 A09,move-B11 new-C12 new-A09,move-B11 new-C12 new-A09,A09 B11 C12,ok
+BCA,none,present,10,B11 C12 A09,,,A09 B11 C12,ok
+BCA,none,present,15,B11 C12 A09,,,A09 B11 C12,ok
+BCA,none,absent,0,B10,new-B10,new-B10,B10,ok
+BCA,none,absent,5,B11 C12 A09,move-B11 new-C12 new-A09,move-B11 new-C12 new-A09,A09 B11 C12,ok
+BCA,none,absent,10,B11 A09,,,A09 B11 C12,ok
+BCA,none,absent,15,B11 A09,,,A09 B11 C12,ok
+BCA,reject,present,0,B10,new-B10,new-B10,B10,ok
+BCA,reject,present,5,B11 C12 A09,move-B11,,B10,rejected
+BCA,reject,present,10,B11 C12 A09,move-B11 new-C12 new-A09,move-B11 new-C12 new-A09,A09 B11 C12,ok
+BCA,reject,present,15,B11 C12 A09,,,A09 B11 C12,ok
+BCA,reject,absent,0,B10,new-B10,new-B10,B10,ok
+BCA,reject,absent,5,B11 C12 A09,move-B11,,B10,rejected
+BCA,reject,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11,ok
+BCA,reject,absent,15,B11 A09,,,A09 B11,ok
+BCA,write,present,0,B10,new-B10,new-B10,B10,ok
+BCA,write,present,5,B11 C12 A09,move-B11,move-B11,B10,unsaved
+BCA,write,present,10,B11 C12 A09,move-B11 new-C12 new-A09,move-B11 new-C12 new-A09,A09 B11 C12,ok
+BCA,write,present,15,B11 C12 A09,,,A09 B11 C12,ok
+BCA,write,absent,0,B10,new-B10,new-B10,B10,ok
+BCA,write,absent,5,B11 C12 A09,move-B11,move-B11,B10,unsaved
+BCA,write,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11,ok
+BCA,write,absent,15,B11 A09,,,A09 B11,ok
+CAB,none,present,0,B10,new-B10,new-B10,B10,ok
+CAB,none,present,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09 move-B11,A09 B11 C12,ok
+CAB,none,present,10,C12 A09 B11,,,A09 B11 C12,ok
+CAB,none,present,15,C12 A09 B11,,,A09 B11 C12,ok
+CAB,none,absent,0,B10,new-B10,new-B10,B10,ok
+CAB,none,absent,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09 move-B11,A09 B11 C12,ok
+CAB,none,absent,10,A09 B11,,,A09 B11 C12,ok
+CAB,none,absent,15,A09 B11,,,A09 B11 C12,ok
+CAB,reject,present,0,B10,new-B10,new-B10,B10,ok
+CAB,reject,present,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09,A09 B10 C12,rejected
+CAB,reject,present,10,C12 A09 B11,move-B11,move-B11,A09 B11 C12,ok
+CAB,reject,present,15,C12 A09 B11,,,A09 B11 C12,ok
+CAB,reject,absent,0,B10,new-B10,new-B10,B10,ok
+CAB,reject,absent,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09,A09 B10 C12,rejected
+CAB,reject,absent,10,A09 B11,move-B11,move-B11,A09 B11 C12,ok
+CAB,reject,absent,15,A09 B11,,,A09 B11 C12,ok
+CAB,write,present,0,B10,new-B10,new-B10,B10,ok
+CAB,write,present,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09 move-B11,A09 B10 C12,unsaved
+CAB,write,present,10,C12 A09 B11,move-B11,move-B11,A09 B11 C12,ok
+CAB,write,present,15,C12 A09 B11,,,A09 B11 C12,ok
+CAB,write,absent,0,B10,new-B10,new-B10,B10,ok
+CAB,write,absent,5,C12 A09 B11,new-C12 new-A09 move-B11,new-C12 new-A09 move-B11,A09 B10 C12,unsaved
+CAB,write,absent,10,A09 B11,move-B11,move-B11,A09 B11 C12,ok
+CAB,write,absent,15,A09 B11,,,A09 B11 C12,ok
+CBA,none,present,0,B10,new-B10,new-B10,B10,ok
+CBA,none,present,5,C12 B11 A09,new-C12 move-B11 new-A09,new-C12 move-B11 new-A09,A09 B11 C12,ok
+CBA,none,present,10,C12 B11 A09,,,A09 B11 C12,ok
+CBA,none,present,15,C12 B11 A09,,,A09 B11 C12,ok
+CBA,none,absent,0,B10,new-B10,new-B10,B10,ok
+CBA,none,absent,5,C12 B11 A09,new-C12 move-B11 new-A09,new-C12 move-B11 new-A09,A09 B11 C12,ok
+CBA,none,absent,10,B11 A09,,,A09 B11 C12,ok
+CBA,none,absent,15,B11 A09,,,A09 B11 C12,ok
+CBA,reject,present,0,B10,new-B10,new-B10,B10,ok
+CBA,reject,present,5,C12 B11 A09,new-C12 move-B11,new-C12,B10 C12,rejected
+CBA,reject,present,10,C12 B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11 C12,ok
+CBA,reject,present,15,C12 B11 A09,,,A09 B11 C12,ok
+CBA,reject,absent,0,B10,new-B10,new-B10,B10,ok
+CBA,reject,absent,5,C12 B11 A09,new-C12 move-B11,new-C12,B10 C12,rejected
+CBA,reject,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11 C12,ok
+CBA,reject,absent,15,B11 A09,,,A09 B11 C12,ok
+CBA,write,present,0,B10,new-B10,new-B10,B10,ok
+CBA,write,present,5,C12 B11 A09,new-C12 move-B11,new-C12 move-B11,B10 C12,unsaved
+CBA,write,present,10,C12 B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11 C12,ok
+CBA,write,present,15,C12 B11 A09,,,A09 B11 C12,ok
+CBA,write,absent,0,B10,new-B10,new-B10,B10,ok
+CBA,write,absent,5,C12 B11 A09,new-C12 move-B11,new-C12 move-B11,B10 C12,unsaved
+CBA,write,absent,10,B11 A09,move-B11 new-A09,move-B11 new-A09,A09 B11 C12,ok
+CBA,write,absent,15,B11 A09,,,A09 B11 C12,ok

@@ -2,7 +2,7 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
 
-[Try a failure in our booking workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/README.md). Three alerts, two bookings. Run the offline test to find out which booking the organizer would miss.
+[Try a failure in our booking workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/README.md). Three alerts, two bookings. Run the offline test to find out which booking the organizer would miss. Then [decide whether to resend an alert after a crash](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/recovery/README.md).
 
 [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf) · [Discuss a workflow with us](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief)
 

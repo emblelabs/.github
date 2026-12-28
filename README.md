@@ -2,6 +2,8 @@
 
 **Testing recovery after an interruption?** [Replay three booking changes](buyer-review/booking-replay/README.md). In one example the mail service accepts three alerts, but one booking is missing and another appears twice. Inspect the 144 simulated calendar checks and run the test without an account.
 
+**Is it safe to retry?** [Compare two crashes](buyer-review/booking-replay/recovery/README.md), one just before the simulated mail service accepts an alert and one just after. Ask each supplier how the operator could tell them apart.
+
 **Choosing a team to build a custom AI agent?** [Read the RFP template](buyer-review/rfp/template/README.md) or [download both Word documents](https://github.com/emblelabs/.github/releases/tag/ai-agent-rfp-v1.0.0). Send the supplier brief on its own. Use the [worked review](buyer-review/rfp/template/review.md) to score the demo.
 
 **Comparing suppliers?** [Run one field service demo with every team](buyer-review/rfp/README.md). Three of our four workflows returned all six counts correctly. Only one saved the correct visits and reminders every time.

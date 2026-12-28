@@ -30,6 +30,8 @@ We tried all six orders, each with three conditions and with C either present or
 
 For a supplier demo, ask for each booking’s attempted alert, mail acceptance and saved start time after a failed poll and its retry. Check what happens to a booking that disappears between those polls.
 
+[Try a recovery plan for the same 36 cases](recovery/README.md). Check whether C gets its own alert while the operator investigates B.
+
 ## What the evidence covers
 
 We recorded the CSV locally by running the unmodified Emble Labs organizer alert script with a simulated clock, calendar, mail service, lock and storage. Each run starts empty. Only saved properties persist between polls. The public replay models the alert loop for eligible synthetic bookings. The private script is excluded.
