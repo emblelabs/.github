@@ -2,6 +2,8 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
+**Use Codex or Claude Code?** [Install one supplier check](buyer-review/install/README.md) and try the fictional records. Two help desks each got one ticket wrong. Find out which mistake the switch introduced.
+
 [Did the team check every change?](buyer-review/release-coverage/README.md) Compare the changes in five Emble Labs releases with the files we checked before launch. Verify the routing tool against the saved record.
 
 [Download the data for seven studies](buyer-review/data/README.md). Five orders in our Odoo test showed twelve cartons received. Only one matched the delivery notes. [Recalculate the results offline](buyer-review/data/README.md#recalculate-the-findings-offline) or [inspect the counts](buyer-review/data/findings.json). No sign-in required.

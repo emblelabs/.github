@@ -1,0 +1,36 @@
+{
+  "name": "emble-labs",
+  "plugins": [
+    {
+      "name": "appointment-review",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/emblelabs/.github.git",
+        "sha": "11d08f31edba0a10b370cf243bb8619d42d06994"
+      },
+      "description": "Compare two vendors on the same two fictional appointments. Check cancellations, stale reminders and duplicate requests.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "routing-review",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/emblelabs/support-ticket-routing.git",
+        "sha": "460eb03f2815ff740812c41a38dbad5675d4b94b"
+      },
+      "description": "Compare help desk routes and CRM handoffs. Find a new routing error even when the total error count stays the same.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "interface": {
+    "displayName": "Emble Labs"
+  }
+}
