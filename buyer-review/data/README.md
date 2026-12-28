@@ -2,7 +2,7 @@
 
 **Which delivery closed the order?** Five test orders in Odoo showed all twelve cartons received. Only P00004 had ten from GRN-318 and two from GRN-319. During a demo, ask the supplier to open the two transfers and match the numbers to the delivery notes.
 
-[Check the results from all seven studies](#check-the-results) · [Download individual files](#download-individual-files) · [Recalculate the findings offline](#recalculate-the-findings-offline)
+[Run the receipt check in Jupyter](verify-a-study.ipynb) · [Check the results from all seven studies](#check-the-results) · [Download individual files](#download-individual-files) · [Recalculate the findings offline](#recalculate-the-findings-offline)
 
 ## Check the results
 
@@ -35,6 +35,20 @@ The last two lists look identical. One sends the manager back to review. The oth
 To verify, open [the approval records](https://emblelabs.com/assets/research/langgraph-approvals/decisions.csv). Filter `approval_order` to `AWCB` and `step` to 2. Compare `awards` and `outcome` for `exact`, `version` and `overlap`. The separate board exercise is excluded.
 
 Across all 24 orders, look at the history through step three. The saved awards distinguish the three rules in eight orders and the replies in 18. These counts tell you which demonstrations reveal a difference. They cannot tell you how often a conflict will happen at work.
+
+## Check one study
+
+[Open the notebook](verify-a-study.ipynb) to see the two transfers for P00004. To check them offline, use **Download raw file** and run all cells in Jupyter with Python 3.10 or later. The twelve transfer lines are included. No Odoo account or API key is needed.
+
+To check another study, set `study` and `folder` in the notebook and run all cells again. Read the last result. The opening example always shows the same six orders. Use the [original CSV files](#download-individual-files) with their exact names. Several studies use `decisions.csv`, so the notebook checks the bytes before calculating.
+
+**Already have the approval CSV?** Save [fetch.py](fetch.py), [manifest.json](manifest.json) and [reproduce.py](reproduce.py) together. From that directory, run this command with the path to the folder that contains `decisions.csv`.
+
+```sh
+python3 -I -B reproduce.py --study approvals --flat ./approvals
+```
+
+This checks only the CSVs used in the selected calculation. To verify every file in a study, including supporting material, [save the study with Python](#save-a-study-with-python).
 
 ## Recalculate the findings offline
 
@@ -73,14 +87,15 @@ Use a question to read the method or pick a file to open it directly. The number
 
 ## Save a study with Python
 
-With Python 3.10 or later, save [fetch.py](fetch.py) and [manifest.json](manifest.json) together. Open a terminal in that folder. Choose a new folder name for a download.
+With Python 3.10 or later, save [fetch.py](fetch.py), [manifest.json](manifest.json) and [reproduce.py](reproduce.py) together. Open a terminal in that folder. Choose a new folder name for a download.
 
 ```sh
 python3 -I -B fetch.py approvals ./sample
 python3 -I -B fetch.py approvals ./sample --verify
+python3 -I -B reproduce.py --study approvals ./sample
 ```
 
-The first command requests just the two approval files from emblelabs.com and checks their sizes and SHA-256 digests before saving them to `sample/approvals`. The second checks the saved files offline. Use the folder key from the table to choose a different study, or use `all` and a new destination to fetch all 17 files. The GP archive includes copies of its two linked tables. The check covers listed files and leaves archives closed.
+The first command requests just the two approval files from emblelabs.com and checks their sizes and SHA-256 digests before saving them to `sample/approvals`. The second checks the saved files offline. The third verifies them again and prints the approval results. Use the folder key from the table to choose a different study, or use `all` and a new destination to fetch all 17 files. The GP archive includes copies of its two linked tables. The check covers listed files and leaves archives closed.
 
 ## Scope and credit
 

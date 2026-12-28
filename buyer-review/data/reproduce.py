@@ -1,4 +1,4 @@
-"""Recalculate seven findings from a complete local fetch.py collection, offline."""
+"""Recalculate one study or all seven from verified local records, offline."""
 import argparse
 import csv
 from collections import defaultdict
@@ -125,34 +125,66 @@ CALCULATIONS = {
 }
 
 
-def reproduce(folder):
-    studies = fetch.manifest()
-    count = fetch.collect(studies, folder, verify=True)
+def _calculate(folder, study, manifest, flat):
+    calculate, *names = CALCULATIONS[study]
+    items = {Path(item["url"]).name: item for item in manifest[study]}
+    sources = names if flat else [f"{study}/{name}" for name in names]
 
-    def read_csv(study, name):
-        # Check the exact bytes used for arithmetic in case a file changed after collection.
-        item = next(item for item in studies[study] if item["url"].endswith("/" + name))
-        data = (folder / study / name).read_bytes()
-        if sha256(data).hexdigest() != item["sha256"]:
-            raise ValueError(f"File changed during verification: {study}/{name}")
+    def read_csv(source):
+        path = folder / source
+        item = items[path.name]
+        if (folder.is_symlink() or path.parent.is_symlink() or path.is_symlink()
+                or not path.is_file() or path.stat().st_size != item["size"]):
+            raise ValueError(f"Missing file, link or wrong size: {source}")
+        # Verify the exact bytes fed to the calculation, even after a full collection check.
+        with path.open("rb") as file:
+            data = file.read(item["size"] + 1)
+        if len(data) != item["size"] or sha256(data).hexdigest() != item["sha256"]:
+            raise ValueError(f"File differs from this release: {source}")
         rows = list(csv.DictReader(StringIO(data.decode("utf-8-sig"), newline="")))
         if len(rows) != item["rows"]:
-            raise ValueError(f"Unexpected record count: {study}/{name}")
+            raise ValueError(f"Unexpected record count: {source}")
         return rows
 
-    results = {}
-    for study, (calculate, *names) in CALCULATIONS.items():
-        result = calculate(*(read_csv(study, name) for name in names))
-        results[study] = {"sources": [f"{study}/{name}" for name in names], "counts": result}
-    return {"verified_files": count, "studies": results}
+    return {"sources": sources, "counts": calculate(*(read_csv(source) for source in sources))}
+
+
+def reproduce_flat(folder, study, manifest):
+    """Read just the selected calculation's CSVs in one folder against the pinned manifest."""
+    if study not in CALCULATIONS:
+        raise ValueError("Select exactly one study with --study for flat input")
+    result = _calculate(Path(folder), study, manifest, flat=True)
+    return {"verified_files": len(result["sources"]), "verified_paths": result["sources"],
+            "studies": {study: result}}
+
+
+def reproduce(folder, study=None, flat=False):
+    """Verify a fetch root by default. Use flat=True for a single unpacked dataset."""
+    manifest = fetch.manifest()
+    if flat:
+        return reproduce_flat(folder, study, manifest)
+    if study is not None and study not in CALCULATIONS:
+        raise ValueError(f"Unknown study: {study}")
+    folder = Path(folder)
+    selected = manifest if study is None else {study: manifest[study]}
+    count = fetch.collect(selected, folder, verify=True)
+    keys = CALCULATIONS if study is None else [study]
+    results = {key: _calculate(folder, key, manifest, flat=False) for key in keys}
+    report = {"verified_files": count, "studies": results}
+    if study is not None:
+        report["verified_paths"] = [f"{study}/{Path(item['url']).name}" for item in selected[study]]
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="Directory saved by fetch.py all")
+    parser.add_argument("folder", type=Path, help="Root saved by fetch.py or, with --flat, a CSV folder")
+    parser.add_argument("--study", choices=CALCULATIONS, help="Check one study instead of all seven")
+    parser.add_argument("--flat", action="store_true",
+                        help="Verify only calculation CSVs directly in the folder. Requires --study.")
     args = parser.parse_args()
     try:
-        report = reproduce(args.folder)
+        report = reproduce(args.folder, args.study, args.flat)
     except (OSError, ValueError, csv.Error, KeyError) as error:
         parser.exit(1, f"Could not reproduce the findings. {error}\n")
     print(json.dumps(report, indent=2))

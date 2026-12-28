@@ -33,7 +33,7 @@ In our own release process, [coding agents caught three missing files](https://g
 
 We followed [six fictional orders](https://github.com/emblelabs/odoo-receipt-replay) through to [draft vendor bills in Odoo](https://github.com/emblelabs/odoo-receipt-replay/blob/2cde4ea58ca7dde315c40616b0810493341e621f/invoice/README.md). Five totals matched. Four hid a repeated receipt or a different item. See which reviewer could send the discrepancy to purchasing.
 
-[Check a supplier’s approval records](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/supplier/README.md) against the edits that came first.
+[Run the receipt check offline](https://github.com/emblelabs/.github/blob/main/buyer-review/data/verify-a-study.ipynb) with the twelve original transfer lines. [Check a supplier’s approval records](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/supplier/README.md) against the edits that came first.
 
 ### What if two managers approve overlapping work?
 

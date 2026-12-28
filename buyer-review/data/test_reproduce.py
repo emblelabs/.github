@@ -1,4 +1,5 @@
 """Offline examples for the calculations and the file integrity gate."""
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import sys
@@ -96,3 +97,84 @@ class ReproduceTests(unittest.TestCase):
         result = reproduce.matched([area, dict(area, level="England"), dict(area, level="Region")])
         self.assertEqual(result["matched_practices"], 80)
         self.assertEqual(result["practices_with_higher_october_rate"], 19)
+
+
+class SingleStudyTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.folder = self.root / "inbox"
+        self.folder.mkdir()
+        self.csv = self.folder / "decisions.csv"
+        data = (b"batch,action,employee_id,expected,expected_id,if_approved,with_checks,if_declined\n"
+                b"followup,draft,E-102,clarify,,0,0,0\n")
+        self.csv.write_bytes(data)
+        self.manifest = fetch.manifest()
+
+        def pin(study, name, contents):
+            item = next(item for item in self.manifest[study] if Path(item["url"]).name == name)
+            item.update(size=len(contents), sha256=sha256(contents).hexdigest(), rows=1)
+
+        pin("inbox", "decisions.csv", data)
+        pin("inbox", "requests.csv", b"request\nexample\n")
+        # Another study's file shares the name and length but has different bytes.
+        pin("approvals", "decisions.csv", data.replace(b"E-102", b"E-103"))
+        for mock in (patch.object(fetch, "manifest", return_value=self.manifest),
+                     patch.object(fetch, "download", side_effect=AssertionError("Unexpected download"))):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def test_fetch_root_requires_the_whole_selected_study(self):
+        with self.assertRaisesRegex(ValueError, "requests.csv"):
+            reproduce.reproduce(self.root, study="inbox")
+        (self.folder / "requests.csv").write_bytes(b"request\nexample\n")
+        report = reproduce.reproduce(self.root, study="inbox")
+        self.assertEqual(report["verified_files"], 2)
+        self.assertCountEqual(report["verified_paths"], ["inbox/requests.csv", "inbox/decisions.csv"])
+        self.assertEqual(list(report["studies"]), ["inbox"])
+        self.assertEqual(report["studies"]["inbox"]["sources"], ["inbox/decisions.csv"])
+        with self.assertRaisesRegex(ValueError, "Missing file"):
+            reproduce.reproduce(self.root)
+
+    def test_flat_checks_only_named_calculation_inputs(self):
+        (self.folder / "requests.csv").write_bytes(b"unused")
+        report = reproduce.reproduce(self.folder, study="inbox", flat=True)
+        self.assertEqual(report["verified_files"], 1)
+        self.assertEqual(report["verified_paths"], ["decisions.csv"])
+        self.assertEqual(report["studies"]["inbox"]["sources"], ["decisions.csv"])
+        self.assertEqual(report["studies"]["inbox"]["counts"]["policies"]["if_approved"],
+                         {"right_queue": 1, "right_proposal_and_queue": 0})
+
+    def test_flat_requires_explicit_study_and_checks_for_filename_collision(self):
+        with self.assertRaisesRegex(ValueError, "--study"):
+            reproduce.reproduce(self.folder, flat=True)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            reproduce.reproduce(self.folder, study="approvals", flat=True)
+        with self.assertRaisesRegex(ValueError, "Unknown study"):
+            reproduce.reproduce(self.root, study="../inbox")
+        with self.assertRaisesRegex(ValueError, "Missing file"):
+            reproduce.reproduce(self.root, study="inbox", flat=True)
+
+    def test_flat_refuses_links_and_changed_files(self):
+        alias = self.root / "linked"
+        alias.symlink_to(self.folder, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "link"):
+            reproduce.reproduce(alias, study="inbox", flat=True)
+        original = self.csv.rename(self.folder / "original.csv")
+        self.csv.symlink_to(original)
+        with self.assertRaisesRegex(ValueError, "link"):
+            reproduce.reproduce(self.folder, study="inbox", flat=True)
+        self.csv.unlink()
+        self.csv.write_bytes(original.read_bytes().replace(b"E-102", b"E-103"))
+        with self.assertRaisesRegex(ValueError, "differs"):
+            reproduce.reproduce(self.folder, study="inbox", flat=True)
+        self.csv.write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "size"):
+            reproduce.reproduce(self.folder, study="inbox", flat=True)
+
+    def test_flat_checks_record_count(self):
+        for item in self.manifest["inbox"]:
+            item["rows"] = 2
+        with self.assertRaisesRegex(ValueError, "record count"):
+            reproduce.reproduce(self.folder, study="inbox", flat=True)

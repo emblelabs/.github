@@ -18,6 +18,12 @@ For a purchasing decision, keep the two records together. Ask how many compariso
 
 Radisson also appears in a [separate investment study](https://cloud.google.com/customers/radisson-ai) about allocating hotel marketing spend. Keep those results on a separate line. If you are hiring a team to localize content, ask for approved ads per staff hour, including editing and review. A return on ad spend answers a different question.
 
+[Radisson’s own account in PhocusWire](https://www.phocuswire.com/interviews/technology/ai-transformation-travel-series-radisson-velit-dundar) puts the 50% figure in the global media team. The same interview reports a 19% lift in direct booking conversion from a price match feature. It does not say Accenture built that feature.
+
+**Did an AI assistant recommend the hotel more often?** [OpenAI’s account of the Radisson plugin](https://openai.com/index/radisson/) credits Accenture with building the MCP server and APIs. Automatic suggestions required the plugin to be installed. Guests compared hotels in ChatGPT and completed bookings on Radisson’s site. In July and August 2026 the booking rate per visit via the plugin was about 1.5 times the organic search rate. The report gives neither the number of visits nor the share of unprompted hotel searches that mentioned Radisson.
+
+For a booking pilot, ask for visits, appointments booked and cancellations over the same period for each channel. Count the click that opens a calendar separately.
+
 ## BMW North America and Accenture · What was the unit of work?
 
 The [first supplier report, page 4](https://www.accenture.com/content/dam/accenture/final/capabilities/technology/cloud/document/POV-from-Davos-2024-200-level-GenAI-Sessions-Marketing_And_Sales_GenAI.pdf#page=4) describes a 30% reduction in the time needed for a vehicle configuration lookup. The [second, page 26](https://www.accenture.com/content/dam/accenture/final/accenture-com/document-3/Accenture-Front-Runners-Guide-Scaling-AI-2025-POV.pdf#page=26) gives a 30–40% productivity figure for workers using the platform.
@@ -37,4 +43,4 @@ For evidence of a system we operate, [check the split between our own work and G
 3. Compare the units, dates and populations. Mark estimates separately from observed figures. Record the question a reference check still needs to answer.
 4. For a pilot, decide what would count as a failure. [Compare a software platform, your team and an implementation partner](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose) and give every candidate the same test.
 
-**Scope.** On December 28, 2026, Emble Labs followed all three named customers among nine client examples in [our original 19 records](../source-review.csv) from two supplier answers. Three claim rows use sources from the original answers. Six use follow-up sources that we found separately. The table marks each one. We used AI assistance to compare the published accounts. The table records public statements, with no audit of a customer’s internal results. This small sample cannot rank the firms or establish what other buyers receive.
+**Scope.** On December 28, 2026, Emble Labs followed all three named customers among nine client examples in [our original 19 records](../source-review.csv) from two supplier answers. Three claim rows use sources from the original answers. Nine use follow-up sources that we found separately. The table marks each one. We used AI assistance to compare the published accounts. The table records public statements, with no audit of a customer’s internal results. This small sample cannot rank the firms or establish what other buyers receive.
