@@ -6,6 +6,8 @@
 
 **Evaluating Emble Labs?** Start with [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf). [Check our booking example](emble-labs.md) to separate the work we did from the service Google provides.
 
+Evaluating a support agent? [Inspect a disputed request as three staff members](branch-routing.md). We could verify who owned the work and who else could read it.
+
 Already have a shortlist? [Send the same RFP to each team](rfp/template/README.md) and [check each reply](rfp/template/review.md).
 
 Buying a reporting agent? [Test what happens when the weekend figures are missing](#which-report-covers-the-weekend).

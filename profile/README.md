@@ -14,6 +14,7 @@ In our own release process, [coding agents caught three missing files](https://g
 
 ## Compare suppliers
 
+* **Check who can read the ticket.** We assigned seven disputed requests to one reviewer. [See what both branches could still read](https://github.com/emblelabs/.github/blob/main/buyer-review/branch-routing.md).
 * **Test a reporting agent.** Two calculations for Essex both give 55.72%. Only one covers weekends. [Check whether the agent can tell which report to use](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md#which-report-covers-the-weekend).
 * **Compare two bids.** Which supplier costs less if demand doubles? [Use the offline worksheet](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/quotes/README.md) to price retries and staff time separately.
 * **Check the source behind the answer.** Our test office moved the pass desk. [All three answers cited the right page and gave the old location](https://github.com/emblelabs/ai-agent-email-evaluation/blob/9d7e818d39cf7cd5209203e769cf4bdf41b8a033/knowledge/README.md). [Try the handover](https://github.com/emblelabs/ai-agent-email-evaluation/blob/7d523eaaa29dd6c0859a23b3c13cb91a44295279/knowledge/HANDOVER.md) with someone who didn’t build the workflow.
