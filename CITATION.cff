@@ -1,17 +1,21 @@
 cff-version: 1.2.0
-message: "Please cite the experiment and specify which set of emails and approval rule you used."
-type: dataset
+message: "Cite the evaluation tools as a collection or select a specific study and revision from buyer-review/sources/README.md."
+type: software
 authors:
   - name: "Emble Labs"
-title: "Emble Labs enterprise AI agent evaluation with LangGraph and 28 fictional emails"
-version: "1"
-date-released: "2026-12-27"
-url: "https://emblelabs.com/enterprise-ai-agents#inbox-test"
-repository: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"
+title: "Emble Labs evaluation tools for enterprise AI agents and workflow integrations"
 repository-code: "https://github.com/emblelabs/.github"
-abstract: "Scripted approvals applied to AI drafts for 16 initial building pass requests and 12 follow-up cases. The analysis compares the costs of missed and unwanted tickets using only the follow-up cases."
+url: "https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md"
+abstract: "Supplier evaluation tools, fictional test cases, executable replays and evidence from Emble Labs' own operations. The collection covers approvals, delivery retries, scheduling and how to verify changes saved by an integration."
 keywords:
   - AI agent evaluation
   - enterprise workflows
-  - LangGraph
-  - ticket approvals
+  - supplier selection
+  - workflow integration
+references:
+  - type: data
+    title: "AI Agent Evaluation with LangGraph and 28 Emails"
+    authors:
+      - name: "Emble Labs"
+    version: "1"
+    url: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "emble-receipts",
+    "type": "report",
+    "title": "Approvals after a goods receipt changes in Odoo 19",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md",
+    "note": "Scripted receiving policy in a disposable database. Other policies can permit a restored value. Source revision f64067d7fbc438c73584b49889212d1cdbd95a4e."
+  },
+  {
+    "id": "emble-handoff",
+    "type": "report",
+    "title": "A corrected support ticket after a CRM write",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md",
+    "note": "Local Gitea and Odoo CRM test with fictional accounts. Source revision 189dd6cccda39511284368abe8d9d867950cae3d."
+  },
+  {
+    "id": "emble-retries",
+    "type": "report",
+    "title": "Repeated workflow deliveries in n8n and LangGraph",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/README.md",
+    "note": "Local recorded runs. Passing a filter does not prove that an order was saved. Source revision 1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204."
+  },
+  {
+    "id": "emble-overlap",
+    "type": "report",
+    "title": "Approval order and task overlaps in LangGraph",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/README.md",
+    "note": "Three application rules. These sequences ran one decision at a time. Source revision c06980e480ddb9e61838192cf2cc99bca5ddfeef."
+  },
+  {
+    "id": "emble-inbox",
+    "type": "report",
+    "title": "Email signatures and the decision to create a ticket",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/README.md",
+    "note": "Fictional inbox. This comparison cannot establish an error rate on another inbox. Source revision c011d015b42bf92ed3ac0fc11bb9b035137c822c."
+  },
+  {
+    "id": "emble-calendar",
+    "type": "report",
+    "title": "Booking alert order and interrupted writes",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/README.md",
+    "note": "Offline simulation of our organizer alert. The public booking schedule is operated by Google Calendar. Source revision 8aa4b0af2c9a863e3bcc27900fdd08bb78eace08."
+  },
+  {
+    "id": "emble-release",
+    "type": "report",
+    "title": "How Emble Labs checked its own software release",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/emble-labs.md",
+    "note": "Our own release and calendar integration. These records provide no external customer reference. Source revision 8aa4b0af2c9a863e3bcc27900fdd08bb78eace08."
+  },
+  {
+    "id": "emble-reporting",
+    "type": "report",
+    "title": "Reconciliation of the October 2026 GP telephone report for England",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/README.md",
+    "note": "Emble Labs checked its own report using public NHS England data. Retain the source credit. No NHS engagement or endorsement. Source revision 0a951c4141b58d123221b1e9f2eb15fcb503860e."
+  },
+  {
+    "id": "emble-references",
+    "type": "report",
+    "title": "Checking customer references in enterprise AI proposals",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/references/README.md",
+    "note": "Review of other firms. For a claim about a customer, cite the original publisher in the table. Source revision 8aa4b0af2c9a863e3bcc27900fdd08bb78eace08."
+  },
+  {
+    "id": "emble-rfp",
+    "type": "report",
+    "title": "Enterprise AI agent request for proposal",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/README.md",
+    "note": "Procurement template. The worked example uses fictional records. Source revision 13e3c289a37ba29925b9153a57e825486613c9a8."
+  }
+]

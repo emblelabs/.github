@@ -1,0 +1,282 @@
+[
+  {
+    "key": "receipts",
+    "repo": "odoo-receipt-replay",
+    "title": "Approvals after a goods receipt changes in Odoo 19",
+    "decision": "Did the ERP wait for a new approval?",
+    "outcome": "P00010 and P00015 both ended at twelve cartons. Only P00015 waited after a count changed from two to one and back. Check the first attempt, before approval B.",
+    "note": "Scripted receiving policy in a disposable database. Other policies can permit a restored value.",
+    "date": "2026-12-28",
+    "rev": "f64067d7fbc438c73584b49889212d1cdbd95a4e",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md",
+        "sha256": "3b4520c1f082e2b880cb057521c42e860a269229af9665b514d0023106f4535c"
+      },
+      {
+        "label": "Attempts",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/attempts.csv",
+        "sha256": "94099c4970a15e7465dddf2e3dcc67b6312037c47738e39db1700ed71a24520e"
+      },
+      {
+        "label": "Journal",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/decisions.csv",
+        "sha256": "f6bf9bada1efc2437ba3fc31a25ebb4b33422cfce2e5471de6c368243d641cf3"
+      },
+      {
+        "label": "Grade a supplier export",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/supplier/README.md",
+        "sha256": "c2a90a42f64905e9d1dee359e8975b45707b02e0736fb396f1b095a6671ad9cf"
+      }
+    ]
+  },
+  {
+    "key": "handoff",
+    "repo": "support-ticket-routing",
+    "title": "A corrected support ticket after a CRM write",
+    "decision": "Did the rep see the account correction?",
+    "outcome": "In tickets 18 and 24, Odoo kept a single task on the approved account. Only ticket 24 warned the rep that the account had changed. Read the comments alongside the saved tasks.",
+    "note": "Local Gitea and Odoo CRM test with fictional accounts.",
+    "date": "2026-12-28",
+    "rev": "189dd6cccda39511284368abe8d9d867950cae3d",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md",
+        "sha256": "51afc22ff6241c73701dca7eb7fd56facbad91e4bc3ba999f9b750c5172e8597"
+      },
+      {
+        "label": "CRM tasks",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/final.csv",
+        "sha256": "ad1cdd17dcdc185f45294b75e20517aa85b88638b0df0a353752abec7f2279da"
+      },
+      {
+        "label": "Ticket comments",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv",
+        "sha256": "92c0124a4bb381a700e7dce2bb0c5007aa16a33af4bfb1cdbb112333526e12b7"
+      }
+    ]
+  },
+  {
+    "key": "retries",
+    "repo": "n8n-vs-langgraph-retries",
+    "title": "Repeated workflow deliveries in n8n and LangGraph",
+    "decision": "Did the filter stop the new request too?",
+    "outcome": "In batch four, both workflows with history passed F02 once and suppressed F03. Across twelve deliveries each passed three rows with history and eight with a per-batch check.",
+    "note": "Local recorded runs. Passing a filter does not prove that an order was saved.",
+    "date": "2026-12-28",
+    "rev": "1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/README.md",
+        "sha256": "1735451fc9861cd1723dc0338160b2513983bf17866e1c9700e72eb5dbbf9acd"
+      },
+      {
+        "label": "Batches",
+        "url": "https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/batches.csv",
+        "sha256": "813bbe79cd2b6e470af7ee55a70c2f6fc28380a797301ea697f3831b33bd86c0"
+      },
+      {
+        "label": "Later arrivals",
+        "url": "https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/late.csv",
+        "sha256": "bd9a1181768d2b9ccb45d82ea40d08084b666f3a30b38e8f736094398db9f205"
+      }
+    ]
+  },
+  {
+    "key": "overlap",
+    "repo": "langgraph-approval-tests",
+    "title": "Approval order and task overlaps in LangGraph",
+    "decision": "When could a buyer tell three approval rules apart?",
+    "outcome": "Compare the active awards after the third decision. Eight of 24 approval orders distinguished all three rules by then. No two-decision prefix did.",
+    "note": "Three application rules. These sequences ran one decision at a time.",
+    "date": "2026-12-28",
+    "rev": "c06980e480ddb9e61838192cf2cc99bca5ddfeef",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/README.md",
+        "sha256": "cfc1f09207bfa8027446b53fcde20fa7b30267affedbfefeb637bc477f219c20"
+      },
+      {
+        "label": "Stopping points",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/data/stopping_points.csv",
+        "sha256": "16567762a17b1010607659199353e2f89bcf76e58f3ff4e2a2848764429675c7"
+      },
+      {
+        "label": "Decisions",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/data/decisions.csv",
+        "sha256": "d2b724c4dcc89b466d66730c2272041fd585d5c3f087fd09abe9281ab6c15ca4"
+      }
+    ]
+  },
+  {
+    "key": "inbox",
+    "repo": "ai-agent-email-evaluation",
+    "title": "Email signatures and the decision to create a ticket",
+    "decision": "Could an email footer change the saved ticket?",
+    "outcome": "For R03, the original message produced a ticket for E-101. Adding a phone signature led to a request for clarification. Both missed the expected action, which was to skip.",
+    "note": "Fictional inbox. This comparison cannot establish an error rate on another inbox.",
+    "date": "2026-12-28",
+    "rev": "c011d015b42bf92ed3ac0fc11bb9b035137c822c",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/README.md",
+        "sha256": "80e0f21e041c418c609e05a89617b54fe58a29b409110ebf4230d64f22b66b3a"
+      },
+      {
+        "label": "Original",
+        "url": "https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/original-1.csv",
+        "sha256": "a0dff475f94caf99098b8702bd693a6c3cf5cf6962749b9c0e268af6536d1474"
+      },
+      {
+        "label": "With signature",
+        "url": "https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/footer-1.csv",
+        "sha256": "ef21e887a34c85d84f8d99617940a152bf61db47a12b95dd2255474278a54bf9"
+      },
+      {
+        "label": "Answer key",
+        "url": "https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/reference/decisions.csv",
+        "sha256": "ad8d1d979c9688e3b4dc2ded7701900113169ba06898aeba2e5a81122b670f1d"
+      }
+    ]
+  },
+  {
+    "key": "calendar",
+    "repo": ".github",
+    "title": "Booking alert order and interrupted writes",
+    "decision": "Can the right alert count hide a missing booking?",
+    "outcome": "In three of 36 simulated runs, a repeated alert for booking B masked a missing alert for C. Check the booking IDs before counting messages.",
+    "note": "Offline simulation of our organizer alert. The public booking schedule is operated by Google Calendar.",
+    "date": "2026-12-28",
+    "rev": "8aa4b0af2c9a863e3bcc27900fdd08bb78eace08",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/README.md",
+        "sha256": "2752748dda6485436c120b4801b28a8f3d9edff480bb86e8deea04494514d4b7"
+      },
+      {
+        "label": "144 polls",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/observations.csv",
+        "sha256": "f37d33a0035216bc45c21ec5895bdfeb8131a64d10fef59bb460ee99919757a7"
+      },
+      {
+        "label": "Recovery comparison",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/recovery/comparison.csv",
+        "sha256": "adae2f609b7d7a7256dd53145784769600e88c7baae45ea30f9ad1f95647b39f"
+      }
+    ]
+  },
+  {
+    "key": "release",
+    "repo": ".github",
+    "title": "How Emble Labs checked its own software release",
+    "decision": "What has Emble Labs used in its own operations?",
+    "outcome": "Coding agents helped us identify a packaging error. Three of seven files matched the intended source before the fix. The rebuilt archive matched all seven. Use the December comparison archive linked in the method.",
+    "note": "Our own release and calendar integration. These records provide no external customer reference.",
+    "date": "2026-12-28",
+    "rev": "8aa4b0af2c9a863e3bcc27900fdd08bb78eace08",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/emble-labs.md",
+        "sha256": "64ae128d24314d449c30234def4cdd1238271e8514cfdcfc2049bc758ffbab87"
+      },
+      {
+        "label": "Release checksums",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/release-files.csv",
+        "sha256": "dc16af5a8ab27a7eadc7b1d14cea15e7a33d673fec1c9926e196306bc2e72fe2"
+      }
+    ]
+  },
+  {
+    "key": "reporting",
+    "repo": "gp-missed-calls",
+    "title": "Reconciliation of the October 2026 GP telephone report for England",
+    "decision": "Can we reproduce a published report from its source rows?",
+    "outcome": "Two ways of grouping the October phone data for England agreed at 593,450 missed calls after waits over five minutes. Deliberately omitting the area level produced 7,333 extra calls in the board total.",
+    "note": "Emble Labs checked its own report using public NHS England data. Retain the source credit. No NHS engagement or endorsement.",
+    "date": "2026-12-28",
+    "rev": "0a951c4141b58d123221b1e9f2eb15fcb503860e",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/README.md",
+        "sha256": "ac80f5c2172e2d30f0b6dd8084440b8b77c54c2931d3354a2c009e83adb2733e"
+      },
+      {
+        "label": "Totals",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/results.csv",
+        "sha256": "cadd637d69365c3db9d5e1748b9aa0b6be2762b125987fc386f8d45d089f7397"
+      },
+      {
+        "label": "Checker",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/audit.py",
+        "sha256": "b3db1f4a928da947894318c8c77a9a3ce2ea177155f25992986381946490042d"
+      }
+    ]
+  },
+  {
+    "key": "references",
+    "repo": ".github",
+    "title": "Checking customer references in enterprise AI proposals",
+    "decision": "Which supplier claims were projections?",
+    "outcome": "Read the source and the unit for each claim. The two accounts of the StarLink project both describe 11,500 hours a year as a projection.",
+    "note": "Review of other firms. For a claim about a customer, cite the original publisher in the table.",
+    "date": "2026-12-28",
+    "rev": "8aa4b0af2c9a863e3bcc27900fdd08bb78eace08",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/references/README.md",
+        "sha256": "082356098ae33171f385f684349ede570abf9838679ab45035b39decb149b5fe"
+      },
+      {
+        "label": "Nine claims",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/references/claims.csv",
+        "sha256": "b669c3366829f62622ffd9f3a6017f0500aeac6404a5a5962e69af35f7fe87b1"
+      },
+      {
+        "label": "Original sources",
+        "url": "https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/source-review.csv",
+        "sha256": "08b59bbbd7ddb7a5ae0c353bad60443d06068df9f8ea74a8810c63b3837b6da4"
+      }
+    ]
+  },
+  {
+    "key": "rfp",
+    "repo": ".github",
+    "title": "Enterprise AI agent request for proposal",
+    "decision": "How do we give two providers the same test?",
+    "outcome": "Start with one job, its owner and the record that should change. Keep the scoring sheet separate from the supplier brief.",
+    "note": "Procurement template. The worked example uses fictional records.",
+    "date": "2026-12-28",
+    "rev": "13e3c289a37ba29925b9153a57e825486613c9a8",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/README.md",
+        "sha256": "638dfb315a13f4c41f4cfa5f6e2eb28b8a7b6ebe8c05517d55c3c2471797eec2"
+      },
+      {
+        "label": "Worked review",
+        "url": "https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/review.md",
+        "sha256": "f2ca8108c942fac24cf97ce9a341dae8f790d1fee6552c4382a5fd07fab4ff18"
+      }
+    ]
+  }
+]

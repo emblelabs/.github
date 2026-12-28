@@ -2,6 +2,8 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents for teams that need to connect inboxes, approval steps and existing business systems.
 
+[See our own release checks and the records behind our tests](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md). Each example identifies the system we used, the result and the limits of the evidence.
+
 [Try a failure in our booking workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/README.md). Three alerts, two bookings. Run the offline test to find out which booking the organizer would miss. Then [decide whether to resend an alert after a crash](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/recovery/README.md).
 
 [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf) · [Discuss a workflow with us](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief)
@@ -13,7 +15,7 @@
 * **Running a demo?** [Give suppliers the same two visits](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/README.md). [Swap which visit gets cancelled](https://github.com/emblelabs/.github/blob/main/skills/ai-agent-supplier-test/SKILL.md) and ask both teams to show the reminders.
 * **Testing an inbox agent?** [Write a private test for two suppliers](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/private-trial/README.md). Use fictional emails and keep the answer key offline. Check whether a ticket appeared before approval, even if someone deleted it later.
 * **Connecting your help desk to a CRM?** [Check what a sales rep can see after a restart](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). We saved 25 tasks in Odoo. Three Gitea tickets left the rep without a usable instruction. [Download the five-ticket exercise](https://github.com/emblelabs/support-ticket-routing/releases/download/desk-review-v1/desk-review.html).
-* **Connecting an ERP?** [Check six Odoo receipt histories](https://github.com/emblelabs/odoo-receipt-replay). Five purchase orders showed all twelve cartons received. Only one closed on the right delivery.
+* **Connecting an ERP?** [Check six Odoo receipt histories](https://github.com/emblelabs/odoo-receipt-replay). Five purchase orders showed all twelve cartons received. Only one closed on the right delivery. [Test five approvals from your own supplier](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/supplier/README.md).
 * **Choosing a provider?** [Bring seven tests to a demo](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Record which tickets each team saves, misses or duplicates.
 
 ## What if two managers approve overlapping work?

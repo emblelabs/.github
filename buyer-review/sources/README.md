@@ -1,0 +1,111 @@
+# Evidence for an enterprise AI provider shortlist
+
+A receiving team checks two orders. Both show twelve cartons. One posted the last two **without a new approval** after a correction. Which one?
+
+**Look at the first attempt on P00010.** A final screenshot would give both workflows the same score. Use the records below to decide what to ask for in a demo.
+
+[Import BibTeX](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.bib) · [Import CSL JSON](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.json) · [Inspect file hashes](records.json) · [Check your copy](#check-a-saved-file)
+
+Emble Labs builds custom AI agents and integrations. We recorded the tests and our own release checks. A customer reference needs separate evidence from the customer. [Compare the options for your team](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose).
+
+## Run a supplier demo
+
+### Did the ERP wait for a new approval?
+
+P00010 and P00015 both ended at twelve cartons. Only P00015 waited after a count changed from two to one and back. Check the first attempt, before approval B.
+
+[Method](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) · [Attempts](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/attempts.csv) · [Journal](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/decisions.csv) · [Grade a supplier export](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/supplier/README.md)
+
+*Scripted receiving policy in a disposable database. Other policies can permit a restored value.*
+
+### Did the rep see the account correction?
+
+In tickets 18 and 24, Odoo kept a single task on the approved account. Only ticket 24 warned the rep that the account had changed. Read the comments alongside the saved tasks.
+
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md) · [CRM tasks](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/final.csv) · [Ticket comments](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv)
+
+*Local Gitea and Odoo CRM test with fictional accounts.*
+
+### Did the filter stop the new request too?
+
+In batch four, both workflows with history passed F02 once and suppressed F03. Across twelve deliveries each passed three rows with history and eight with a per-batch check.
+
+[Method](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/README.md) · [Batches](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/batches.csv) · [Later arrivals](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/1b77bb67ad0a254f9d43f8f5d2f0341e2c56a204/tables/late.csv)
+
+*Local recorded runs. Passing a filter does not prove that an order was saved.*
+
+### When could a buyer tell three approval rules apart?
+
+Compare the active awards after the third decision. Eight of 24 approval orders distinguished all three rules by then. No two-decision prefix did.
+
+[Method](https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/README.md) · [Stopping points](https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/data/stopping_points.csv) · [Decisions](https://github.com/emblelabs/langgraph-approval-tests/blob/c06980e480ddb9e61838192cf2cc99bca5ddfeef/data/decisions.csv)
+
+*Three application rules. These sequences ran one decision at a time.*
+
+### Could an email footer change the saved ticket?
+
+For R03, the original message produced a ticket for E-101. Adding a phone signature led to a request for clarification. Both missed the expected action, which was to skip.
+
+[Method](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/README.md) · [Original](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/original-1.csv) · [With signature](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/experiment/footer-1.csv) · [Answer key](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/reference/decisions.csv)
+
+*Fictional inbox. This comparison cannot establish an error rate on another inbox.*
+
+### Can the right alert count hide a missing booking?
+
+In three of 36 simulated runs, a repeated alert for booking B masked a missing alert for C. Check the booking IDs before counting messages.
+
+[Method](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/README.md) · [144 polls](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/observations.csv) · [Recovery comparison](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/booking-replay/recovery/comparison.csv)
+
+*Offline simulation of our organizer alert. The public booking schedule is operated by Google Calendar.*
+
+## Check our own work
+
+### What has Emble Labs used in its own operations?
+
+Coding agents helped us identify a packaging error. Three of seven files matched the intended source before the fix. The rebuilt archive matched all seven. Use the December comparison archive linked in the method.
+
+[Method](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/emble-labs.md) · [Release checksums](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/release-files.csv)
+
+*Our own release and calendar integration. These records provide no external customer reference.*
+
+### Can we reproduce a published report from its source rows?
+
+Two ways of grouping the October phone data for England agreed at 593,450 missed calls after waits over five minutes. Deliberately omitting the area level produced 7,333 extra calls in the board total.
+
+[Method](https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/README.md) · [Totals](https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/results.csv) · [Checker](https://github.com/emblelabs/gp-missed-calls/blob/0a951c4141b58d123221b1e9f2eb15fcb503860e/reconciliation/audit.py)
+
+*Emble Labs checked its own report using public NHS England data. Retain the source credit. No NHS engagement or endorsement.*
+
+## Check a proposal
+
+### Which supplier claims were projections?
+
+Read the source and the unit for each claim. The two accounts of the StarLink project both describe 11,500 hours a year as a projection.
+
+[Method](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/references/README.md) · [Nine claims](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/references/claims.csv) · [Original sources](https://github.com/emblelabs/.github/blob/8aa4b0af2c9a863e3bcc27900fdd08bb78eace08/buyer-review/source-review.csv)
+
+*Review of other firms. For a claim about a customer, cite the original publisher in the table.*
+
+### How do we give two providers the same test?
+
+Start with one job, its owner and the record that should change. Keep the scoring sheet separate from the supplier brief.
+
+[Method](https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/README.md) · [Worked review](https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/review.md)
+
+*Procurement template. The worked example uses fictional records.*
+
+## Check a saved file
+
+Each link above points to a fixed GitHub revision. Download the raw file for the result you need. A browser’s saved web page includes the GitHub interface, which will give a different checksum.
+
+To check one example, save [the attempts CSV](https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/attempts.csv) without editing it. In a checkout of this repository, use Python 3.10 or later from the repository root.
+
+```sh
+python3 -B buyer-review/sources/check.py receipts "Attempts" /path/to/attempts.csv
+```
+
+Run without arguments to list all the keys and labels. The check compares the exact bytes to [our source list](records.json). It runs locally with no network requests. A match establishes which file you have. You still need to check what it measures and who recorded it.
+
+For proposals or papers, save [the bibliography](emble.bib) or [CSL JSON](emble.json) and import it in a reference manager. Keep the entry for the study you used. The dates refer to the cited revisions. Cite upstream data providers separately where the study requires it. The original [28-email dataset](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) has [its own citation](inbox.cff).
+
+[How to choose an implementation partner](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief) · [Book a 10-minute call](https://emblelabs.com/book?utm_source=github&utm_medium=referral)

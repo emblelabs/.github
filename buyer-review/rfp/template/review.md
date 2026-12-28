@@ -2,6 +2,8 @@
 
 Use one copy per team. Keep your completed [Word review sheet](https://emblelabs.com/assets/resources/ai-agent-buyer-review.docx) internal. Reviewer [name] · Team [name] · Date [date] · Evidence [location].
 
+[See the source records](../../sources/README.md) for examples of what to request in a demo. Use the supplier’s own records for their score.
+
 For each row record two verdicts, one for visits and one for reminders. Both lists should show the same IDs and appointment times. Count duplicate records. Times below are UTC.
 
 | Run and step | Expected on each list | Visits | Reminders |

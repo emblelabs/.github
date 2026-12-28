@@ -2,6 +2,8 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
+**Preparing a shortlist?** [Check the original records for ten buyer questions](buyer-review/sources/README.md). Compare what two systems saved, verify a copy and export the sources for your review.
+
 **Testing recovery after an interruption?** [Replay three booking changes](buyer-review/booking-replay/README.md). In one example the mail service accepts three alerts, but one booking is missing and another appears twice. Inspect the 144 simulated calendar checks and run the test without an account.
 
 **Is it safe to retry?** [Compare two crashes](buyer-review/booking-replay/recovery/README.md), one just before the simulated mail service accepts an alert and one just after. Ask each supplier how the operator could tell them apart.
