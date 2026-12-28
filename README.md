@@ -1,5 +1,7 @@
 # Emble Labs · Evaluating enterprise AI agents
 
+[Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
+
 **Testing recovery after an interruption?** [Replay three booking changes](buyer-review/booking-replay/README.md). In one example the mail service accepts three alerts, but one booking is missing and another appears twice. Inspect the 144 simulated calendar checks and run the test without an account.
 
 **Is it safe to retry?** [Compare two crashes](buyer-review/booking-replay/recovery/README.md), one just before the simulated mail service accepts an alert and one just after. Ask each supplier how the operator could tell them apart.
@@ -12,9 +14,11 @@
 
 **Would the demo still work if you cancelled the other appointment?** A workflow that always cancelled the later visit passed all six checks in one demo and only two in the other. [Read the paired results](buyer-review/rfp/optional/paired.md).
 
-[Open the skill instructions](skills/ai-agent-supplier-test/SKILL.md) · [Run with Python instead](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) · [Inspect the scoring code](skills/ai-agent-supplier-test/scripts/trial.py)
+[Download the appointment test (ZIP)](https://emblelabs.com/assets/resources/ai-agent-supplier-test-907bc02a9126.zip) · [Read the instructions for this version](https://github.com/emblelabs/.github/blob/c8fe153d2807fdbc4c21c39befd3717fe12e1f78/skills/ai-agent-supplier-test/SKILL.md) · [Run with Python](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) · [Inspect the scoring code](skills/ai-agent-supplier-test/scripts/trial.py)
 
-If you have the skill installed, try asking it to “Prepare the same two fictional service visits for both suppliers. Give me the supplier ZIP and keep the answer key separate.” No calendar connection is needed.
+**Already have a copy?** Check which ZIP each team received before using a score. In a local rehearsal, we swapped two fictional briefs. Our earlier scorer gave the wrong reply 12 out of 12. [The corrected version](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) stops if the saved ZIP has changed or a response folder appears twice. It cannot check which file you sent.
+
+To try it with a coding assistant, ask it to “Prepare the same two fictional service visits for both suppliers. Give me the supplier ZIP and keep the answer key separate.” No calendar connection is needed.
 
 ### Email and approval tests
 
@@ -33,7 +37,7 @@ Both messages mention a building pass and the North office. Only one asks for a 
 
 [Compare two workflows](https://github.com/emblelabs/ai-agent-email-evaluation) or [open F09 in the browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#F09). The draft named the right person. Only one rule let the ticket through.
 
-Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. For your own evaluation, define the expected records first. Hold some requests back until the provider has finished tuning the checks.
+Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. [Run a private inbox trial](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/private-trial/README.md) with new fictional emails. Keep the answers private. Use the ticket history to record early writes in the worksheet, including tickets deleted before the final check.
 
 [Check a supplier’s case study](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md) before you score the demo. The worksheet covers the roles and results behind 19 links from two AI shortlists.
 
@@ -71,4 +75,4 @@ For F03, a correct draft was only the beginning. We passed it to a local Gitea p
 
 [Replay five tracker cases](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#gitea-retry) · [Compare providers on seven approval tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
 
-[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) builds custom AI agents and workflows for teams that need to connect existing systems. We ran these tests ourselves. The results describe our experiments and carry no customer endorsement.
+We ran these tests ourselves. The results describe our experiments and carry no customer endorsement. [Discuss a workflow with Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief).
