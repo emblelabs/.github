@@ -1,0 +1,134 @@
+{
+  "gp": [
+    {
+      "url": "https://emblelabs.com/assets/research/gp-phone-access-oct-2026.zip",
+      "size": 144280,
+      "sha256": "ea2bd9da58e78d79b310979be23a74d02646405bc2bb6964e51fea3925f6c68d",
+      "content_type": "application/zip"
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/gp-phone-access-oct-2026.csv",
+      "size": 7018,
+      "sha256": "2e330f0551b27ef2b60b29d171556dac13220984a96ab1c6bf083fe0a56cec62",
+      "content_type": "text/csv",
+      "rows": 46
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/gp-weekday-calls-oct-2026.csv",
+      "size": 96069,
+      "sha256": "085321b6bcb3f074728d15b25a6ebbacee6d51aee1c69a71e0017f2b8112d075",
+      "content_type": "text/csv",
+      "rows": 1100
+    }
+  ],
+  "matched": [
+    {
+      "url": "https://emblelabs.com/assets/research/gp-missed-calls-sep-oct-2026.csv",
+      "size": 5959,
+      "sha256": "81934b90da0eb19651d2dd408f194f19dd8c7917765ce487cb64bc05e879b41e",
+      "content_type": "text/csv",
+      "rows": 44
+    }
+  ],
+  "inbox": [
+    {
+      "url": "https://emblelabs.com/assets/research/langgraph-inbox/decisions.csv",
+      "size": 6971,
+      "sha256": "ad8d1d979c9688e3b4dc2ded7701900113169ba06898aeba2e5a81122b670f1d",
+      "content_type": "text/csv",
+      "rows": 28
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/langgraph-inbox/requests.csv",
+      "size": 3382,
+      "sha256": "8f2daedb424939ce8aa5da4cd19473f60d6e9d86976f0c4c341f826c74910abc",
+      "content_type": "text/csv",
+      "rows": 28
+    }
+  ],
+  "routing": [
+    {
+      "url": "https://emblelabs.com/assets/research/support-ticket-routing/summary.csv",
+      "size": 1615,
+      "sha256": "b4aeb6f73573c921119061af5b244019cb66b94aeeebe48d74710837ae473e5f",
+      "content_type": "text/csv",
+      "rows": 24
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/support-ticket-routing/decisions.csv",
+      "size": 446236,
+      "sha256": "ef0678f86e6e764149e213f32696298109ac7407fcb6eaa8d9c3ca7dc8f0e67a",
+      "content_type": "text/csv",
+      "rows": 6160
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/support-ticket-routing/queues.csv",
+      "size": 7812,
+      "sha256": "1a04c5bc7b493e674523b7ada0d61c52d214eb3648af800186e9ddd0b2d20673",
+      "content_type": "text/csv",
+      "rows": 154
+    }
+  ],
+  "approvals": [
+    {
+      "url": "https://emblelabs.com/assets/research/langgraph-approvals/decisions.csv",
+      "size": 19118,
+      "sha256": "d2b724c4dcc89b466d66730c2272041fd585d5c3f087fd09abe9281ab6c15ca4",
+      "content_type": "text/csv",
+      "rows": 384
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/langgraph-approvals/stopping_points.csv",
+      "size": 4662,
+      "sha256": "16567762a17b1010607659199353e2f89bcf76e58f3ff4e2a2848764429675c7",
+      "content_type": "text/csv",
+      "rows": 96
+    }
+  ],
+  "retries": [
+    {
+      "url": "https://emblelabs.com/assets/research/n8n/batches.csv",
+      "size": 1017,
+      "sha256": "813bbe79cd2b6e470af7ee55a70c2f6fc28380a797301ea697f3831b33bd86c0",
+      "content_type": "text/csv",
+      "rows": 16
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/n8n/late.csv",
+      "size": 701,
+      "sha256": "bd9a1181768d2b9ccb45d82ea40d08084b666f3a30b38e8f736094398db9f205",
+      "content_type": "text/csv",
+      "rows": 16
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/n8n/repeat_history.csv",
+      "size": 411,
+      "sha256": "dda09f0c3247cc09b2fb6bbe2ca9d6286c7154f33fe9a5a0852daa7677f31119",
+      "content_type": "text/csv",
+      "rows": 13
+    }
+  ],
+  "odoo": [
+    {
+      "url": "https://emblelabs.com/assets/research/odoo/record.csv",
+      "size": 3668,
+      "sha256": "7da73dccbcc01818cbd631e0f4c2f2ca17276fee3e23e04ee08c67596e2fbc8e",
+      "content_type": "text/csv",
+      "rows": 30
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/odoo/events.csv",
+      "size": 469,
+      "sha256": "3b85f8db5bc81acdf30878d56a9c695a8f0e45bdd607007b0523bedbcf23cdcf",
+      "content_type": "text/csv",
+      "rows": 5
+    },
+    {
+      "url": "https://emblelabs.com/assets/research/odoo/final.csv",
+      "size": 947,
+      "sha256": "f415e6abec8ccafab7f4366cd4471d311cd2fab0050703985ecbf957c33f2f54",
+      "content_type": "text/csv",
+      "rows": 12
+    }
+  ]
+}

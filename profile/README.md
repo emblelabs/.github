@@ -4,6 +4,8 @@
 
 [See our own release checks and the records behind our tests](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md). Each example identifies the system we used, the result and the limits of the evidence.
 
+[Download the data for seven studies](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md). Choose a single CSV or save all seven studies in separate folders and verify the files offline. No sign-in required.
+
 [Try a failure in our booking workflow](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/README.md). Three alerts, two bookings. Run the offline test to find out which booking the organizer would miss. Then [decide whether to resend an alert after a crash](https://github.com/emblelabs/.github/blob/main/buyer-review/booking-replay/recovery/README.md).
 
 [Emble Labs capabilities (one-page PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/emble-labs-capabilities.pdf) · [Discuss a workflow with us](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief)
