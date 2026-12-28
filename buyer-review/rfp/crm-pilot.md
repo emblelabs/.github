@@ -6,6 +6,8 @@ Neither yet. Keep the task on the approved account and have Sales check the corr
 
 Emble Labs builds custom AI agents and workflow integrations. We’d propose this pilot for a team whose help desk and CRM disagree after a retry. A fixed rule can catch a changed customer code. An AI agent could help sort incoming requests, but Sales decides which account to use. If your current software already flags the conflict and preserves staff edits, start there.
 
+[Use the same brief with each supplier](https://emblelabs.com/custom-ai-solutions?utm_source=github&utm_medium=referral#crm-pilot). Download a copy before the demo and fill in the task ID as you watch.
+
 ## What a sales rep could see
 
 In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md), we used 25 fictional tickets. We shortened five warnings to just the correction number. Here are two of those tickets after a restart and two retries. We checked the result through a second account with read access.
@@ -17,11 +19,15 @@ In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-ro
 
 [Check both accounts in Odoo](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/final.csv#L50-L51). A script ran this test. No customer was contacted. With just one automated write allowed, **16 of 25** tickets passed. Allowing one repair of the deliberately shortened text raised that to **17 of 25**. Someone could have removed the text on purpose, so we’d start with manual review.
 
-## Before we switch off the connector
+## Can the next rep find the task?
 
-Have someone on your team rebuild the queue from the exports. In our [25-ticket handover](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/desk/README.md), a comment-only export could lose ticket 2. The CRM still held its task.
+Ask the supplier to show the covering rep’s queue. A dashboard can show one open task throughout a handoff even when the wrong person owns it.
 
-Then have a second rep find a reassigned task under their own login. In a [separate Odoo 19 trial](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md), we moved the opportunity and archived the original user. The review disappeared. Transferring both first kept the original task. [Run the offline check with a supplier](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/exit-review/crm-handover.zip) using a fictional renewal.
+1. **Repeat a transfer.** Move a test task to the late shift. Let that rep delegate the call, then replay the transfer. Record the task ID, account and owner before and after. In our [five Odoo handoffs](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md#who-kept-the-task-after-a-retry), every run ended with one task. Only the retry that checked the current owner respected the delegation.
+2. **Try a departure.** In a separate test, transfer the opportunity and its task before archiving the original test user. Ask the incoming rep to find the same ID. [Moving the opportunity alone](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md#did-the-task-survive-when-the-rep-left) lost the task. Restoring the user did not bring it back. A replacement had a new ID.
+3. **Disconnect the integration.** Have a teammate reconstruct the queue from the exports. In our [25-ticket handover](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/desk/README.md), a comment-only export could lose ticket 2. The CRM still held its task.
+
+[Run the offline handover check](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/exit-review/crm-handover.zip). The two ownership studies used separate Odoo 19 Community test databases and fictional renewals. We ran the changes in sequence. They do not establish what happens with simultaneous edits.
 
 ## What the pilot would cover
 

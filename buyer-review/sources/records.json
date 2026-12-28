@@ -109,6 +109,77 @@
     ]
   },
   {
+    "key": "shift",
+    "repo": "support-ticket-routing",
+    "title": "Who owns a CRM follow-up after a retry in Odoo 19?",
+    "decision": "Who kept the task after a retry?",
+    "outcome": "All five handoffs ended with one open task on 24-C071. In two trials, the late shift delegated it to a covering rep. Repeating the transfer took it back. Checking the current owner first left it with the covering rep.",
+    "note": "Five separate Odoo 19 Community databases with fictional records. The changes ran in sequence.",
+    "date": "2026-12-28",
+    "rev": "460eb03f2815ff740812c41a38dbad5675d4b94b",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/README.md",
+        "sha256": "bee2642c4a7650e26e8b6482257646933ff95bd8ccbc9f30fa2c2604452d59a7"
+      },
+      {
+        "label": "Rep queues",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/queues.csv",
+        "sha256": "7247bd2f215fc323805eb6a0ea8c6dd67d05ab1fbbc57f49de787d291f150b07"
+      },
+      {
+        "label": "Saved owners",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/saved.csv",
+        "sha256": "025842c986177b9343c66e7680f51a45a294b6002795677cfe51742970f76d8b"
+      },
+      {
+        "label": "Offline check",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/verify.py",
+        "sha256": "4edede8fb1250e621fb3356e500090b76dbe8c7ea0182042f7a3b1ca5b44607b"
+      }
+    ]
+  },
+  {
+    "key": "exit",
+    "repo": "support-ticket-routing",
+    "title": "Open activities after archiving an Odoo 19 user",
+    "decision": "Did the task survive when the rep left?",
+    "outcome": "Moving the opportunity alone left the next rep with an empty queue after the previous user was archived. Restoring that user did nothing to recover activity 1. Transferring the task before archiving preserved it. A manual replacement had a new ID, 2.",
+    "note": "Six separate Odoo 19 Community trials with fictional records and scripted assignments.",
+    "date": "2026-12-28",
+    "rev": "460eb03f2815ff740812c41a38dbad5675d4b94b",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/README.md",
+        "sha256": "75d10ab47106efbb66842dffd2463f0aedfb181a3ab054c925367382bd6ddb27"
+      },
+      {
+        "label": "Incoming rep",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/incoming.csv",
+        "sha256": "6e3732b7de2be5013fd57d8a5f81147681d6939311bc737ca761f83fb66cd7bd"
+      },
+      {
+        "label": "Account records",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/accounts.csv",
+        "sha256": "5b20beee76a1d47086fa2f6945145e084d7ca89fd819b8ec53493f151991d51a"
+      },
+      {
+        "label": "Form responses",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/forms.csv",
+        "sha256": "041702638e8e82a36a58e945ed691cc45f846f1094151fbb07d0ef4a24f534d8"
+      },
+      {
+        "label": "Offline check",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/verify.py",
+        "sha256": "39c264346275cfdeb9d12f1d5ade88241c0bc5eb4895e7e4b68161744a325705"
+      }
+    ]
+  },
+  {
     "key": "retries",
     "repo": "n8n-vs-langgraph-retries",
     "title": "Repeated workflow deliveries in n8n and LangGraph",

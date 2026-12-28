@@ -36,6 +36,26 @@ The ticket numbers repeat across the two trials. In the [earlier 24-ticket run](
 
 *Local Gitea and Odoo CRM trial with fictional accounts. The second reader verified the text, with no observation of staff decisions.* [How Emble Labs would scope this pilot](../rfp/crm-pilot.md)
 
+### Who kept the task after a retry?
+
+All five handoffs ended with one open task on 24-C071. In two trials, the late shift delegated it to a covering rep. Repeating the transfer took it back. Checking the current owner first left it with the covering rep.
+
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/README.md) · [Rep queues](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/queues.csv) · [Saved owners](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/saved.csv) · [Offline check](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/verify.py)
+
+Compare the [two final assignments](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/saved.csv#L9-L11). Both show the late shift on the opportunity. The activity owner tells you who should make the call.
+
+*Five separate Odoo 19 Community databases with fictional records. The changes ran in sequence.*
+
+### Did the task survive when the rep left?
+
+Moving the opportunity alone left the next rep with an empty queue after the previous user was archived. Restoring that user did nothing to recover activity 1. Transferring the task before archiving preserved it. A manual replacement had a new ID, 2.
+
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/README.md) · [Incoming rep](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/incoming.csv) · [Account records](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/accounts.csv) · [Form responses](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/forms.csv) · [Offline check](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/verify.py)
+
+An empty queue can also mean a finished review. In two trials Odoo returned a follow-up form after completion. [Only one saved the new task](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/accounts.csv#L11-L14). [Use the CRM pilot brief to test a supplier](../rfp/crm-pilot.md).
+
+*Six separate Odoo 19 Community trials with fictional records and scripted assignments.*
+
 ### Did the filter stop the new request too?
 
 In batch four, both workflows with history passed F02 once and suppressed F03. Across twelve deliveries each passed three rows with history and eight with a per-batch check.
@@ -115,7 +135,16 @@ python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review
 python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review --verify
 ```
 
-To save all 37 files across eleven studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+To review the CRM handoffs, save each study separately. After inspecting the two Python checkers, run them offline against the saved rows. They verify the recorded outcomes without connecting to Odoo.
+
+```sh
+python3 -B buyer-review/sources/fetch_pinned.py shift crm-shift
+python3 -B buyer-review/sources/fetch_pinned.py exit crm-exit
+python3 -B crm-shift/shift/shift-review/verify.py crm-shift/shift/shift-review
+python3 -B crm-exit/exit/exit-review/verify.py crm-exit/exit/exit-review
+```
+
+To save all 46 files across thirteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 

@@ -1,6 +1,7 @@
 """Offline tests. Run python3 -B -m unittest test_fetch_pinned from this directory."""
 from hashlib import sha256
 from io import BytesIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -20,8 +21,8 @@ class PinnedFiles(unittest.TestCase):
 
     def test_current_index(self):
         groups = fetch.index()
-        self.assertEqual(len(groups), 11)
-        self.assertEqual(sum(map(len, groups.values())), 37)
+        self.assertEqual(len(groups), 13)
+        self.assertEqual(sum(map(len, groups.values())), 46)
         self.assertIn("crm-handoff/attempts.csv", groups["handoff"])
         self.assertIn("warning-recovery/views.csv", groups["restart"])
         self.assertNotEqual(groups["handoff"]["crm-handoff/final.csv"], groups["restart"]["warning-recovery/final.csv"])
@@ -33,6 +34,32 @@ class PinnedFiles(unittest.TestCase):
                 self.assertRegex(digest, r"^[0-9a-f]{64}$")
         with patch.object(Path, "read_text", return_value="[]"), self.assertRaises(ValueError):
             fetch.index()
+
+    def test_crm_handover_evidence(self):
+        groups = fetch.index()
+        records = {row["key"]: row for row in json.loads(fetch.INDEX.read_text(encoding="utf-8"))}
+        folder = fetch.INDEX.parent
+        csl = {row["id"]: row for row in json.loads((folder / "emble.json").read_text(encoding="utf-8"))}
+        bib = (folder / "emble.bib").read_text(encoding="utf-8")
+        guide = (folder / "README.md").read_text(encoding="utf-8")
+        for key, exports in (("shift", {"queues.csv", "saved.csv"}),
+                             ("exit", {"incoming.csv", "accounts.csv", "forms.csv"})):
+            with self.subTest(study=key):
+                files = exports | {"README.md", "verify.py"}
+                self.assertEqual(set(groups[key]), {f"{key}-review/{name}" for name in files})
+                study = records[key]
+                ref = csl["emble-" + key]
+                self.assertEqual(ref["title"], study["title"])
+                self.assertEqual(ref["URL"], study["proof"][0]["url"])
+                self.assertEqual(ref["issued"]["date-parts"][0], list(map(int, study["date"].split("-"))))
+                self.assertIn(study["rev"], ref["note"])
+                entry = bib.split("@techreport{emble-" + key + ",", 1)[1].split("\n}", 1)[0]
+                for field in ("title", "URL", "note"):
+                    self.assertIn(ref[field], entry)
+                for field in ("decision", "outcome", "note"):
+                    self.assertIn(study[field], guide)
+                for item in study["proof"]:
+                    self.assertIn("[{label}]({url})".format(**item), guide)
 
     def test_exact_organization_repository_revision_and_path(self):
         rev = "a" * 40
