@@ -24,6 +24,8 @@
 
 [Download the appointment test (ZIP)](https://emblelabs.com/assets/resources/ai-agent-supplier-test-907bc02a9126.zip) · [Read the instructions for this version](https://github.com/emblelabs/.github/blob/c8fe153d2807fdbc4c21c39befd3717fe12e1f78/skills/ai-agent-supplier-test/SKILL.md) · [Run with Python](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) · [Inspect the scoring code](skills/ai-agent-supplier-test/scripts/trial.py)
 
+[Check a saved copy offline](buyer-review/current/README.md) before comparing two scores. The December 27 and 28 kits both have seven files. Only the newer scorer stops you from using the same response folder for both suppliers.
+
 **Already have a copy?** Check which ZIP each team received before using a score. In a local rehearsal, we swapped two fictional briefs. Our earlier scorer gave the wrong reply 12 out of 12. [The corrected version](buyer-review/rfp/README.md#what-if-you-cancel-the-other-visit) stops if the saved ZIP has changed or a response folder appears twice. It cannot check which file you sent.
 
 To try it with a coding assistant, ask it to “Prepare the same two fictional service visits for both suppliers. Give me the supplier ZIP and keep the answer key separate.” No calendar connection is needed.

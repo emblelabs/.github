@@ -35,6 +35,8 @@ Can the agent change the right visit? Give each team [two fictional repair appoi
 
 ## Release check
 
+[Which download did you test?](current/README.md) The December 27 and 28 appointment kits each had seven files. One would accept the same response folder for both suppliers. Compare them offline or check the 17 published files across the appointment and help desk tools.
+
 [Did the checks cover what changed?](release-coverage/README.md) We compared four later releases. Every one of our 237 staged checks matched the public version, but eleven new scripts had no recorded staging comparison. See what we required before releasing the next update.
 
 **The download worked. The new exercise was missing.** On December 28, 2026 UTC, Emble Labs used coding agents to compare the appointment tool on our website with the instructions we published on GitHub. The original appointment checks still ran. Anyone trying to investigate a duplicate reschedule alert needed three more files.

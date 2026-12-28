@@ -8,7 +8,7 @@ We tested three workflows using fictional data.
 * **ERP receiving.** [Two Odoo orders](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) both showed 12 cartons. P00015 waited for fresh approval after an edit. P00010 used the old approval.
 * **Inbox approvals.** [Extra checks in LangGraph](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) cut unwanted tickets from three to one. Valid tickets also fell from three to one out of four.
 
-In our own release process, [coding agents caught three missing files](https://github.com/emblelabs/.github/blob/main/buyer-review/emble-labs.md#release-check). Ask separately for customer references.
+In our own release process, [coding agents caught three missing files](https://github.com/emblelabs/.github/blob/main/buyer-review/emble-labs.md#release-check). The next two versions both had seven files, yet only one caught a reused response folder. [Check your copy before comparing scores](https://github.com/emblelabs/.github/blob/main/buyer-review/current/README.md). Ask separately for customer references.
 
 [Book a 10-minute call](https://emblelabs.com/book?utm_source=github&utm_medium=referral) to scope a pilot. Bring one tricky request and the record you expect to see.
 
@@ -85,6 +85,6 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 ## Research data
 
 * [Support routing across 77 queues](https://github.com/emblelabs/support-ticket-routing). Among 3,080 BANKING77 requests, reviewing the 600 closest calls left 49 automatic mismatches. Reviewing 600 model disagreements left 122. [Inspect ticket 477](https://github.com/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb) or [test what happens when review slots run out](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/capacity/README.md).
-* [GP phone access in England](https://github.com/emblelabs/gp-missed-calls). Why can a practice miss fewer calls and still have a higher missed-call rate? Reproduce the comparison across 4,992 practices.
+* [GP phone access in England](https://github.com/emblelabs/gp-missed-calls). Why can a practice miss fewer calls and still have a higher missed-call rate? Reproduce the comparison across 4,992 practices. [Compare two UK phone plans](https://github.com/emblelabs/gp-missed-calls/blob/main/phone-queue/monthly/README.md) over the same 900 billed minutes with different monthly volumes.
 
 [Source records and methods](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/README.md) · [Download seven studies](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md) · [Inbox data on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails)
