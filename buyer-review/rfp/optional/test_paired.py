@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -56,6 +57,50 @@ class TrialTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             paired.run_tool('prepare',self.packet)
         self.assertEqual(self.score(0),['MATCH']*12)
+
+    def assert_setup_error(self, *providers):
+        p = subprocess.run([sys.executable, '-B', paired.TRIAL, 'score', self.packet,
+                            *providers], text=True, capture_output=True)
+        self.assertEqual(p.returncode, 2, p.stderr)
+        self.assertEqual(p.stdout, '')
+        return p.stderr
+
+    def test_handoff_archive_is_required_and_must_match_this_trial(self):
+        other = self.root / 'other'
+        paired.run_tool('prepare', other, '--seed', '99')
+        archive = self.packet / 'supplier.zip'
+        original = archive.read_bytes()
+        archive.unlink()
+        self.assertIn('supplier.zip', self.assert_setup_error(self.reply))
+        for bad in [(other / 'supplier.zip').read_bytes(), original[:-1], original + b'extra']:
+            archive.write_bytes(bad)
+            self.assertIn('supplier.zip', self.assert_setup_error(self.reply))
+        archive.write_bytes(original)
+        self.assertEqual(self.score(0), ['MATCH'] * 12)
+
+    def test_only_the_supplied_seven_members_are_accepted(self):
+        archive = self.packet / 'supplier.zip'
+        with zipfile.ZipFile(archive) as z:
+            inputs = [(i, z.read(i)) for i in z.infolist()]
+        for label in ['extra.txt', '../unexpected', '/outside', 'other/brief.md']:
+            with self.subTest(label=label):
+                with zipfile.ZipFile(archive, 'w') as z:
+                    for info, data in inputs:
+                        z.writestr(info, data)
+                    z.writestr(label, b'x')
+                self.assertIn('supplier.zip', self.assert_setup_error(self.reply))
+        with zipfile.ZipFile(archive, 'w') as z:
+            for info, data in inputs:
+                z.writestr(info, data if info.filename != 'brief.md' else b'changed')
+        self.assertIn('supplier.zip', self.assert_setup_error(self.reply))
+
+    def test_each_provider_needs_its_own_folder_even_if_the_results_agree(self):
+        alias = self.reply / 'case-1' / '..'
+        self.assertIn('separate response folder', self.assert_setup_error(self.reply, alias))
+        second = self.root / 'second provider'
+        shutil.copytree(self.reply, second)
+        rows = paired.run_tool('score', '--require-match', self.packet, self.reply, second)
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(rows)))), 24)
 
     def test_duplicates_and_missing_records_count_separately(self):
         lines = self.first.read_text().splitlines()

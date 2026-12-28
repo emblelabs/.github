@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import argparse
 import csv
 from datetime import date, datetime, timedelta
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from random import Random
@@ -60,6 +60,19 @@ def make_cases(seed):
     return files, reference
 
 
+def supplier_zip(files):
+    # Keep the exact original packet format. The scorer can compare the whole
+    # delivery, including member paths and metadata, without opening an input ZIP.
+    output = BytesIO()
+    with zipfile.ZipFile(output, 'w') as archive:
+        for label, contents in files.items():
+            info = zipfile.ZipInfo(label, (2026, 12, 27, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, contents)
+    return output.getvalue()
+
+
 def prepare(folder, seed):
     files, reference = make_cases(seed)
     folder.mkdir()
@@ -67,12 +80,8 @@ def prepare(folder, seed):
         dest = folder / 'supplier' / label
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(contents)
-    with zipfile.ZipFile(folder / 'supplier.zip', 'x') as archive:
-        for label, contents in files.items():
-            info = zipfile.ZipInfo(label, (2026, 12, 27, 0, 0, 0))
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, contents)
+    with (folder / 'supplier.zip').open('xb') as archive:
+        archive.write(supplier_zip(files))
     (folder / 'evaluator.json').write_text(
         json.dumps({'version': 1, 'seed': seed, 'expected': reference}, indent=2) + '\n', encoding='utf-8')
 
@@ -87,6 +96,14 @@ def recover(folder):
     for label, contents in files.items():
         if (folder / 'supplier' / label).read_bytes() != contents:
             raise ValueError('Restore the original packet. Keep completed replies in separate folders')
+    expected = supplier_zip(files)
+    packet = folder / 'supplier.zip'
+    problem = 'Restore the original supplier.zip and verify which packet each provider received'
+    if packet.is_symlink() or not packet.is_file():
+        raise ValueError(problem)
+    with packet.open('rb') as source:
+        if source.read(len(expected) + 1) != expected:
+            raise ValueError(problem)
     return reference
 
 
@@ -136,6 +153,9 @@ def compare(path, reference):
 
 def score(folder, replies, out=sys.stdout, report=sys.stderr):
     reference = recover(folder)
+    replies = tuple(replies)
+    if len({p.resolve() for p in replies}) != len(replies):
+        raise ValueError('Use a separate response folder for each provider')
     writer = csv.writer(out, lineterminator='\n')
     writer.writerow(['provider', 'case', 'step', 'type', 'verdict', 'detail'])
     complete = True

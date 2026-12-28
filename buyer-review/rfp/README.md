@@ -28,6 +28,8 @@ Give each team the same `trial/supplier.zip`. Keep the original folder intact an
 python3 -B skills/ai-agent-supplier-test/scripts/trial.py score --require-match trial return-A return-B > checks.csv
 ```
 
+Why keep the ZIP? We swapped two fictional briefs in a local test. Our earlier scorer gave the reply to the wrong brief 12 out of 12 and the correct reply zero. It compared the responses with the original key even though the packet had changed. The current script stops before scoring if the saved ZIP differs from the original or a response folder appears twice. [Run the checks](optional/test_paired.py) with `python3 -B -m unittest test_paired` from `optional/`. These were simulated replies, with no supplier involved.
+
 Check the first difference in each team's saved records. A missing list leaves a question open. Ask to see the export before making a decision.
 
 ## Three runs had the right counts. Only one had the right records.
