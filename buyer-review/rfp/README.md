@@ -6,7 +6,9 @@ A customer has two repairs booked for the same day. They move the projector visi
 
 Check **which appointment survived**. A supplier can show the right totals while the technician heads out for the wrong job.
 
-[Download the supplier packet](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/supplier.zip) · [Download the full evaluator kit](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/evaluator.zip) · [Read the brief](supplier/README.md)
+[Download the supplier packet](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/supplier.zip) · [Download the evaluator kit with the expanded form](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/rfp/assessor/evaluator.zip) · [Read the brief](supplier/README.md)
+
+**Already have the first kit?** [Replace the evaluator form (PDF)](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/rfp/assessor/review.pdf). The [original download](https://github.com/emblelabs/.github/releases/download/procurement-v1.0.0/evaluator.zip) limited each evidence field to 22 characters. The new form fits 108, enough to keep the wrong time and the correction together. Save a fresh copy for each run.
 
 **Preparing a written RFP?** Use the [editable supplier brief](template/README.md) and [worked buyer review](template/review.md). This two-run exercise uses a fresh pair of July appointments. Start each run from the records in the brief. The ZIP files above use a separate example.
 
