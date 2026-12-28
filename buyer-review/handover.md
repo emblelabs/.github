@@ -32,6 +32,8 @@ We also tried a separate Python model. Before attempting an alert, it flags the 
 * In case 5 the event disappears. The operator needs to verify the cancellation. An empty calendar search alone does not explain the disappearance.
 * In case 6 a second appointment initially waits behind the failed send. On the next check that separate appointment still gets through.
 
+[Try three separate bookings during a crash](booking-replay/recovery/README.md). Stop the worker just before the mail service accepts the change and again just after. Decide which alert needs review and which can proceed.
+
 The review rule is an experiment. It is not enabled on the Emble Labs calendar. It assumes the initial flag can be saved. It does not implement a review screen, manual resolution or a delivery guarantee.
 
 ## How to test the handover with a supplier
