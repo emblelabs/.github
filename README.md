@@ -45,7 +45,7 @@ Both messages mention a building pass and the North office. Only one asks for a 
 * **F09.** The sender corrected South to North. The extra check blocked a valid request.
 * **F11.** The sender asked to change a booklet’s delivery address. The old instructions quoted in the email were about a building pass. The agent drafted a pass request and both approval rules let it through.
 
-[Compare two workflows](https://github.com/emblelabs/ai-agent-email-evaluation) or [open F09 in the browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#F09). The draft named the right person. Only one rule let the ticket through.
+[Check whether a release missed F04 or F09](https://github.com/emblelabs/ai-agent-email-evaluation/blob/main/regression/README.md) or [open F09 in the browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#F09). The draft named the right person. Only one rule let the ticket through.
 
 Read the [original messages and expected outcomes on Kaggle](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails) before looking at the saved tickets. [Run a private inbox trial](https://github.com/emblelabs/ai-agent-email-evaluation/blob/c011d015b42bf92ed3ac0fc11bb9b035137c822c/private-trial/README.md) with new fictional emails. Keep the answers private. Use the ticket history to record early writes in the worksheet, including tickets deleted before the final check.
 
