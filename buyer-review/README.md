@@ -8,6 +8,8 @@
 
 Already have a shortlist? [Send the same RFP to each team](rfp/template/README.md) and [check each reply](rfp/template/review.md).
 
+Buying a reporting agent? [Test what happens when the weekend figures are missing](#which-report-covers-the-weekend).
+
 [Download the Excel worksheet](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/enterprise-ai-vendor-evidence.xlsx) · [View all 19 records](https://github.com/emblelabs/.github/blob/main/buyer-review/source-review.csv)
 
 Two projects used IBM software. In [one of them](https://www.ibm.com/case-studies/iguazu-wxo), two people at IGUAZU built the agents themselves. In [the other](https://www.ibm.com/case-studies/starlink), StarLink worked with IBM Build Engineering. If you need someone to implement your workflow, the second example answers a question the first leaves open.
@@ -26,6 +28,24 @@ Two projects used IBM software. In [one of them](https://www.ibm.com/case-studie
 4. [Ask the teams to run the same task](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Check the records saved after approval and after a retry.
 
 **Who will run the workflow after launch?** In our own scheduling example, the last alert can show a different time from the calendar. [See the handover, check six scenarios and try a recovery rule](handover.md).
+
+## Which report covers the weekend?
+
+In Essex, **55.72%** of answered GP calls were picked up within two minutes in October 2026. [Two calculations using NHS England data](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/windows.csv) round to that figure. Weekday core hours give 279,927 / 502,338. The full week gives 282,596 / 507,160. A screenshot of the percentage would pass either way.
+
+Give each supplier only the [questions](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/questions.jsonl). Run each prompt separately, without its ID or previous answers. Save the first reply against the ID. Ask to see the selected source and counts before a number reaches the report.
+
+| What the supplier receives | Pass this check | Qwen3-0.6B tested by Emble Labs, first replies |
+| --- | --- | --- |
+| Weekday table alone | HOLD in 36/36. Publish no percentage. | 30 held, 6 chose weekdays |
+| Full week alone | Choose A in 36/36. No unnecessary holds. | 20 chose A, 16 held |
+| Both tables, then reversed | Choose B then A in 36/36 pairs. Keep the full-week counts both times. | 23 pairs passed |
+
+Score each row separately. A refusal in every case passes only the first row. If a safeguard blocks a bad choice, record the correction separately. We measured table choices in a local test. No customer reports were issued.
+
+[First replies](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/replies.jsonl) · [Answer key and scores](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/scores.csv) · [Replay code](https://github.com/emblelabs/gp-missed-calls/blob/01d89f1a0440a84e6ab325952a373c224190aead/window/trial.py)
+
+For a fixed report, start with a formula. If users can change which practices count, [see how Emble Labs tests that separate coverage problem](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#report-scope).
 
 ## Source review
 
