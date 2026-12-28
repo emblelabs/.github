@@ -22,9 +22,19 @@ P00010 and P00015 both ended at twelve cartons. Only P00015 waited after a count
 
 In tickets 18 and 24, Odoo kept a single task on the approved account. Only ticket 24 warned the rep that the account had changed. Read the comments alongside the saved tasks.
 
-[Method](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md) · [CRM tasks](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/final.csv) · [Ticket comments](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv)
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md) · [CRM tasks](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/final.csv) · [Ticket comments](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv) · [Attempts](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/attempts.csv)
 
 *Local Gitea and Odoo CRM test with fictional accounts.*
+
+### Did the warning survive a restart?
+
+The restart trial used 25 new tickets. On ticket 20 the rep saw only a correction number. On ticket 25 the connector restored the instructions in the same comment. That repair required a second write.
+
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md) · [Approved accounts](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/tasks.csv) · [CRM activities](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/final.csv) · [Retry steps](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/steps.csv) · [Edits](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/events.csv) · [Staff view](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv)
+
+The ticket numbers repeat across the two trials. In the [earlier 24-ticket run](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv#L21), the account on ticket 20 stayed the same after a rollback. It needed no warning. In the [restart run](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv#L155), the account changed and the rep needed both codes.
+
+*Local Gitea and Odoo CRM trial with fictional accounts. The second reader verified the text, with no observation of staff decisions.* [How Emble Labs would scope this pilot](../rfp/crm-pilot.md)
 
 ### Did the filter stop the new request too?
 
@@ -105,7 +115,7 @@ python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review
 python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review --verify
 ```
 
-To save all 30 files across ten studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+To save all 37 files across eleven studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 

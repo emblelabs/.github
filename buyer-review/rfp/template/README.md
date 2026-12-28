@@ -27,6 +27,8 @@ We want to improve [one workflow] for [team]. It starts when [request arrives] a
 5. Quote setup, pilot and monthly operating costs separately in [currency]. At the workload above, include model usage, software, monitoring, support and staff review hours. Flag exclusions and show what changes at twice the volume.
 6. Explain what our team would receive at handover and how we would restore the previous workflow if the pilot ended.
 
+[See a sample Emble Labs pilot proposal for a help desk and Odoo CRM](../crm-pilot.md). It covers permissions, stop conditions and handover. The scheduling exercise below is a separate test.
+
 ## 2. Demonstration for every team
 
 **Can a customer change one of two visits without disturbing the other?** Work in a test environment with outgoing messages disabled. Use fictional records only. If your system assigns new IDs, show the mapping before you start.

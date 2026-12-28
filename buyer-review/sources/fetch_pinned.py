@@ -8,7 +8,7 @@ import re
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 
 INDEX = Path(__file__).with_name("records.json")
-INDEX_HASH = "7694b65d24b6cf32476197c480d3d1bfa846075f5a27bc1be31dc88ac5df894e"
+INDEX_HASH = "a9eec5b694a5283639e2e201a17c859bd8b15509f5b30b4d8ce320e038ee2946"
 LIMIT = 2 * 1024 * 1024
 
 

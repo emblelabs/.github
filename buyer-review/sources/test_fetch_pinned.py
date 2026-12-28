@@ -20,8 +20,11 @@ class PinnedFiles(unittest.TestCase):
 
     def test_current_index(self):
         groups = fetch.index()
-        self.assertEqual(len(groups), 10)
-        self.assertEqual(sum(map(len, groups.values())), 30)
+        self.assertEqual(len(groups), 11)
+        self.assertEqual(sum(map(len, groups.values())), 37)
+        self.assertIn("crm-handoff/attempts.csv", groups["handoff"])
+        self.assertIn("warning-recovery/views.csv", groups["restart"])
+        self.assertNotEqual(groups["handoff"]["crm-handoff/final.csv"], groups["restart"]["warning-recovery/final.csv"])
         self.assertEqual(len(groups["receipts"]), 4)
         for key, records in groups.items():
             self.assertRegex(key, r"^[a-z]+$")

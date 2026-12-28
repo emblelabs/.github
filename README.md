@@ -8,7 +8,7 @@
 
 **What changes at twice the volume?** The lower invoice turned into the more expensive offer when we counted staff time in our fictional bids. [Compare two proposals at three volumes](buyer-review/rfp/quotes/README.md). The worksheet runs offline.
 
-**Preparing a shortlist?** [Check the original records for ten buyer questions](buyer-review/sources/README.md). Compare what two systems saved, [save the 30 cited files at the exact revisions](buyer-review/sources/README.md#save-the-cited-files) and export the sources for your review.
+**Preparing a shortlist?** [Check the original records for eleven buyer questions](buyer-review/sources/README.md). Compare what two systems saved, [save the 37 cited files at the exact revisions](buyer-review/sources/README.md#save-the-cited-files) and export the sources for your review.
 
 **Testing recovery after an interruption?** [Replay three booking changes](buyer-review/booking-replay/README.md). In one example the mail service accepts three alerts, but one booking is missing and another appears twice. Inspect the 144 simulated calendar checks and run the test without an account.
 

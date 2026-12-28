@@ -57,6 +57,54 @@
         "label": "Ticket comments",
         "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv",
         "sha256": "92c0124a4bb381a700e7dce2bb0c5007aa16a33af4bfb1cdbb112333526e12b7"
+      },
+      {
+        "label": "Attempts",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/attempts.csv",
+        "sha256": "dab4c18d4e4e3ab7389ef5bedc2532b0d2d6b6218471b0ec7eb0438fa315d31f"
+      }
+    ]
+  },
+  {
+    "key": "restart",
+    "repo": "support-ticket-routing",
+    "title": "What sales staff could read after a Gitea and Odoo connector restart",
+    "decision": "Did the warning survive a restart?",
+    "outcome": "The restart trial used 25 new tickets. On ticket 20 the rep saw only a correction number. On ticket 25 the connector restored the instructions in the same comment. That repair required a second write.",
+    "note": "Local Gitea and Odoo CRM trial with fictional accounts. The second reader verified the text, with no observation of staff decisions.",
+    "date": "2026-12-28",
+    "rev": "dabf5291d552cce8eefe57f79187438005b28e56",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md",
+        "sha256": "a04933ee3ee82a05751f51c7b1a94957e4a4b923bbf0aa59a6fc21ffbc589196"
+      },
+      {
+        "label": "Approved accounts",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/tasks.csv",
+        "sha256": "378d170d01573d8f273acf34208b4ea3f668025cad4d0a5eb01c9ab1aa0c7997"
+      },
+      {
+        "label": "CRM activities",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/final.csv",
+        "sha256": "29fa63a2b1c54771a3967b9d3f3b99d1fc6146378554d0f2e310b9708404c843"
+      },
+      {
+        "label": "Retry steps",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/steps.csv",
+        "sha256": "5efa9f3bb7d4e300ca6a01b5bff75db76eb996d4ed10b48c71de5e72b85b200f"
+      },
+      {
+        "label": "Edits",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/events.csv",
+        "sha256": "cef2e166c7e9a50690b4bce8d641c9346ced7be7028258858ab4baed4dca0e64"
+      },
+      {
+        "label": "Staff view",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv",
+        "sha256": "07d47dcd492e6fad3405b83b2512c6e13f5f186096617bbe471246b2ad370452"
       }
     ]
   },

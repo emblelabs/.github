@@ -4,7 +4,7 @@
 
 We tested three workflows using fictional data.
 
-* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). After a restart, ticket 20 showed only a correction number. Ticket 25 also told the rep which account to check.
+* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). After a restart, ticket 20 showed only a correction number. Ticket 25 also told the rep which account to check. [See how we’d scope a CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
 * **ERP receiving.** [Two Odoo orders](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) both showed 12 cartons. P00015 waited for fresh approval after an edit. P00010 used the old approval.
 * **Inbox approvals.** [Extra checks in LangGraph](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) cut unwanted tickets from three to one. Valid tickets also fell from three to one out of four.
 

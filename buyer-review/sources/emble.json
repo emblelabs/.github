@@ -42,6 +42,27 @@
     "note": "Local Gitea and Odoo CRM test with fictional accounts. Source revision 189dd6cccda39511284368abe8d9d867950cae3d."
   },
   {
+    "id": "emble-restart",
+    "type": "report",
+    "title": "What sales staff could read after a Gitea and Odoo connector restart",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md",
+    "note": "Local Gitea and Odoo CRM trial with fictional accounts. The second reader verified the text, with no observation of staff decisions. Source revision dabf5291d552cce8eefe57f79187438005b28e56."
+  },
+  {
     "id": "emble-retries",
     "type": "report",
     "title": "Repeated workflow deliveries in n8n and LangGraph",
