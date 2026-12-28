@@ -92,6 +92,7 @@ for rule in ("if_approved", "with_checks", "if_declined"):
 
 ## Research data
 
+* **Which tickets never arrived?** All 26 requests sent to the virtual card desk matched its label. Five more with that label went elsewhere. [Review original BANKING77 messages with the model answers hidden](https://github.com/emblelabs/support-ticket-routing/blob/main/sampling/two-way/README.md).
 * [Support routing across 77 queues](https://github.com/emblelabs/support-ticket-routing). Among 3,080 BANKING77 requests, reviewing the 600 closest calls left 49 automatic mismatches. Reviewing 600 model disagreements left 122. [Inspect ticket 477](https://github.com/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb) or [test what happens when review slots run out](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/capacity/README.md).
 * [Clinic queue transfers in English and Malay](https://github.com/emblelabs/support-ticket-routing/blob/main/queue-transfer/README.md). The phone and waiting room screen both showed the right room at the end. An old message briefly sent the visitor back to registration.
 

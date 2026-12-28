@@ -82,7 +82,7 @@ Use a question to read the method or pick a file to open it directly. The number
 ## Compare the records
 
 * **Procurement.** Filter the approval decisions to order AWCB and step 3. The rules saved ACW, A and AC. A total tells you how many awards were active. Check the letters to see if anyone owns the same task twice. [Review the proposals](https://github.com/emblelabs/langgraph-approval-tests/blob/main/README.md#give-a-provider-four-proposals).
-* **Routing.** The 6,160 rows are two approaches to the same 3,080 test requests. Keep the approaches separate when counting requests. [Read the routing method](https://github.com/emblelabs/support-ticket-routing/blob/main/README.md).
+* **Routing.** [Check both directions at one desk](https://github.com/emblelabs/support-ticket-routing/blob/main/sampling/two-way/README.md). At the 95% calibration setting, 18 queues had 612 matching arrivals and missed 31 requests. These are disagreements with labels. The 6,160 rows are two approaches to the same 3,080 test requests. Keep the approaches separate when counting requests. [Read the routing method](https://github.com/emblelabs/support-ticket-routing/blob/main/README.md).
 * **Reporting.** Rank Monday morning call traffic by percentage change and then by the number of extra calls. [See which four areas each method selects](https://github.com/emblelabs/gp-missed-calls/blob/main/monday/README.md).
 
 ## Save a study with Python

@@ -33,6 +33,39 @@
     ]
   },
   {
+    "key": "desks",
+    "repo": "support-ticket-routing",
+    "title": "Incoming and missed support requests across 77 queues",
+    "decision": "Can a perfect queue report hide tickets sent elsewhere?",
+    "outcome": "All 612 arrivals at 18 desks matched the reference. The linear classifier routed 31 other requests labeled for those desks elsewhere. Check both directions before choosing a help desk integration.",
+    "note": "Emble Labs analysis of PolyAI BANKING77 (Casanueva et al., 2020, doi:10.18653/v1/2020.nlp4convai-1.5). Label disagreements in an offline benchmark. No customer results.",
+    "date": "2026-12-28",
+    "rev": "ee06ea601f97edd348d679d9a2e3011d1593d21e",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/README.md",
+        "sha256": "7621e6f01afdb8563d48f2648de38d1a819eb7c3c26399929da7af1ee8249ae2"
+      },
+      {
+        "label": "All desks",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/desks.csv",
+        "sha256": "21c7e2a1384667d44eed26a4373fbd88c4097d520d075202c9d90de791a5654d"
+      },
+      {
+        "label": "Both models",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/results/decisions.csv",
+        "sha256": "ef0678f86e6e764149e213f32696298109ac7407fcb6eaa8d9c3ca7dc8f0e67a"
+      },
+      {
+        "label": "Recalculate",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/verify.py",
+        "sha256": "1ac0f93f86e14f9d263ab33f2b8d7b15ff89818301e68a809b6c0e549855debc"
+      }
+    ]
+  },
+  {
     "key": "handoff",
     "repo": "support-ticket-routing",
     "title": "A corrected support ticket after a CRM write",

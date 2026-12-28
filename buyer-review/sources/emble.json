@@ -21,6 +21,27 @@
     "note": "Scripted receiving policy in a disposable database. Other policies can permit a restored value. Source revision f64067d7fbc438c73584b49889212d1cdbd95a4e."
   },
   {
+    "id": "emble-desks",
+    "type": "report",
+    "title": "Incoming and missed support requests across 77 queues",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/README.md",
+    "note": "Emble Labs analysis of PolyAI BANKING77 (Casanueva et al., 2020, doi:10.18653/v1/2020.nlp4convai-1.5). Label disagreements in an offline benchmark. No customer results. Source revision ee06ea601f97edd348d679d9a2e3011d1593d21e."
+  },
+  {
     "id": "emble-handoff",
     "type": "report",
     "title": "A corrected support ticket after a CRM write",

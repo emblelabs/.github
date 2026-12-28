@@ -18,6 +18,14 @@ P00010 and P00015 both ended at twelve cartons. Only P00015 waited after a count
 
 *Scripted receiving policy in a disposable database. Other policies can permit a restored value.*
 
+### Can a perfect queue report hide tickets sent elsewhere?
+
+All 612 arrivals at 18 desks matched the reference. The linear classifier routed 31 other requests labeled for those desks elsewhere. Check both directions before choosing a help desk integration.
+
+[Method](https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/README.md) · [All desks](https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/desks.csv) · [Both models](https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/results/decisions.csv) · [Recalculate](https://github.com/emblelabs/support-ticket-routing/blob/ee06ea601f97edd348d679d9a2e3011d1593d21e/sampling/two-way/verify.py)
+
+[Review the original messages before seeing the labels](https://github.com/emblelabs/support-ticket-routing/blob/main/sampling/two-way/README.md). Cite [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/) for PolyAI’s BANKING77 data and Emble Labs for the routing analysis. An operator can disagree with the benchmark.
+
 ### Did the rep see the account correction?
 
 In tickets 18 and 24, Odoo kept a single task on the approved account. Only ticket 24 warned the rep that the account had changed. Read the comments alongside the saved tasks.
@@ -144,7 +152,15 @@ python3 -B crm-shift/shift/shift-review/verify.py crm-shift/shift/shift-review
 python3 -B crm-exit/exit/exit-review/verify.py crm-exit/exit/exit-review
 ```
 
-To save all 46 files across thirteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+To reproduce the routing counts, download the four cited files. Inspect the checker before running it locally. It uses the saved predictions and needs no customer messages.
+
+```sh
+python3 -B buyer-review/sources/fetch_pinned.py desks queue-check
+python3 -B buyer-review/sources/fetch_pinned.py desks queue-check --verify
+python3 -B queue-check/desks/sampling/two-way/verify.py queue-check/desks/results/decisions.csv queue-check/desks/sampling/two-way/desks.csv
+```
+
+To save all 50 files across fourteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 
