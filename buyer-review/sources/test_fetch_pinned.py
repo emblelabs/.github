@@ -1,0 +1,84 @@
+"""Offline tests. Run python3 -B -m unittest test_fetch_pinned from this directory."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import fetch_pinned as fetch
+
+
+class PinnedFiles(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name) / "demo"
+        self.data = b"saved\n"
+        entry = ("https://example.invalid", sha256(self.data).hexdigest())
+        self.groups = {"a": {"README.md": entry, "second/README.md": entry}, "b": {"demo.csv": entry}}
+
+    def test_current_index(self):
+        groups = fetch.index()
+        self.assertEqual(len(groups), 10)
+        self.assertEqual(sum(map(len, groups.values())), 30)
+        self.assertEqual(len(groups["receipts"]), 4)
+        for key, records in groups.items():
+            self.assertRegex(key, r"^[a-z]+$")
+            for url, digest in records.values():
+                self.assertTrue(url.startswith("https://raw.githubusercontent.com/emblelabs/"))
+                self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        with patch.object(Path, "read_text", return_value="[]"), self.assertRaises(ValueError):
+            fetch.index()
+
+    def test_exact_organization_repository_revision_and_path(self):
+        rev = "a" * 40
+        base = f"https://github.com/emblelabs/.github/blob/{rev}/notes.csv"
+        self.assertEqual(fetch.source(".github", rev, base), (
+            "notes.csv", f"https://raw.githubusercontent.com/emblelabs/.github/{rev}/notes.csv"))
+        for old, new in [("https", "http"), ("github.com", "github.com.invalid"),
+                         ("emblelabs", "other"), (".github", "other"), (rev, "b"*40),
+                         ("notes.csv", "../bad.csv"), ("notes.csv", "/bad.csv"),
+                         ("notes.csv", "%2e%2e/bad.csv"), ("notes.csv", "a.csv?x")]:
+            self.assertRaises(ValueError, fetch.source, ".github", rev, base.replace(old, new))
+
+    def test_redirects_and_response(self):
+        self.assertIsNone(fetch.NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.invalid"))
+        for status, url in [(200, "target"), (302, "target"), (200, "other")]:
+            with patch.object(fetch, "build_opener") as opener:
+                response = BytesIO(self.data)
+                response.status, response.geturl = status, lambda: url
+                opener.return_value.open.return_value = response
+                if status == 200 and url == "target":
+                    self.assertEqual(fetch.download("target"), self.data)
+                else:
+                    self.assertRaises(ValueError, fetch.download, "target")
+
+    def test_one_study_without_overwrite(self):
+        with patch.object(fetch, "download", return_value=self.data) as download:
+            self.assertEqual(fetch.collect(self.groups, self.root, "a"), 2)
+            self.assertEqual(fetch.collect(self.groups, self.root, "a", True), 2)
+            self.assertFalse((self.root / "b").exists())
+            self.assertRaises(ValueError, fetch.collect, self.groups, self.root, "a")
+            self.assertEqual(download.call_count, 2)
+
+    def test_failed_fetch_leaves_no_folder(self):
+        with patch.object(fetch, "download", side_effect=[self.data, self.data, b"different"]):
+            self.assertRaises(ValueError, fetch.collect, self.groups, self.root, "all")
+        self.assertFalse(self.root.exists())
+
+    def test_verify_is_offline_and_fails_on_changed_missing_or_linked_record(self):
+        with patch.object(fetch, "download", return_value=self.data):
+            self.assertEqual(fetch.collect(self.groups, self.root, "all"), 3)
+        with patch.object(fetch, "download", side_effect=AssertionError):
+            self.assertEqual(fetch.collect(self.groups, self.root, "all", True), 3)
+            path = self.root / "a/second/README.md"
+            path.write_bytes(b"saved\r\n")
+            self.assertRaises(ValueError, fetch.collect, self.groups, self.root, "all", True)
+            path.unlink()
+            self.assertRaises(ValueError, fetch.collect, self.groups, self.root, "all", True)
+            try:
+                path.symlink_to(self.root / "a/README.md")
+            except OSError:
+                self.skipTest("Symlink creation unavailable")
+            self.assertRaises(ValueError, fetch.collect, self.groups, self.root, "all", True)

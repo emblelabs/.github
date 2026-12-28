@@ -4,7 +4,7 @@ A receiving team checks two orders. Both show twelve cartons. One posted the las
 
 **Look at the first attempt on P00010.** A final screenshot would give both workflows the same score. Use the records below to decide what to ask for in a demo.
 
-[Import BibTeX](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.bib) · [Import CSL JSON](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.json) · [Inspect file hashes](records.json) · [Check your copy](#check-a-saved-file)
+[Import BibTeX](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.bib) · [Import CSL JSON](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/emble.json) · [Save the cited files](#save-the-cited-files) · [Inspect file hashes](records.json) · [Check your copy](#check-a-saved-file)
 
 Emble Labs builds custom AI agents and integrations. We recorded the tests and our own release checks. A customer reference needs separate evidence from the customer. [Compare the options for your team](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose).
 
@@ -93,6 +93,23 @@ Start with one job, its owner and the record that should change. Keep the scorin
 [Method](https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/README.md) · [Worked review](https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/review.md)
 
 *Procurement template. The worked example uses fictional records.*
+
+## Save the cited files
+
+A supplier may update its demo between your shortlist and the final review. Keep the version you evaluated. For example, the receiving study cites two different instructions called `README.md`. The [download tool](fetch_pinned.py) keeps both in their original folders alongside the attempts and decisions.
+
+From the root of this repository, use Python 3.10 or later and a new folder. The first command saves those four files. The second checks them again offline.
+
+```sh
+python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review
+python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review --verify
+```
+
+To save all 30 files across ten studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+
+The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
+
+An older Git checkout can change line endings, and a current checkout can contain newer work. Save the cited versions in a fresh folder without changing your Git settings. For an appointment trial already in progress, keep the original packet unchanged and use the same copy of the scorer that prepared it.
 
 ## Check a saved file
 

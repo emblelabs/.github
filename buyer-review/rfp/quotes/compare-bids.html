@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Compare two enterprise AI workflow bids | Emble Labs</title>
+<style>
+  :root { color-scheme:light; --paper:#faf8f0; --ink:#17324a; --teal:#065f68; --muted:#455b68;
+    --line:#b5c1bc; --pale:#e2eeea; --error:#9e3117; --font: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; }
+  * { box-sizing:border-box }
+  body { background:var(--paper); color:var(--ink); font:1rem/1.48 var(--font); margin:0; font-variant-numeric:tabular-nums }
+  main { max-width:1230px; margin:auto; padding:0 clamp(16px,3.5vw,54px) 30px }
+  header,footer,.controls,.legend,.title-line,.label-line,.bar,.series { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  header,footer,.title-line,.label-line { justify-content:space-between }
+  header { padding:15px 0; border-bottom:1px solid var(--ink) }
+  .name { width:154px; display:block }
+  .name > svg { display:block; width:100%; height:auto }
+  button,input { font:inherit; color:inherit; font-variant-numeric:tabular-nums; background:transparent; border:1px solid var(--line); border-radius:4px }
+  button { font-size:.88rem; padding:8px 13px; cursor:pointer; font-weight:600; min-height:41px }
+  button:hover { border-color:var(--teal); color:var(--teal) }
+  button.primary { background:var(--ink); border-color:var(--ink); color:white }
+  button.primary:hover { background:var(--teal) }
+  :focus-visible { outline:3px solid #057583; outline-offset:3px }
+  h1,h2,p,figure { margin:0 }
+  h1,.statement,p.verdict { font-family:"Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight:400; letter-spacing:-.035em; text-wrap:balance }
+  h1 { margin-top:28px; font-size:clamp(2.15rem,4.5vw,3.75rem); line-height:1.08 }
+  h1 em { color:var(--teal) }
+  .intro { margin:9px 0 26px; color:var(--muted); max-width:66ch; font-size:1.01rem }
+  h2 { font-weight:650; font-size:1.19rem; letter-spacing:-.03em }
+  small,.note,.key,footer { font-size:.86rem; color:var(--muted) }
+  small { display:block; line-height:1.32; font-weight:400; margin:2px 0 }
+  .note { margin-top:12px }
+  .spread { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap:clamp(28px,4vw,59px); align-items:start }
+  section { min-width:0 }
+  .label-line { padding:12px 0; border-top:2px solid var(--ink) }
+  .mode { color:var(--teal); font-weight:650; font-size:.85rem }
+  .shared { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:13px }
+  label { display:block; font-size:.9rem; font-weight:550 }
+  .shared input { margin-top:5px }
+  input { display:block; background:#fffef9; width:100%; min-width:0; min-height:41px; padding:8px 9px; text-align:right; font-size:1rem; color:var(--teal); font-weight:600; border-color:#97aba9 }
+  input[aria-invalid=true] { border-color:var(--error); background:#fff5eb; box-shadow:inset 0 -2px var(--error) }
+  table { width:100%; table-layout:fixed; border-collapse:collapse; line-height:1.32 }
+  th { font-size:.92rem; text-align:left; font-weight:600 }
+  td,th { border-bottom:1px solid var(--line); padding:9px 4px }
+  td,th:not(:first-child) { text-align:right }
+  th:first-child { padding-left:0 }
+  td:last-child,th:last-child { padding-right:0 }
+  .inputs th:first-child { width:49% }
+  .inputs td { vertical-align:top }
+  .inputs thead th:not(:first-child) { padding-right:11px }
+  .inputs thead th { border-bottom:1px solid var(--ink) }
+  .error { font-size:.79rem; color:var(--error); margin:5px 0 0; line-height:1.3; text-align:left; display:block }
+  .error:empty { display:none }
+  .result { background:var(--pale); padding:clamp(16px,2.3vw,29px); border-top:2px solid var(--teal) }
+  .key { color:var(--teal); font-weight:700; font-size:.8rem; letter-spacing:.045em; text-transform:uppercase }
+  p.verdict { font-size:clamp(1.52rem,2.35vw,2.15rem); line-height:1.15; margin:10px 0 18px; overflow-wrap:anywhere }
+  .legend { font-size:.82rem; gap:19px }
+  .legend span { display:flex; gap:6px; align-items:center }
+  .legend i { display:inline-block; width:20px; height:11px }
+  .cash { background:var(--ink) }
+  .staff { background:repeating-linear-gradient(118deg,#84b6b3,#84b6b3 2px,transparent 2px,transparent 4px); border:1px solid #387f82 }
+  .series { display:grid; grid-template-columns: 98px 1fr; gap:14px; padding-top:15px }
+  .series strong { font-size:.89rem; font-weight:600 }
+  .bar { flex-wrap:nowrap; gap:7px; font-size:.85rem; margin-top:3px; line-height:1.3 }
+  .bar .scale { display:flex; flex:1; height:10px; background:#d4e2de }
+  .bar .empty { border:0 }
+  .account { margin-top:14px; font-size:.91rem }
+  .account td,.account th { padding-top:6px; padding-bottom:6px; overflow-wrap:anywhere }
+  .account th:first-child { width:21% }
+  .account th:last-child,.account td:last-child { width:28%; font-weight:650 }
+  .account tbody + tbody tr:first-child > * { border-top:1px solid var(--ink) }
+  .account th[scope=rowgroup] { color:var(--teal); font-weight:650 }
+  .account tr.head th { font-weight:550; color:var(--muted); font-size:.85rem }
+  .account .focus { background:var(--pale) }
+  .account .bid { width:8%; text-align:center }
+  .instructions { padding:25px 0 0; margin-top:24px; border-top:1px solid var(--ink); display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,4vw,59px); font-size:.92rem }
+  .instructions p { margin-top:5px }
+  .instructions h2 { font-size:1.05rem }
+  footer { border-top:1px solid var(--line); margin-top:22px; padding:19px 0 4px }
+  a { color:var(--teal); text-underline-offset:.22em; font-weight:600 }
+  noscript { display:block; padding:16px; font-weight:600 }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .onlyprint { display:none }
+  @media(max-width:920px) {
+    main { max-width:680px }
+    .spread,.instructions { grid-template-columns:1fr }
+    .controls { gap:6px }
+    .intro { margin-bottom:20px }
+  }
+  @media(max-width:470px) {
+    body { font-size:.95rem }
+    .inputs th:first-child { width:43% }
+    .shared { gap:8px }
+    small,.note { font-size:.81rem }
+    label,th { font-size:.86rem }
+    .shared label { display:flex; flex-direction:column; justify-content:space-between }
+    input { padding:7px 4px }
+    button { padding:8px; font-size:.8rem }
+    .account { font-size:.79rem }
+    .account td { font-family:Arial,sans-serif }
+    .account th { font-size:.81rem }
+    .account th:first-child { width:19% }
+    .account tr.head th { font-size:.75rem }
+    .account td,.account th { padding-left:2px; padding-right:2px }
+    h1 { margin-top:22px }
+    .legend { gap:10px }
+    .series { grid-template-columns:66px 1fr }
+    .series strong { font-size:.82rem }
+  }
+  @media screen and (max-width:359px) {
+    .account td { font-size:.75rem }
+    .account th:first-child { width:18% }
+    .account th:last-child,.account td:last-child { width:26% }
+  }
+  @media print {
+    @page { margin:12mm }
+    body { background:white; color:#14293b; font-size:10pt }
+    main { max-width:none; padding:0 }
+    .controls, input,figure, .screen { display:none }
+    .onlyprint { display:block; text-align:right; font-size:10pt; white-space:normal; overflow-wrap:anywhere }
+    header { padding:0 0 5pt }
+    h1 { font-size:23pt; margin-top:9pt }
+    .intro { font-size:10pt; margin:3pt 0 8pt }
+    .spread,.instructions { display:block }
+    .shared { margin-bottom:5pt }
+    .shared label { display:flex; align-items:baseline; gap:6pt; justify-content:space-between }
+    .inputs th:first-child { width:61% }
+    small,.note,label,.mode,.key,th,td,.account th,.account .head th,footer,.instructions { font-size:8.5pt }
+    .inputs small { display:inline; margin-left:.4em }
+    .label-line, .account td,.account th,td,th { padding:3pt 2pt }
+    .note,.account { margin-top:5pt }
+    .result { margin-top:8pt; background:white; padding:6pt 0 0 }
+    p.verdict { font-size:14pt; margin:0 0 4pt }
+    .account .focus { background:transparent }
+    .instructions { margin-top:8pt; padding-top:3pt }
+    .instructions p,.instructions h2 { display:inline }
+    .instructions h2,h2 { font-size:10pt }
+    .instructions div { margin:3pt 0 }
+    footer { margin-top:6pt; padding:4pt 0 }
+    tr,.result, .instructions div { break-inside:avoid }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598.120 80" role="img" aria-label="Emble Labs">
+  <title>Emble Labs · Breaker</title>
+  <svg role="img" aria-label="Emble Labs Breaker three-ink mark" viewBox="0 0 330 228" x="0" y="1.000" width="113.100" height="78">
+  <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+  <defs>
+    <clipPath id="outline-breaker">
+      <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#outline-breaker)" fill="#526F89">
+    <path d="M-8 199 C26 177 56 139 81 107 C106 73 129 42 169 26 C203 10 240 11 272 21 C291 26 311 34 329 43 L339 -11 H-9Z" />
+    <path d="M18 180 C49 158 68 132 99 114 C113 106 124 102 139 102 C118 107 99 122 83 136 C58 158 45 171 18 180Z" />
+    <path fill="#9BBACB" d="M 102 126 C 121 111 130 99 141 83 C 160 55 182 40 211 36 C 188 44 173 59 160 78 C 149 95 136 112 119 119 C 113 122 107 124 102 126 Z" />
+  </g>
+</svg><g transform="translate(129.100 2.8)" fill="#25394F">
+    <g id="Emble">
+      <path d="M0.5 71.5V0.5H48.7V12.19H14.05V30.13H47.5V41.67H14.05V59.81H49.5V71.5Z" />
+      <path d="M57.3 71.5V18.05H69.37L69.8 31.09L68.51 30.51Q69.5 26.2 71.75 23.16Q74 20.12 77.23 18.49Q80.47 16.85 84.33 16.85Q91.1 16.85 95.29 20.72Q99.48 24.58 100.63 31.25L98.85 31.28Q99.74 26.59 101.95 23.4Q104.17 20.2 107.5 18.53Q110.84 16.85 115.01 16.85Q120.58 16.85 124.57 19.18Q128.56 21.5 130.71 26.03Q132.87 30.55 132.87 37.13V71.5H119.52V40.69Q119.52 34.16 117.37 30.89Q115.23 27.63 110.67 27.63Q107.69 27.63 105.57 29.2Q103.45 30.78 102.31 33.77Q101.17 36.76 101.17 41.02V71.5H88.9V41.02Q88.9 34.55 86.94 31.09Q84.98 27.63 80.21 27.63Q77.23 27.63 75.11 29.2Q72.99 30.78 71.82 33.79Q70.65 36.81 70.65 41.02V71.5Z" />
+      <path d="M170.38 72.7Q164.79 72.7 160.62 70.3Q156.46 67.89 154.16 63.59L153.86 71.5H141.17V0.5H154.52V25.63Q156.66 21.97 160.77 19.41Q164.88 16.85 170.38 16.85Q177.24 16.85 182.27 20.29Q187.31 23.74 190.06 30.01Q192.82 36.27 192.82 44.77Q192.82 53.27 190.06 59.54Q187.31 65.81 182.27 69.25Q177.24 72.7 170.38 72.7ZM167.13 62.04Q172.53 62.04 175.77 57.46Q179.02 52.88 179.02 44.77Q179.02 36.61 175.82 32.06Q172.62 27.51 167.24 27.51Q163.24 27.51 160.37 29.54Q157.5 31.58 156.01 35.44Q154.52 39.3 154.52 44.77Q154.52 50.1 156.01 53.99Q157.5 57.87 160.34 59.96Q163.19 62.04 167.13 62.04Z" />
+      <path d="M212.32 71.5Q206.28 71.5 202.75 68.42Q199.22 65.35 199.22 58.53V0.5H212.57V57.15Q212.57 59.29 213.62 60.28Q214.67 61.26 216.63 61.26H220.47V71.5Z" />
+      <path d="M251.64 72.7Q243.6 72.7 237.67 69.25Q231.75 65.81 228.51 59.51Q225.27 53.22 225.27 44.77Q225.27 36.33 228.51 30.08Q231.75 23.84 237.62 20.34Q243.49 16.85 251.42 16.85Q259.13 16.85 264.9 20.28Q270.67 23.71 273.82 30.14Q276.98 36.56 276.98 45.55V48.46H239.11Q239.47 55.33 242.85 58.76Q246.22 62.18 251.82 62.18Q255.98 62.18 258.75 60.34Q261.51 58.49 262.63 55.03L276.22 55.87Q274.08 63.69 267.53 68.2Q260.98 72.7 251.64 72.7ZM239.11 39.7H263.19Q262.81 33.36 259.61 30.27Q256.42 27.19 251.42 27.19Q246.4 27.19 243.12 30.42Q239.85 33.66 239.11 39.7Z" />
+    </g>
+    <g id="labs">
+      <path d="M298.28 71.5Q293.04 71.5 289.86 68.8Q286.68 66.1 286.68 60.18V0.5H297.28V59.18Q297.28 61.02 298.22 61.93Q299.16 62.84 300.92 62.84H305.18V71.5Z" />
+      <path d="M328.2 72.7Q319.94 72.7 314.96 68.88Q309.98 65.06 309.98 58.22Q309.98 51.34 314.13 47.45Q318.28 43.56 327 41.9L345.28 38.42Q345.28 32.22 342.4 29.14Q339.52 26.06 333.84 26.06Q328.76 26.06 325.83 28.35Q322.9 30.64 321.84 34.96L310.88 34.28Q312.4 26.32 318.38 21.71Q324.36 17.1 333.84 17.1Q344.64 17.1 350.26 22.84Q355.88 28.58 355.88 38.98V59.66Q355.88 61.62 356.57 62.38Q357.26 63.14 358.76 63.14H360.66V71.5Q360.16 71.64 359.04 71.73Q357.92 71.82 356.74 71.82Q353.28 71.82 350.86 70.7Q348.44 69.58 347.22 67.05Q346 64.52 346 60.22L347.08 60.7Q346.3 64.16 343.64 66.9Q340.98 69.64 336.97 71.17Q332.96 72.7 328.2 72.7ZM329.92 64.34Q334.7 64.34 338.13 62.48Q341.56 60.62 343.42 57.33Q345.28 54.04 345.28 49.82V46.42L329.76 49.42Q324.94 50.34 322.97 52.25Q321 54.16 321 57.22Q321 60.6 323.36 62.47Q325.72 64.34 329.92 64.34Z" />
+      <path d="M395.14 72.7Q389.6 72.7 385.36 70.27Q381.12 67.84 378.82 63.54L378.52 71.5H368.66V0.5H379.26V25.78Q381.32 22.32 385.48 19.71Q389.64 17.1 395.14 17.1Q402.08 17.1 407.15 20.52Q412.22 23.94 415 30.17Q417.78 36.4 417.78 44.9Q417.78 53.4 415 59.63Q412.22 65.86 407.15 69.28Q402.08 72.7 395.14 72.7ZM393.42 63.52Q399.54 63.52 403.15 58.54Q406.76 53.56 406.76 44.9Q406.76 36.16 403.17 31.22Q399.58 26.28 393.58 26.28Q389.08 26.28 385.86 28.49Q382.64 30.7 380.95 34.86Q379.26 39.02 379.26 44.9Q379.26 50.6 380.95 54.8Q382.64 59 385.82 61.26Q389 63.52 393.42 63.52Z" />
+      <path d="M447.04 72.7Q439.3 72.7 434.15 70.39Q429 68.08 426.29 64.02Q423.58 59.96 423.18 54.74L434.12 54.16Q434.88 58.64 437.79 61.23Q440.7 63.82 447.06 63.82Q452 63.82 454.67 62.21Q457.34 60.6 457.34 57.1Q457.34 55.14 456.44 53.84Q455.54 52.54 452.91 51.56Q450.28 50.58 445.2 49.66Q437.46 48.24 433.07 46.16Q428.68 44.08 426.9 41.03Q425.12 37.98 425.12 33.62Q425.12 26.32 430.62 21.71Q436.12 17.1 446.48 17.1Q453.84 17.1 458.53 19.54Q463.22 21.98 465.64 25.97Q468.06 29.96 468.52 34.58L457.64 35.18Q457.48 32.68 456.27 30.58Q455.06 28.48 452.66 27.23Q450.26 25.98 446.28 25.98Q441.16 25.98 438.65 27.99Q436.14 30 436.14 33.18Q436.14 35.56 437.13 37.08Q438.12 38.6 440.6 39.56Q443.08 40.52 447.36 41.24Q455.38 42.5 459.98 44.54Q464.58 46.58 466.47 49.63Q468.36 52.68 468.36 57.02Q468.36 64.5 462.47 68.6Q456.58 72.7 447.04 72.7Z" />
+    </g>
+  </g>
+</svg></span>
+  <div class="controls">
+    <button type="button" id="undo" hidden>Undo</button>
+    <button type="button" id="clear">Clear inputs</button>
+    <button type="button" id="reset">Reset example</button>
+    <button type="button" class="primary" id="print">Print</button>
+  </div>
+</header>
+<h1>Which bid costs less <em>at scale?</em></h1>
+<p class="intro">Compare two AI workflow proposals over 12 months. Start with the same jobs for each supplier, then count the runs they bill and the work your staff still do.</p>
+<noscript>Open this file with JavaScript enabled to compare the bids. The calculations run on your device.</noscript>
+<div class="spread">
+<section aria-labelledby="bidtitle">
+  <div class="label-line"><h2 id="bidtitle">Your assumptions</h2><span class="mode" id="mode">Fictional example</span></div>
+  <div class="shared" id="common"></div>
+  <table class="inputs">
+    <caption class="sr">Quoted prices and workload per bid</caption>
+    <thead><tr><th scope="col">Terms in USD</th><th scope="col">Bid A</th><th scope="col">Bid B</th></tr></thead>
+    <tbody id="terms"></tbody>
+  </table>
+  <p class="note">A job is one incoming request. One job can trigger multiple paid runs, including retries. Ask each supplier what counts. A blank means unknown. Enter 0 only when confirmed.</p>
+</section>
+<section aria-label="First-year cost comparison">
+  <div class="result">
+    <div class="key">First year · USD</div>
+    <p class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true"></p>
+    <figure aria-hidden="true" id="graphic" hidden>
+      <div class="legend"><span><i class="cash"></i>Supplier fees</span><span><i class="staff"></i>Value of staff time</span></div>
+      <div id="bars"></div>
+    </figure>
+  </div>
+  <div id="ledger" hidden>
+    <table class="account">
+      <caption class="sr">Annual fees and staff time at three monthly job volumes, in US dollars</caption>
+      <thead><tr class="head"><th scope="col">Jobs/mo</th><th scope="col" class="bid">Bid</th><th scope="col">Fees</th><th scope="col">Staff time</th><th scope="col">Combined</th></tr></thead>
+      <tbody id="low"></tbody><tbody class="focus" id="plan"></tbody><tbody id="double"></tbody>
+    </table>
+    <p id="details" class="note"></p>
+  </div>
+</section>
+</div>
+<div class="instructions">
+  <div><h2>Check the invoice</h2><p>Year one includes setup once, then 12 months of fixed fees and excess runs. Half volume rounds up to a whole job. Runs round up each month before the allowance. Each scenario assumes stable monthly demand and a single excess rate.</p></div>
+  <div><h2>Check the outcome</h2><p>Staff time is a planning value, separate from cash paid to the supplier. Include manual exceptions in average minutes. Verify completion, limits, taxes, exclusions and service quality separately. The example prices are fictional. Confirm actual rates with each supplier.</p></div>
+</div>
+<footer><span>Values stay in this tab. Print to keep a copy.</span><a href="https://emblelabs.com/enterprise-ai-agents?utm_source=bid_comparison&amp;utm_medium=html#choose" target="_blank" rel="noreferrer noopener">Compare implementation options at Emble Labs ↗</a></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
+const count = new Intl.NumberFormat('en-US');
+const money = cents => fmt.format(cents / 100);
+const bids = ['A','B'];
+// Values are whole counts, USD with at most two decimals or minutes with one.
+const common = [
+  ['jobs','Monthly jobs',600,2,1000000,0],
+  ['rate','Staff cost per hour (USD)',36,0,1000,2],
+];
+const terms = [
+  ['setup','One-time cost','Pilot and implementation',2000,6000,10000000,2],
+  ['fixed','Fixed per month','Licences and support',300,700,1000000,2],
+  ['included','Runs included','Each month',0,1000,5000000,0],
+  ['extra','Price per extra run','Beyond the allowance',1,0.25,1000,2],
+  ['runs','Runs per 100 jobs','Include billed retries',110,100,10000,0],
+  ['minutes','Minutes per job','Average staff time',1,0.5,1440,1]
+];
+const fields = [];
+function input(id, label, example, min, max, precision) {
+  const node=document.createElement('input');
+  node.type='text';
+  node.id=id;
+  node.inputMode=precision ? 'decimal' : 'numeric';
+  node.setAttribute('aria-label',label);
+  node.setAttribute('aria-describedby',id+'-error');
+  node.autocomplete='off';
+  node.spellcheck=false;
+
+  node.value=String(example);
+  const error=document.createElement('span');
+  error.className='error';
+  error.id=id+'-error';
+  const paper=document.createElement('span');
+  paper.className='onlyprint';
+  fields.push({node,label,example,min,max,precision,error,paper});
+  const holder=document.createElement('span');
+  holder.append(node,error,paper);
+  return holder;
+}
+for (const [id,label,example,min,max,precision] of common) {
+  const text=document.createElement('label');
+  text.htmlFor=id;
+  text.textContent=label;
+  text.append(input(id,label,example,min,max,precision));
+  byId('common').append(text);
+}
+for (const [id,label,hint,a,b,max,precision] of terms) {
+  const row=byId('terms').insertRow();
+  const term=document.createElement('th');
+  term.scope='row';
+  term.textContent=label;
+  const sub=document.createElement('small');
+  sub.textContent=hint;
+  term.append(sub);
+  row.append(term);
+  bids.forEach((bid,i)=>row.insertCell().append(input(id+bid,label+' for bid '+bid,[a,b][i],0,max,precision)));
+}
+function parse(field) {
+  const {node,precision,min,max}=field;
+  const raw=node.value.trim();
+  if (!raw || raw.length>16) return null;
+  const valid=precision ? new RegExp('^(?:[0-9]+(?:[.][0-9]{1,'+precision+'})?|[.][0-9]{1,'+precision+'})$') : /^[0-9]+$/;
+  if (!valid.test(raw) || Number(raw)<min || Number(raw)>max) return null;
+  const [whole,fraction='']=raw.split('.');
+  return Number(whole)*10**precision + Number(fraction.padEnd(precision,'0'));
+}
+function annual(input, bid, jobs) {
+  const get = key => input[key+bid];
+  const runs=Math.ceil(jobs*get('runs')/100);
+  const extra=Math.max(0,runs-get('included'));
+  const cash=get('setup')+12*(get('fixed')+extra*get('extra'));
+  // jobs × tenths of a minute × cents/hour × 12 months / (10 × 60)
+  const staff=Math.floor((jobs*get('minutes')*input.rate+25)/50);
+  return {bid,runs,extra,cash,staff,total:cash+staff};
+}
+function lower(a,b,verb,tie) {
+  if (a===b) return tie;
+  return 'bid '+(a<b?'A':'B')+' '+verb+' '+money(Math.abs(a-b))+' less';
+}
+function render() {
+  const input={};
+  let missing=0, changed=false, firstInvalid;
+  for (const field of fields) {
+    const {node,label,example,min,max,precision,error,paper}=field;
+    const value=parse(field);
+    changed ||= node.value!==String(example);
+    node.setAttribute('aria-invalid',value===null?'true':'false');
+    paper.textContent=value===null?'Unknown':node.value.trim();
+    error.textContent='';
+    if (value===null) {
+      missing++;
+      if (node.value.trim()) {
+        firstInvalid ||= label;
+        error.textContent=node.value.trim().length>16?'Use 16 characters or fewer.':min+'–'+count.format(max)+(precision?' · up to '+precision+' decimal'+(precision===1?'':'s'):' · whole numbers');
+      }
+    } else input[node.id]=value;
+  }
+  byId('mode').textContent=changed?'Edited comparison':'Fictional example';
+  byId('graphic').hidden=byId('ledger').hidden=Boolean(missing);
+  for (const id of ['low','plan','double','bars','details']) byId(id).replaceChildren();
+  if (missing) {
+    byId('verdict').textContent=firstInvalid?
+      'Check '+firstInvalid+'. Use digits and a decimal point where allowed.':
+      'Fill in '+missing+' more '+(missing===1?'field':'fields')+' to compare both bids.';
+    return;
+  }
+  const scenarios=[
+    ['low','Half',Math.ceil(input.jobs/2)],
+    ['plan','Plan',input.jobs],
+    ['double','Double',input.jobs*2]
+  ].map(([id,title,jobs])=>({id,title,jobs,rows:bids.map(bid=>annual(input,bid,jobs))}));
+  const max=Math.max(1,...scenarios.flatMap(s=>s.rows.map(r=>r.total)));
+  const [a,b]=scenarios[1].rows;
+  const fees=lower(a.cash,b.cash,'bills','both bids have equal fees');
+  const combined=lower(a.total,b.total,'costs','the two bids tie');
+  byId('verdict').textContent='At '+count.format(input.jobs)+' jobs a month, '+fees+'. With staff time, '+combined+'.';
+  byId('details').textContent='At the planned volume, A uses '+count.format(a.runs)+' runs a month ('+count.format(a.extra)+' extra). B uses '+count.format(b.runs)+' ('+count.format(b.extra)+' extra).';
+  for (const {id,title,jobs,rows} of scenarios) {
+    const series=document.createElement('div');
+    series.className='series';
+    const caption=document.createElement('strong');
+    caption.textContent=title;
+    const qty=document.createElement('small');
+    qty.textContent=count.format(jobs)+' jobs/mo';
+    caption.append(qty);
+    const pair=document.createElement('div');
+    series.append(caption,pair);
+    byId('bars').append(series);
+    for (const [index,{bid,cash,staff,total}] of rows.entries()) {
+      const row=byId(id).insertRow();
+      if (!index) {
+        const label=document.createElement('th');
+        label.rowSpan=2;
+        label.scope='rowgroup';
+        label.textContent=count.format(jobs);
+        const sub=document.createElement('small');
+        sub.textContent=title;
+        label.append(sub);
+        row.append(label);
+      }
+      const which=document.createElement('th');
+      which.scope='row';
+      which.className='bid';
+      which.textContent=bid;
+      row.append(which);
+      for (const amount of [cash,staff,total]) row.insertCell().textContent=money(amount);
+      const bar=document.createElement('div');
+      bar.className='bar';
+      bar.textContent=bid;
+      const scale=document.createElement('span');
+      scale.className='scale';
+      bar.append(scale);
+      pair.append(bar);
+      for (const [name,value] of [['cash',cash],['staff',staff]]) {
+        const part=document.createElement('i');
+        part.className=name+(value?'':' empty');
+        part.style.width=value/max*100+'%';
+        scale.append(part);
+      }
+    }
+  }
+}
+let prior=null;
+function setValues(values) {
+  fields.forEach(({node},i)=>node.value=values[i]);
+  render();
+}
+function replaceValues(example) {
+  prior=fields.map(f=>f.node.value);
+  byId('undo').hidden=false;
+  setValues(fields.map(f=>example?String(f.example):''));
+}
+for (const {node} of fields) node.addEventListener('input',()=>{
+  prior=null;
+  byId('undo').hidden=true;
+  render();
+});
+byId('reset').addEventListener('click',()=>replaceValues(true));
+byId('clear').addEventListener('click',()=>replaceValues(false));
+byId('undo').addEventListener('click',()=>{
+  if (prior) setValues(prior);
+  byId('undo').hidden=true;
+  prior=null;
+  byId('jobs').focus();
+});
+byId('print').addEventListener('click',()=>window.print());
+render();
+</script>
+</body>
+</html>

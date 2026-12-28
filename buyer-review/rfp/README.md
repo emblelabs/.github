@@ -10,6 +10,8 @@ Check **which appointment survived**. A supplier can show the right totals while
 
 **Preparing a written RFP?** Use the [editable supplier brief](template/README.md) and [worked buyer review](template/review.md). This two-run exercise uses a fresh pair of July appointments. Start each run from the records in the brief. The ZIP files above use a separate example.
 
+**Do the suppliers charge for retries?** Count billable runs per 100 requests and the staff minutes per request. [Put both proposals in the same worksheet](quotes/README.md) to see when their order changes.
+
 ## What if you cancel the other visit?
 
 A workflow that always cancels the later visit passed all six checks in one demo. When we asked it to cancel the earlier visit it passed only two. [See the side-by-side results](optional/paired.md).

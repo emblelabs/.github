@@ -2,6 +2,8 @@
 
 A request for proposal for teams choosing a partner to build a custom AI agent. Replace the brackets and give every team the same task. Send the [Word template](https://emblelabs.com/assets/resources/enterprise-ai-agent-rfp.docx) on its own. Keep the [worked review](review.md) for your evaluators.
 
+**Already have two quotes?** [Compare year-one costs](../quotes/README.md) at half, expected and double the workload. Ask each supplier how many billed runs one request can trigger.
+
 ## 1. Brief for suppliers
 
 We want to improve [one workflow] for [team]. It starts when [request arrives] and ends when [person or system confirms the result]. We need to decide whether to adapt our existing software, build internally or hire a partner.
