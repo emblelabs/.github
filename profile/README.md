@@ -6,7 +6,7 @@
 
 **Two tests you can run before choosing a supplier**
 
-* [Clinic missed calls and booking](https://github.com/emblelabs/.github/tree/main/skills/clinic-handover-audit). Which caller lost a slot even though four bookings appeared in Odoo Calendar?
+* [Clinic missed calls and booking](https://github.com/emblelabs/.github/tree/main/skills/clinic-handover-audit). Which caller lost a slot even though four bookings appeared in Odoo Calendar? [See what a late confirmation did to a cancelled appointment](https://github.com/emblelabs/.github/tree/main/buyer-review/clinic-handover/fhir) in a local FHIR test.
 * [Supplier email to Odoo Purchase](https://github.com/emblelabs/odoo-receipt-replay/tree/main/skills/odoo-supplier-confirmation). Can an approval overwrite a price the buyer just negotiated?
 
 Both include the fictional inputs, setup instructions and records we read back from isolated Odoo 19 databases.

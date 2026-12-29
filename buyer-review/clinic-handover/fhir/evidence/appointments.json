@@ -1,0 +1,771 @@
+{
+  "baseline": [
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E004"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:00:00Z",
+      "end": "2027-01-08T17:15:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C004"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E006"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E007"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:45:00Z",
+      "end": "2027-01-08T18:00:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    }
+  ],
+  "checked": [
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E004"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:00:00Z",
+      "end": "2027-01-08T17:15:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C004"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E006"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E007"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:45:00Z",
+      "end": "2027-01-08T18:00:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C007"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    }
+  ],
+  "replaced": [
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E004"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:00:00Z",
+      "end": "2027-01-08T17:15:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C004"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E005"
+        }
+      ],
+      "status": "cancelled",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "declined"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E006"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E007"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:45:00Z",
+      "end": "2027-01-08T18:00:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C007"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "R005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    }
+  ],
+  "blind": [
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E004"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:00:00Z",
+      "end": "2027-01-08T17:15:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C004"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E006"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E007"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:45:00Z",
+      "end": "2027-01-08T18:00:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C007"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "R005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    }
+  ],
+  "guarded": [
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E004"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:00:00Z",
+      "end": "2027-01-08T17:15:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C004"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E005"
+        }
+      ],
+      "status": "cancelled",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "declined"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E006"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:30:00Z",
+      "end": "2027-01-08T17:45:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C006"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "E007"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:45:00Z",
+      "end": "2027-01-08T18:00:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C007"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "identifier": [
+        {
+          "system": "https://example.org/appointments",
+          "value": "R005"
+        }
+      ],
+      "status": "booked",
+      "start": "2027-01-08T17:15:00Z",
+      "end": "2027-01-08T17:30:00Z",
+      "supportingInformation": [
+        {
+          "type": "Communication",
+          "identifier": {
+            "system": "https://example.org/calls",
+            "value": "C005"
+          }
+        }
+      ],
+      "participant": [
+        {
+          "actor": {
+            "type": "Location",
+            "identifier": {
+              "system": "https://example.org/locations",
+              "value": "room1"
+            }
+          },
+          "status": "accepted"
+        }
+      ]
+    }
+  ]
+}

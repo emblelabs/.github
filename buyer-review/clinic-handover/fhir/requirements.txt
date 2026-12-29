@@ -1,0 +1,6 @@
+dnspython==2.9.2
+email-validator==2.4.0
+fhir.resources==6.1.0
+idna==3.22
+pydantic==1.10.26
+typing_extensions==4.16.0

@@ -23,6 +23,8 @@ We ran the same 15 fictional events through two local SQLite databases. One rule
 
 Try the same sequence in a test queue. Ask the receiving team to reopen the work list and show the old deadline, owner and outstanding actions. Ask the referring office how it can distinguish acceptance from completion. If existing phone and referral systems already preserve that history, use their controls. Consider a custom integration when a shift change or cross-system transfer loses it. [Compare handovers](https://emblelabs.com/tools/handoff-audit#clinic) or [discuss a pilot](https://emblelabs.com/book).
 
+**Does the calendar keep a cancellation?** Our [separate FHIR R4 scheduling test](fhir/README.md) replayed a delayed confirmation after reception replaced the 17:15 booking. Both import rules left four distinct start times. One also left a fifth active appointment. [Compare the two results](fhir/evidence/summary.csv).
+
 ## Reproduce the records
 
 Use Python 3.9 or later with the standard SQLite module. No packages, network, accounts or credentials are required. From this folder run

@@ -2,7 +2,7 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
-**Evaluating an AI receptionist for an independent clinic?** [Check missed calls against the callback list and Odoo Calendar](skills/clinic-handover-audit/README.md). Four saved events hid a missing booking. [See the actual start times](skills/clinic-handover-audit/calendar-lab/baseline/records.csv) and [print the blank desk worksheet](skills/clinic-handover-audit/worksheet.html).
+**Evaluating an AI receptionist for an independent clinic?** [Check missed calls against the callback list and Odoo Calendar](skills/clinic-handover-audit/README.md). Four saved events hid a missing booking. [See the actual start times](skills/clinic-handover-audit/calendar-lab/baseline/records.csv) and [print the blank desk worksheet](skills/clinic-handover-audit/worksheet.html). [Test a cancelled booking in FHIR R4](buyer-review/clinic-handover/fhir/README.md). A delayed confirmation brought it back in one of two local simulations.
 
 **Comparing supplier confirmations with Odoo purchase orders?** [Try a price change during buyer review](https://github.com/emblelabs/odoo-receipt-replay/tree/main/skills/odoo-supplier-confirmation). In this second fictional exercise the order changed after the buyer opened the email. A fresh check cut the proposed increase from $6 to $3.
 
