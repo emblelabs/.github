@@ -2,6 +2,10 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
+**Evaluating an AI receptionist for an independent clinic?** [Check missed calls against the callback list and Odoo Calendar](skills/clinic-handover-audit/README.md). Four saved events hid a missing booking. [See the actual start times](skills/clinic-handover-audit/calendar-lab/baseline/records.csv) and [print the blank desk worksheet](skills/clinic-handover-audit/worksheet.html).
+
+**Comparing supplier confirmations with Odoo purchase orders?** [Try a price change during buyer review](https://github.com/emblelabs/odoo-receipt-replay/tree/main/skills/odoo-supplier-confirmation). In this second fictional exercise the order changed after the buyer opened the email. A fresh check cut the proposed increase from $6 to $3.
+
 **Will the next rep see the open task?** [Check an Odoo CRM handoff](buyer-review/sources/crm/README.md). In two of six fictional Odoo trials, the new rep owned the deal but archiving the previous rep removed its open task. [Download the four studies together](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/crm/crm-handoff.zip).
 
 **Use Codex or Claude Code?** [Install one supplier check](buyer-review/install/README.md) and try the fictional records. Two help desks each got one ticket wrong. Find out which mistake the switch introduced.

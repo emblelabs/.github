@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clinic handover audit"
+  short_description: "Compare fictional phone promises with desk and calendar exports"
+  default_prompt: "Use $clinic-handover-audit to check fictional callback promises and confirmed appointments against saved tasks and calendar rows."

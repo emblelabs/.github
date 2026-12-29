@@ -1,0 +1,14 @@
+call,record,check
+C001,T001,closed_after_failure
+C001,T001,overdue_unreached
+C002,T002,no_accepted_owner
+C003,,missing_task
+C004,T004,accepted_late
+C004,T004,reached_late
+C005,E005,shared_slot
+C005,E005,wrong_slot
+C006,,multiple_events
+C006,E006,shared_slot
+C006,E007,wrong_slot
+C007,,missing_event
+C009,T009,orphan_task

@@ -1,0 +1,6 @@
+task,call,desk,accepted_at,due,state,contact,reached_at
+T001,C001,D01,15:15,15:45,closed,failed,
+T002,C002,D02,,16:15,open,none,
+T004,C004,D01,15:56,15:55,closed,reached,15:58
+T008,C008,D02,15:50,16:20,open,failed,
+T009,C009,D02,15:50,16:20,open,none,

@@ -4,6 +4,13 @@
 
 **When should you bring in Emble Labs?** Consider us when a change in one system can leave another team working from the wrong record. If your current software can already keep both records in sync and preserve staff edits, start there.
 
+**Two tests you can run before choosing a supplier**
+
+* [Clinic missed calls and booking](https://github.com/emblelabs/.github/tree/main/skills/clinic-handover-audit). Which caller lost a slot even though four bookings appeared in Odoo Calendar?
+* [Supplier email to Odoo Purchase](https://github.com/emblelabs/odoo-receipt-replay/tree/main/skills/odoo-supplier-confirmation). Can an approval overwrite a price the buyer just negotiated?
+
+Both include the fictional inputs, setup instructions and records we read back from isolated Odoo 19 databases.
+
 For example, a support rep corrects the customer on a ticket after Sales has already opened a task. [Our proposed CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md) shows what the next rep should see and who decides which customer to contact.
 
 We tested three workflows using fictional data. [Check seven related studies against their source files](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md#recalculate-the-findings-offline).
