@@ -46,6 +46,19 @@ To try it with a coding assistant, ask it to “Prepare the same two fictional s
 
 **If a manager approves an old proposal, what happens to work assigned since then?** [Run all 24 approval orders in LangGraph](https://github.com/emblelabs/langgraph-approval-tests). The same repository includes a printable supplier test and separate saved records from our project and booking applications.
 
+## Check a clinic booking in Gemini CLI
+
+[This extension](gemini-extension.json) includes two skills. [Clinic handover](skills/clinic-handover-audit/SKILL.md) compares promised times with saved appointments and desk tasks. [Supplier test](skills/ai-agent-supplier-test/SKILL.md) checks cancellations and reminders when one person has two visits.
+
+Review the files before installing. Gemini CLI downloads the repository and enables its skills globally by default. At session start the CLI loads skill names and descriptions. [Activating a skill](https://geminicli.com/docs/cli/skills/) loads its instructions and grants access to its folder. These files add no startup commands, hooks, MCP servers or credential requests. Installation runs none of the included scripts. Use only fictional records and review any proposed command before running it.
+
+```sh
+gemini extensions install https://github.com/emblelabs/.github --ref main
+gemini skills list
+```
+
+Start a new session and try “Use clinic-handover-audit with the bundled examples. Which booking is missing even though its time looks occupied?” To remove both skills, run `gemini extensions uninstall emble-booking-checks`.
+
 ## Two emails that look similar
 
 Both messages mention a building pass and the North office. Only one asks for a pass.

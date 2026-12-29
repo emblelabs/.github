@@ -1,0 +1,5 @@
+{
+  "name": "emble-booking-checks",
+  "version": "1.0.0",
+  "description": "Compare a clinic's promised bookings with saved calendar and callback records. Test AI suppliers for wrong cancellations and duplicate reminders using fictional visits."
+}
