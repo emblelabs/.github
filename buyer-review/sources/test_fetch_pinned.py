@@ -22,7 +22,7 @@ class PinnedFiles(unittest.TestCase):
     def test_current_index(self):
         groups = fetch.index()
         self.assertEqual(len(groups), 14)
-        self.assertEqual(sum(map(len, groups.values())), 50)
+        self.assertEqual(sum(map(len, groups.values())), 70)
         self.assertEqual(set(groups["desks"]), {"results/decisions.csv", "sampling/two-way/README.md",
                                                  "sampling/two-way/desks.csv", "sampling/two-way/verify.py"})
         self.assertIn("crm-handoff/attempts.csv", groups["handoff"])
@@ -47,8 +47,14 @@ class PinnedFiles(unittest.TestCase):
         for key, exports in (("shift", {"queues.csv", "saved.csv"}),
                              ("exit", {"incoming.csv", "accounts.csv", "forms.csv"})):
             with self.subTest(study=key):
-                files = exports | {"README.md", "verify.py"}
-                self.assertEqual(set(groups[key]), {f"{key}-review/{name}" for name in files})
+                files = exports | {"README.md", "verify.py", "test_verify.py"}
+                expected = {f"{key}-review/{name}" for name in files}
+                if key == "exit":
+                    expected.update("exit-review/desk/" + name for name in (
+                        "README.md", "handover.py", "test_handover.py", "hold-queue.csv", "final-view.csv"))
+                    expected.update("warning-recovery/" + name for name in (
+                        "tasks.csv", "final.csv", "views.csv", "events.csv"))
+                self.assertEqual(set(groups[key]), expected)
                 study = records[key]
                 ref = csl["emble-" + key]
                 self.assertEqual(ref["title"], study["title"])
@@ -62,6 +68,24 @@ class PinnedFiles(unittest.TestCase):
                     self.assertIn(study[field], guide)
                 for item in study["proof"]:
                     self.assertIn("[{label}]({url})".format(**item), guide)
+
+    def test_crm_selection_is_complete_and_independent(self):
+        groups = fetch.index()
+        self.assertEqual(set(fetch.CRM), {"handoff", "restart", "shift", "exit"})
+        self.assertEqual(set(groups["handoff"]), {"crm-handoff/" + name for name in (
+            "README.md", "final.csv", "comments.csv", "attempts.csv", "issues.csv", "verify.py", "test_verify.py")})
+        self.assertEqual(set(groups["restart"]), {"warning-recovery/" + name for name in (
+            "README.md", "tasks.csv", "final.csv", "steps.csv", "events.csv", "views.csv", "score.py",
+            "example.csv", "blank.csv", "test_score.py", "verify.py", "test_verify.py")})
+        with patch.object(fetch, "download", return_value=self.data):
+            demo = {key: self.groups["b"] for key in groups}
+            self.assertEqual(fetch.collect(demo, self.root, "crm"), 4)
+            self.assertEqual(set(p.name for p in self.root.iterdir()), set(fetch.CRM))
+        with patch.object(fetch, "download", side_effect=AssertionError):
+            self.assertEqual(fetch.collect(demo, self.root, "crm", True), 4)
+            (self.root / "restart/demo.csv").unlink()
+            with self.assertRaises(ValueError):
+                fetch.collect(demo, self.root, "crm", True)
 
     def test_exact_organization_repository_revision_and_path(self):
         rev = "a" * 40

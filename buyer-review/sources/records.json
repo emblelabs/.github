@@ -95,6 +95,21 @@
         "label": "Attempts",
         "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/attempts.csv",
         "sha256": "dab4c18d4e4e3ab7389ef5bedc2532b0d2d6b6218471b0ec7eb0438fa315d31f"
+      },
+      {
+        "label": "Ticket inputs",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/issues.csv",
+        "sha256": "8018211e9529c8f2511702ea089980ab61ce61fde8ddb612fdb552eed1b9483f"
+      },
+      {
+        "label": "Audit",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/verify.py",
+        "sha256": "f4785fb3e191505445a64d14825afaa4316fd8e26e07ee392da9973de4e03f1a"
+      },
+      {
+        "label": "Audit tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/test_verify.py",
+        "sha256": "6e2171f1f846fe8cbf8bd05ccf349dd990f68b68791f433670d6b25ac47739b3"
       }
     ]
   },
@@ -138,6 +153,36 @@
         "label": "Staff view",
         "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv",
         "sha256": "07d47dcd492e6fad3405b83b2512c6e13f5f186096617bbe471246b2ad370452"
+      },
+      {
+        "label": "Audit",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/verify.py",
+        "sha256": "66186cc1d9be14f336d6815cbb174762ccbe63a4b21c5cabfd813d1a472574ce"
+      },
+      {
+        "label": "Audit tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/test_verify.py",
+        "sha256": "ff8c30900659d30593797c6dea5a18e6b06fd52d20740bfa83a316df0d194aa2"
+      },
+      {
+        "label": "Score",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/score.py",
+        "sha256": "b46f72c99b81781dee4bc14d8237122eb6cf8b9c52862dd0df966809b7a90ffd"
+      },
+      {
+        "label": "Scoring tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/test_score.py",
+        "sha256": "370508925c922a2cd43b1ff6489050e761683f4c67524b7fdbe62985e7071334"
+      },
+      {
+        "label": "Example sheet",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/example.csv",
+        "sha256": "e77aca60db2a21bbbda2166e345e153bcfca4d77d09ab5198b644257a0935503"
+      },
+      {
+        "label": "Empty sheet",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/blank.csv",
+        "sha256": "b2f0e9b5bd19911bcaee2efa08259c95bb9ab1eb10257f76ea40b30a4065a914"
       }
     ]
   },
@@ -171,6 +216,11 @@
         "label": "Offline check",
         "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/verify.py",
         "sha256": "4edede8fb1250e621fb3356e500090b76dbe8c7ea0182042f7a3b1ca5b44607b"
+      },
+      {
+        "label": "Audit tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/test_verify.py",
+        "sha256": "a0ad8f49e012aad8b3ec060b5a171cbe75f15193bf5d8278aa8258a8816ae271"
       }
     ]
   },
@@ -209,6 +259,56 @@
         "label": "Offline check",
         "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/verify.py",
         "sha256": "39c264346275cfdeb9d12f1d5ade88241c0bc5eb4895e7e4b68161744a325705"
+      },
+      {
+        "label": "Audit tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/test_verify.py",
+        "sha256": "043423ea7dbb54666c80449232dfb977d241e668a649d823632beb0a3885eaa1"
+      },
+      {
+        "label": "Desk method",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/README.md",
+        "sha256": "9f2d8459e696345aa07cc3bac14d88b214b9a73ce0bea24d09cd10bbdd67dcbc"
+      },
+      {
+        "label": "Rebuild holds",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/handover.py",
+        "sha256": "12353d7c15d9dcdfcacdedf2222e8cfbd9dc01baaf1b79db2d70781bbf67fe87"
+      },
+      {
+        "label": "Desk tests",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/test_handover.py",
+        "sha256": "0212caf3b915a10732f9d9302eb724df721fbb48c88757af4cb2339735538f43"
+      },
+      {
+        "label": "Held calls",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/hold-queue.csv",
+        "sha256": "323e8a0310936a63ffe7a54e0ee29bbd1e038887279613d1a5e3cc881257dc83"
+      },
+      {
+        "label": "Final desk",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/final-view.csv",
+        "sha256": "da165339a82a04417da489a9b8a7dee924709e25d719f82d2b9c5b9b26727d27"
+      },
+      {
+        "label": "Original tasks",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/tasks.csv",
+        "sha256": "378d170d01573d8f273acf34208b4ea3f668025cad4d0a5eb01c9ab1aa0c7997"
+      },
+      {
+        "label": "Original CRM",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/final.csv",
+        "sha256": "29fa63a2b1c54771a3967b9d3f3b99d1fc6146378554d0f2e310b9708404c843"
+      },
+      {
+        "label": "Earlier views",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/views.csv",
+        "sha256": "07d47dcd492e6fad3405b83b2512c6e13f5f186096617bbe471246b2ad370452"
+      },
+      {
+        "label": "Earlier events",
+        "url": "https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/events.csv",
+        "sha256": "cef2e166c7e9a50690b4bce8d641c9346ced7be7028258858ab4baed4dca0e64"
       }
     ]
   },

@@ -8,6 +8,8 @@ A receiving team checks two orders. Both show twelve cartons. One posted the las
 
 Emble Labs builds custom AI agents and integrations. We recorded the tests and our own release checks. A customer reference needs separate evidence from the customer. [Compare the options for your team](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose).
 
+**Choosing a help desk integration firm?** [Open the Odoo CRM handoff review](crm/README.md). In two tests, the new rep owned the deal but the only open activity disappeared. Compare what the incoming rep could see before and after the change.
+
 ## Run a supplier demo
 
 ### Did the ERP wait for a new approval?
@@ -32,6 +34,13 @@ In tickets 18 and 24, Odoo kept a single task on the approved account. Only tick
 
 [Method](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/README.md) · [CRM tasks](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/final.csv) · [Ticket comments](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv) · [Attempts](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/attempts.csv)
 
+<details>
+<summary>Files for the offline checks</summary>
+
+[Ticket inputs](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/issues.csv) · [Audit](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/verify.py) · [Audit tests](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/test_verify.py)
+
+</details>
+
 *Local Gitea and Odoo CRM test with fictional accounts.*
 
 ### Did the warning survive a restart?
@@ -39,6 +48,13 @@ In tickets 18 and 24, Odoo kept a single task on the approved account. Only tick
 The restart trial used 25 new tickets. On ticket 20 the rep saw only a correction number. On ticket 25 the connector restored the instructions in the same comment. That repair required a second write.
 
 [Method](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md) · [Approved accounts](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/tasks.csv) · [CRM activities](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/final.csv) · [Retry steps](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/steps.csv) · [Edits](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/events.csv) · [Staff view](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv)
+
+<details>
+<summary>Files for the offline checks</summary>
+
+[Audit](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/verify.py) · [Audit tests](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/test_verify.py) · [Score](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/score.py) · [Scoring tests](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/test_score.py) · [Example sheet](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/example.csv) · [Empty sheet](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/blank.csv)
+
+</details>
 
 The ticket numbers repeat across the two trials. In the [earlier 24-ticket run](https://github.com/emblelabs/support-ticket-routing/blob/189dd6cccda39511284368abe8d9d867950cae3d/crm-handoff/comments.csv#L21), the account on ticket 20 stayed the same after a rollback. It needed no warning. In the [restart run](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/views.csv#L155), the account changed and the rep needed both codes.
 
@@ -50,6 +66,13 @@ All five handoffs ended with one open task on 24-C071. In two trials, the late s
 
 [Method](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/README.md) · [Rep queues](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/queues.csv) · [Saved owners](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/saved.csv) · [Offline check](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/verify.py)
 
+<details>
+<summary>Files for the offline checks</summary>
+
+[Audit tests](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/test_verify.py)
+
+</details>
+
 Compare the [two final assignments](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/shift-review/saved.csv#L9-L11). Both show the late shift on the opportunity. The activity owner tells you who should make the call.
 
 *Five separate Odoo 19 Community databases with fictional records. The changes ran in sequence.*
@@ -59,6 +82,13 @@ Compare the [two final assignments](https://github.com/emblelabs/support-ticket-
 Moving the opportunity alone left the next rep with an empty queue after the previous user was archived. Restoring that user did nothing to recover activity 1. Transferring the task before archiving preserved it. A manual replacement had a new ID, 2.
 
 [Method](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/README.md) · [Incoming rep](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/incoming.csv) · [Account records](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/accounts.csv) · [Form responses](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/forms.csv) · [Offline check](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/verify.py)
+
+<details>
+<summary>Files for the offline checks</summary>
+
+[Audit tests](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/test_verify.py) · [Desk method](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/README.md) · [Rebuild holds](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/handover.py) · [Desk tests](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/test_handover.py) · [Held calls](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/hold-queue.csv) · [Final desk](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/desk/final-view.csv) · [Original tasks](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/tasks.csv) · [Original CRM](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/final.csv) · [Earlier views](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/views.csv) · [Earlier events](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/warning-recovery/events.csv)
+
+</details>
 
 An empty queue can also mean a finished review. In two trials Odoo returned a follow-up form after completion. [Only one saved the new task](https://github.com/emblelabs/support-ticket-routing/blob/460eb03f2815ff740812c41a38dbad5675d4b94b/exit-review/accounts.csv#L11-L14). [Use the CRM pilot brief to test a supplier](../rfp/crm-pilot.md).
 
@@ -143,13 +173,11 @@ python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review
 python3 -B buyer-review/sources/fetch_pinned.py receipts receipt-review --verify
 ```
 
-To review the CRM handoffs, save each study separately. After inspecting the two Python checkers, run them offline against the saved rows. They verify the recorded outcomes without connecting to Odoo.
+For the four CRM studies, [download one ZIP](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/crm/crm-handoff.zip) or save the 39 files directly from the cited revisions. The [review instructions](crm/README.md) cover ticket corrections, retries, shift changes and user archive. Each folder contains the inputs, offline checks and tests for that study. The original READMEs also describe experiments that need a separate lab. To rebuild the ZIP from your verified folder, inspect [the builder](build_crm.py) and run `python3 -B buyer-review/sources/build_crm.py crm-review review.zip`.
 
 ```sh
-python3 -B buyer-review/sources/fetch_pinned.py shift crm-shift
-python3 -B buyer-review/sources/fetch_pinned.py exit crm-exit
-python3 -B crm-shift/shift/shift-review/verify.py crm-shift/shift/shift-review
-python3 -B crm-exit/exit/exit-review/verify.py crm-exit/exit/exit-review
+python3 -B buyer-review/sources/fetch_pinned.py crm crm-review
+python3 -B buyer-review/sources/fetch_pinned.py crm crm-review --verify
 ```
 
 To reproduce the routing counts, download the four cited files. Inspect the checker before running it locally. It uses the saved predictions and needs no customer messages.
@@ -160,7 +188,7 @@ python3 -B buyer-review/sources/fetch_pinned.py desks queue-check --verify
 python3 -B queue-check/desks/sampling/two-way/verify.py queue-check/desks/results/decisions.csv queue-check/desks/sampling/two-way/desks.csv
 ```
 
-To save all 50 files across fourteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+To save all 70 files across fourteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 

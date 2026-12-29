@@ -8,6 +8,8 @@ Emble Labs builds custom AI agents and workflow integrations. We’d propose thi
 
 [Use the same brief with each supplier](https://emblelabs.com/custom-ai-solutions?utm_source=github&utm_medium=referral#crm-pilot). Download a copy before the demo and fill in the task ID as you watch.
 
+[Check the four CRM studies offline](../sources/crm/README.md). The ZIP includes the records and the tests. Keep ticket numbers separate between runs.
+
 ## What a sales rep could see
 
 In a [local Gitea and Odoo trial](https://github.com/emblelabs/support-ticket-routing/blob/dabf5291d552cce8eefe57f79187438005b28e56/warning-recovery/README.md), we used 25 fictional tickets. We shortened five warnings to just the correction number. Here are two of those tickets after a restart and two retries. We checked the result through a second account with read access.

@@ -1,4 +1,4 @@
-"""Save the evidence cited by one or all studies, or verify an existing copy offline."""
+"""Save the evidence cited by one study, the four CRM trials, or all studies, or verify an existing copy offline."""
 import argparse
 from hashlib import sha256
 from http.client import HTTPException
@@ -8,7 +8,8 @@ import re
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 
 INDEX = Path(__file__).with_name("records.json")
-INDEX_HASH = "2b4d92d882aad65563bfdc61fbf978b2e9ddd17adeec971b2bd165682d49c0a7"
+INDEX_HASH = "f601e3404f9ce288319f5c3ee3ae6417eaff3a44d988a584ff6d4e1b4c0fcf5b"
+CRM = ("handoff", "restart", "shift", "exit")
 LIMIT = 2 * 1024 * 1024
 
 
@@ -59,7 +60,12 @@ def read_saved(folder, path):
 
 
 def collect(groups, folder, study, verify=False):
-    chosen = groups if study == "all" else {study: groups[study]}
+    if study == "all":
+        chosen = groups
+    elif study == "crm":
+        chosen = {key: groups[key] for key in CRM}
+    else:
+        chosen = {study: groups[study]}
     if not verify and (folder.exists() or folder.is_symlink()):
         raise ValueError("Choose a new folder or use --verify")
     saved = {}
@@ -85,7 +91,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     try:
         groups = index()
-        parser.add_argument("study", choices=[*groups, "all"])
+        parser.add_argument("study", choices=[*groups, "crm", "all"])
         parser.add_argument("folder", type=Path)
         parser.add_argument("--verify", action="store_true", help="Check selected files offline")
         args = parser.parse_args()

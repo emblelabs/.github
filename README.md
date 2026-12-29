@@ -2,6 +2,8 @@
 
 [Emble Labs builds custom AI agents and workflows](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). These tests help a purchasing team check what a provider actually saved. Start with the [appointment test](#ai-agent-supplier-test) or [compare inbox approvals](#email-and-approval-tests).
 
+**Will the next rep see the open task?** [Check an Odoo CRM handoff](buyer-review/sources/crm/README.md). In two of six fictional Odoo trials, the new rep owned the deal but archiving the previous rep removed its open task. [Download the four studies together](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/crm/crm-handoff.zip).
+
 **Use Codex or Claude Code?** [Install one supplier check](buyer-review/install/README.md) and try the fictional records. Two help desks each got one ticket wrong. Find out which mistake the switch introduced.
 
 [Did the team check every change?](buyer-review/release-coverage/README.md) Compare the changes in five Emble Labs releases with the files we checked before launch. Verify the routing tool against the saved record.
@@ -10,7 +12,7 @@
 
 **Who covers a missed run on Friday evening?** A $120 monthly support fee reversed the cheaper bid in our fictional example. [Compare two proposals at three volumes](buyer-review/rfp/quotes/README.md) and [check a handover](buyer-review/handover.md#what-if-the-person-who-set-up-the-schedule-leaves) without the original builder.
 
-**Preparing a shortlist?** [Check the original records for thirteen buyer questions](buyer-review/sources/README.md). Compare what two systems saved, [save the 46 cited files at the exact revisions](buyer-review/sources/README.md#save-the-cited-files) and export the sources for your review.
+**Preparing a shortlist?** [Check the original records for a supplier shortlist](buyer-review/sources/README.md). Compare what two systems saved, [save the files at the cited revisions](buyer-review/sources/README.md#save-the-cited-files) and export the sources for your review.
 
 **Testing recovery after an interruption?** [Replay three booking changes](buyer-review/booking-replay/README.md). In one example the mail service accepts three alerts, but one booking is missing and another appears twice. Inspect the 144 simulated calendar checks and run the test without an account.
 

@@ -8,7 +8,7 @@ For example, a support rep corrects the customer on a ticket after Sales has alr
 
 We tested three workflows using fictional data. [Check seven related studies against their source files](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md#recalculate-the-findings-offline).
 
-* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). When the rep left, moving the opportunity alone cost us the open task in a separate lab. [Compare six Odoo handovers](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md).
+* **Support and CRM.** We [connected Gitea to Odoo](https://github.com/emblelabs/support-ticket-routing/blob/main/warning-recovery/README.md). When the rep left, moving the opportunity alone cost us the open task in a separate lab. [Compare six Odoo handovers](https://github.com/emblelabs/support-ticket-routing/blob/main/exit-review/README.md) or [audit all four CRM studies offline](https://github.com/emblelabs/.github/blob/main/buyer-review/sources/crm/README.md).
 * **ERP receiving.** [Two Odoo orders](https://github.com/emblelabs/odoo-receipt-replay/blob/f64067d7fbc438c73584b49889212d1cdbd95a4e/approval/README.md) both showed 12 cartons. P00015 waited for fresh approval after an edit. P00010 used the old approval.
 * **Inbox approvals.** [Extra checks in LangGraph](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test) cut unwanted tickets from three to one. Two required tickets went missing. [Catch both regressions in a release check](https://github.com/emblelabs/ai-agent-email-evaluation/blob/main/regression/README.md).
 
