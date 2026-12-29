@@ -1,0 +1,16 @@
+step,at,case_id,event,task,team,next_due
+1,16:00,C07,request,callback,Day desk,16:10
+2,16:05,C07,call_failed,callback,Day desk,16:10
+3,16:06,C07,text_failed,callback,Day desk,16:10
+4,16:08,C07,shift,callback,Evening desk,16:10
+5,16:09,C07,request,callback,Day desk,16:10
+6,16:11,C07,accept,callback,Day desk,
+7,16:12,C07,accept,callback,Evening desk,
+8,16:13,C07,call_failed,callback,Evening desk,16:30
+9,16:14,R42,letter,,Referrals cover,16:40
+10,16:15,R42,accept,verify packet,Referrals cover,
+11,16:16,R42,return_receipt,,Referring office,
+12,16:17,R42,letter,,Referrals cover,16:40
+13,16:18,R42,accept,book admin review,Referrals cover,
+14,16:19,R42,return_receipt,,Referring office,
+15,16:20,R42,return_receipt,,Referring office,

@@ -1,0 +1,31 @@
+policy,step,at,case_id,event,decision,receipt_count,last_recipient
+shortcut,1,16:00,C07,request,opened,0,
+shortcut,2,16:05,C07,call_failed,closed on attempt,0,
+shortcut,3,16:06,C07,text_failed,closed on attempt,0,
+shortcut,4,16:08,C07,shift,assumed acceptance,0,
+shortcut,5,16:09,C07,request,opened,0,
+shortcut,6,16:11,C07,accept,case accepted,0,
+shortcut,7,16:12,C07,accept,case accepted,0,
+shortcut,8,16:13,C07,call_failed,closed on attempt,0,
+shortcut,9,16:14,R42,letter,opened,0,
+shortcut,10,16:15,R42,accept,case accepted,0,
+shortcut,11,16:16,R42,return_receipt,receipt recorded,1,Referring office
+shortcut,12,16:17,R42,letter,opened,1,Referring office
+shortcut,13,16:18,R42,accept,case accepted,1,Referring office
+shortcut,14,16:19,R42,return_receipt,receipt recorded,2,Referring office
+shortcut,15,16:20,R42,return_receipt,receipt recorded,3,Referring office
+checked,1,16:00,C07,request,opened,0,
+checked,2,16:05,C07,call_failed,retry pending,0,
+checked,3,16:06,C07,text_failed,retry pending,0,
+checked,4,16:08,C07,shift,offered,0,
+checked,5,16:09,C07,request,duplicate ignored,0,
+checked,6,16:11,C07,accept,rejected,0,
+checked,7,16:12,C07,accept,accepted,0,
+checked,8,16:13,C07,call_failed,retry pending,0,
+checked,9,16:14,R42,letter,opened,0,
+checked,10,16:15,R42,accept,accepted,0,
+checked,11,16:16,R42,return_receipt,waiting for both owners,0,
+checked,12,16:17,R42,letter,duplicate ignored,0,
+checked,13,16:18,R42,accept,accepted,0,
+checked,14,16:19,R42,return_receipt,receipt recorded,1,Referring office
+checked,15,16:20,R42,return_receipt,receipt already recorded,1,Referring office

@@ -1,0 +1,27 @@
+policy,case_id,step,criterion,result
+shortcut,C07,3,Failed contact leaves one open callback,fail
+shortcut,C07,4,The day desk hands over without assuming acceptance,fail
+shortcut,C07,5,Redelivery keeps one callback,fail
+shortcut,C07,6,The former desk cannot accept an overdue task,fail
+shortcut,C07,7,Evening cover accepts the overdue callback,fail
+shortcut,C07,8,The second failed call sets the next attempt for 16:30,fail
+shortcut,R42,9,The letter creates two distinct open actions,pass
+shortcut,R42,10,Only one action has been accepted,fail
+shortcut,R42,11,No receipt goes back before both actions have owners,fail
+shortcut,R42,12,The duplicate letter adds no action,fail
+shortcut,R42,13,Both actions belong to the cover team,fail
+shortcut,R42,14,The referring office has a single receipt,fail
+shortcut,R42,15,Retry leaves one receipt and two open actions,fail
+checked,C07,3,Failed contact leaves one open callback,pass
+checked,C07,4,The day desk hands over without assuming acceptance,pass
+checked,C07,5,Redelivery keeps one callback,pass
+checked,C07,6,The former desk cannot accept an overdue task,pass
+checked,C07,7,Evening cover accepts the overdue callback,pass
+checked,C07,8,The second failed call sets the next attempt for 16:30,pass
+checked,R42,9,The letter creates two distinct open actions,pass
+checked,R42,10,Only one action has been accepted,pass
+checked,R42,11,No receipt goes back before both actions have owners,pass
+checked,R42,12,The duplicate letter adds no action,pass
+checked,R42,13,Both actions belong to the cover team,pass
+checked,R42,14,The referring office has a single receipt,pass
+checked,R42,15,Retry leaves one receipt and two open actions,pass

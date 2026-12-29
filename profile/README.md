@@ -16,6 +16,18 @@ In our own release process, [coding agents caught three missing files](https://g
 
 [Book a 10-minute call](https://emblelabs.com/book?utm_source=github&utm_medium=referral) to scope a pilot. Bring one tricky request and the record you expect to see.
 
+## Three handovers to test before a pilot
+
+| Workflow | What we saw in a sandbox | What to check |
+| --- | --- | --- |
+| Clinic callbacks | The second desk accepted an overdue call two minutes late. | [Find who owns the next attempt](https://github.com/emblelabs/.github/blob/main/buyer-review/clinic-handover/README.md) |
+| Referral tracking | One letter arrived twice. The checked queue kept two actions and recorded one acknowledgement. | [Check the receiving team’s saved rows](https://github.com/emblelabs/.github/blob/main/buyer-review/clinic-handover/evidence/readback.csv) |
+| Supplier email to ERP | Two orders ended with the same dates. One accepted an old approval twice. | [Inspect the purchase order changes](https://github.com/emblelabs/odoo-receipt-replay/blob/0cb66b527379bfb691898f120a0f70ed6a5dda7f/confirmation/README.md) |
+
+These exercises use fictional records. [Compare the workflows](https://emblelabs.com/tools/handoff-audit?utm_source=github&utm_medium=referral#clinic) with the controls your current system already provides.
+
+For a real planning question, [compare missed calls across English general practices](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral#shared-cover). In October 2026, 2,556 of 4,838 eligible practices had a local missed-call peak outside both network peaks. Check the local hours before pooling phone cover.
+
 ## Compare suppliers
 
 [Compare help desks or appointment workflows in Codex or Claude Code](https://github.com/emblelabs/.github/blob/main/buyer-review/install/README.md). Each tool works on fictional records. The Python checks also run without an assistant.

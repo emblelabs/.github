@@ -1,0 +1,14 @@
+step,criterion
+3,Failed contact leaves one open callback
+4,The day desk hands over without assuming acceptance
+5,Redelivery keeps one callback
+6,The former desk cannot accept an overdue task
+7,Evening cover accepts the overdue callback
+8,The second failed call sets the next attempt for 16:30
+9,The letter creates two distinct open actions
+10,Only one action has been accepted
+11,No receipt goes back before both actions have owners
+12,The duplicate letter adds no action
+13,Both actions belong to the cover team
+14,The referring office has a single receipt
+15,Retry leaves one receipt and two open actions
