@@ -4,6 +4,12 @@ Before you give an agent permission to change bookings or orders, ask the suppli
 
 Emble Labs ran two exercises with fictional records. One replay brought a cancelled appointment back. In the other exercise a buyer edited a purchase order, cutting the remaining price decision from $6 to $3. You can check the public tools against the records below without connecting your calendar or purchasing system.
 
+## Try it in n8n
+
+[Import the workflow](https://github.com/emblelabs/n8n-vs-langgraph-retries/releases/tag/workflow-audit-v1) in a blank editor and run it manually. It sends six fictional cases to the [registered Emble Labs tools](https://registry.modelcontextprotocol.io/v0.1/servers/com.emblelabs%2Fworkflow-audit/versions/1.0.0) using the built-in MCP Client. Keep real records out.
+
+In [the six recorded decisions](https://github.com/emblelabs/n8n-vs-langgraph-retries/blob/d168574bc8e2c7e6a75b4ac0ccd7f9217d0a57ca/n8n/workflow-audit/results.json), two cases pass and four need review. Look at P2. The supplier promises to ship on time. Can the buyer tell when the goods will arrive? Change only the promise from dispatch to arrival and leave the answer key alone. The workflow stops that case so a reviewer can inspect the change.
+
 ## Run the comparison
 
 From this folder in a copy of the repository, run the checker with Python 3.9 or later. Keep [sources](sources/) beside [verify.py](verify.py). No packages, account, API key or customer files are needed.
