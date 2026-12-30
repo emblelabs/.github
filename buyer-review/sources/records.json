@@ -644,5 +644,58 @@
         "sha256": "835d51ec2950011c808ca6a8166028f7b4685cf4b9b8059ee5d928602ef0c72d"
       }
     ]
+  },
+  {
+    "key": "mcp",
+    "repo": ".github",
+    "title": "Testing MCP client validation for clinic bookings and Odoo supplier confirmations",
+    "decision": "Would a buyer see a match if only the shipping date was known?",
+    "outcome": "The supplier promised to ship on time. The arrival date stayed unknown, so the order stayed on hold. In a separate test, we copied a matching order and changed the expected shortage from zero to unknown, leaving the match in place. The Python MCP client accepted that contradiction without an output schema and rejected it with the schema. It also caught three other errors in copies of booking and order replies.",
+    "note": "Emble Labs used five fictional examples and four deliberately altered replies in memory. The test measures validation by one client. It does not measure how often a supplier makes mistakes.",
+    "date": "2026-12-30",
+    "rev": "1342e365e7db2a36f8966b13806a9f077c84d1af",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/README.md",
+        "sha256": "47ff996eaa64954d30045156860d3b8cd2be72fdfa93a1ff49cdc6a6a0352a0f"
+      },
+      {
+        "label": "Before",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/baseline.json",
+        "sha256": "61edd36634fbd8869d51155bb57e712f0e35c2c806cbf41cb08a73366b0ddcd8"
+      },
+      {
+        "label": "After",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/candidate.json",
+        "sha256": "75da03dc58b0c71fabbbe44bd89b9b63fb995b20188f8fc85a508f7f48e57e47"
+      },
+      {
+        "label": "Public service sample",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/public.json",
+        "sha256": "6feec834c76ee7193179bfbbf83ae25d0990f5c8567d5904554e088d1f8d786a"
+      },
+      {
+        "label": "Saved replies",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/fixtures.json",
+        "sha256": "0b2c2d7d018c87c8cd085853ec9b4b67ba4d154d125ede1bdf177794f026b4f5"
+      },
+      {
+        "label": "Offline replay",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/offline.py",
+        "sha256": "6a73efe7cbbe52ceef3017dc91cdf78f667088aedf492a720625e35442f3d268"
+      },
+      {
+        "label": "Checks",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/verify.py",
+        "sha256": "6319fe6b75c43b0a2e92b109631a09b2ebb2d28bb8ef4acf47be2d94572c3c61"
+      },
+      {
+        "label": "Dependencies",
+        "url": "https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/requirements.txt",
+        "sha256": "c4a38d73f4f8470023a9522e2d06e718b9bbf7276c9abf7ae272b897c39060a9"
+      }
+    ]
   }
 ]

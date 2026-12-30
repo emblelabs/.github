@@ -12,6 +12,14 @@ Emble Labs builds custom AI agents and integrations. We recorded the tests and o
 
 ## Run a supplier demo
 
+### Would a buyer see a match if only the shipping date was known?
+
+The supplier promised to ship on time. The arrival date stayed unknown, so the order stayed on hold. In a separate test, we copied a matching order and changed the expected shortage from zero to unknown, leaving the match in place. The Python MCP client accepted that contradiction without an output schema and rejected it with the schema. It also caught three other errors in copies of booking and order replies.
+
+[Method](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/README.md) · [Before](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/baseline.json) · [After](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/candidate.json) · [Public service sample](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/public.json) · [Saved replies](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/fixtures.json) · [Offline replay](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/offline.py) · [Checks](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/verify.py) · [Dependencies](https://github.com/emblelabs/.github/blob/1342e365e7db2a36f8966b13806a9f077c84d1af/buyer-review/workflow-audit/client/requirements.txt) · [Public run](https://github.com/emblelabs/.github/actions/runs/52734757361)
+
+*Emble Labs used five fictional examples and four deliberately altered replies in memory. The test measures validation by one client. It does not measure how often a supplier makes mistakes.*
+
 ### Which build gets the parts when both requests are approved?
 
 Each request saw ten parts. Using the original balance committed twelve. Checking again protected the balance but could leave eight idle when the smaller job went first. A reservation kept ten for the priority build.
@@ -214,7 +222,16 @@ python3 -B queue-check/desks/sampling/two-way/verify.py queue-check/desks/result
 
 For the purchasing demo, run `python3 -B buyer-review/sources/fetch_pinned.py allocation parts-review`. Open `parts-review/allocation/review/buyer.md` for the five trials. Use the keys `forecast` and `reception` in fresh folders for the manufacturing and phone examples. The saved sets contain the cited evidence. Each method links to its full implementation.
 
-To save all 85 files across seventeen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+To keep the complete MCP client test, run these commands from the repository root. The second command works offline.
+
+```sh
+python3 -B buyer-review/sources/fetch_pinned.py mcp client-review
+python3 -B buyer-review/sources/fetch_pinned.py mcp client-review --verify
+```
+
+Open `client-review/mcp/buyer-review/workflow-audit/client/README.md` for the replay steps. Read the scripts before running them. Installing dependencies requires a connection. The replay itself uses the saved replies.
+
+To save all 93 files across eighteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 

@@ -21,8 +21,8 @@ class PinnedFiles(unittest.TestCase):
 
     def test_current_index(self):
         groups = fetch.index()
-        self.assertEqual(len(groups), 17)
-        self.assertEqual(sum(map(len, groups.values())), 85)
+        self.assertEqual(len(groups), 18)
+        self.assertEqual(sum(map(len, groups.values())), 93)
         self.assertEqual(set(groups["desks"]), {"results/decisions.csv", "sampling/two-way/README.md",
                                                  "sampling/two-way/desks.csv", "sampling/two-way/verify.py"})
         self.assertIn("crm-handoff/attempts.csv", groups["handoff"])
@@ -36,6 +36,16 @@ class PinnedFiles(unittest.TestCase):
                 self.assertRegex(digest, r"^[0-9a-f]{64}$")
         with patch.object(Path, "read_text", return_value="[]"), self.assertRaises(ValueError):
             fetch.index()
+
+    def test_mcp_replay_is_self_contained(self):
+        base = "buyer-review/workflow-audit/client/"
+        required = {"README.md", "requirements.txt", "offline.py", "verify.py",
+                    "baseline.json", "candidate.json", "public.json", "fixtures.json"}
+        self.assertEqual(set(fetch.index()["mcp"]), {base + name for name in required})
+        for repo, path in (("another", base + "requirements.txt"), (".github", "requirements.txt"),
+                           (".github", base + "other.txt"), (".github", base + "../requirements.txt")):
+            with self.subTest(repo=repo, path=path), self.assertRaises(ValueError):
+                fetch.source(repo, "a"*40, f"https://github.com/emblelabs/{repo}/blob/{'a'*40}/{path}")
 
     def test_firm_demo_evidence(self):
         groups = fetch.index()
