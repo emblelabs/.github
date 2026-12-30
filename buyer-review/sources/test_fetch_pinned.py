@@ -21,8 +21,8 @@ class PinnedFiles(unittest.TestCase):
 
     def test_current_index(self):
         groups = fetch.index()
-        self.assertEqual(len(groups), 14)
-        self.assertEqual(sum(map(len, groups.values())), 70)
+        self.assertEqual(len(groups), 17)
+        self.assertEqual(sum(map(len, groups.values())), 85)
         self.assertEqual(set(groups["desks"]), {"results/decisions.csv", "sampling/two-way/README.md",
                                                  "sampling/two-way/desks.csv", "sampling/two-way/verify.py"})
         self.assertIn("crm-handoff/attempts.csv", groups["handoff"])
@@ -36,6 +36,16 @@ class PinnedFiles(unittest.TestCase):
                 self.assertRegex(digest, r"^[0-9a-f]{64}$")
         with patch.object(Path, "read_text", return_value="[]"), self.assertRaises(ValueError):
             fetch.index()
+
+    def test_firm_demo_evidence(self):
+        groups = fetch.index()
+        for name, path, count in (("allocation", "review/results.csv", 6),
+                                  ("reception", "reception/result.json", 5),
+                                  ("forecast", "supplier-confirmation-lab/forecast/forecast.csv", 4)):
+            self.assertEqual(len(groups[name]), count)
+            self.assertIn(path, groups[name])
+            with self.assertRaises(ValueError):
+                fetch.source("emble", "b"*40, "https://github.com/emblelabs/emble/blob/" + "b"*40 + "/task.json.exe")
 
     def test_crm_handover_evidence(self):
         groups = fetch.index()

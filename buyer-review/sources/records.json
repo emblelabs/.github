@@ -530,5 +530,119 @@
         "sha256": "f2ca8108c942fac24cf97ce9a341dae8f790d1fee6552c4382a5fd07fab4ff18"
       }
     ]
+  },
+  {
+    "key": "allocation",
+    "repo": "langgraph-approval-tests",
+    "title": "Approving competing manufacturing requests with the OpenAI Agents SDK and Google ADK",
+    "decision": "Which build gets the parts when both requests are approved?",
+    "outcome": "Each request saw ten parts. Using the original balance committed twelve. Checking again protected the balance but could leave eight idle when the smaller job went first. A reservation kept ten for the priority build.",
+    "note": "Emble Labs ran two SDKs with scripted decisions and a local SQLite ledger using an Odoo export. The results compare allocation rules. No live model or ERP write was involved.",
+    "date": "2026-12-30",
+    "rev": "98892fecb01bcc67878479296edfcc8efe2088c7",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/README.md",
+        "sha256": "76de643cf99c636620a6881cce92f7774ac0385c76b2c9808acc05d090f97bd0"
+      },
+      {
+        "label": "Saved decisions",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/results.csv",
+        "sha256": "dace48ad88fd88963d50399198e41dcf9f62c3847f6cf797ec1d2708e715fed6"
+      },
+      {
+        "label": "Demo brief",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/buyer.md",
+        "sha256": "e1cd81a0236ca8abb31c58c7a7f68be3d733d8f41949cf04212b4e8b72484484"
+      },
+      {
+        "label": "Blank return",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/blank.csv",
+        "sha256": "2803b7cc2a500563468ed0717c47d7162ceb0a639c4cd82ecdbaad17d0725d63"
+      },
+      {
+        "label": "Desk check",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/desk.py",
+        "sha256": "4fa297df661c3781a7c82dd9962ec1378819bda7e34b7834880a3835764a9e65"
+      },
+      {
+        "label": "Recorded result check",
+        "url": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/verify.py",
+        "sha256": "7ac8e9dacc24d8f7ceaba89967c947559854d71960104544bdf00bdc1c73dbf1"
+      }
+    ]
+  },
+  {
+    "key": "reception",
+    "repo": "gp-missed-calls",
+    "title": "Matching missed calls to clinic reception tasks with Asterisk queue events and HAPI FHIR R4",
+    "decision": "Why did three successful replies produce only two callback tasks?",
+    "outcome": "Two practices reused one call ID. Matching by practice as well as call ID saved all three tasks at the correct desks. Replaying the batch kept the accepted task intact.",
+    "note": "Emble Labs used invented Asterisk-format records and a disposable HAPI FHIR server. No live phone connection, clinical data or patient callback was involved.",
+    "date": "2026-12-30",
+    "rev": "d460ccdfde16b3bd977eee389f6c14e644441534",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/README.md",
+        "sha256": "aaf890c8814e352d7e5e76ae367457ad476472e1bc7529202a150d5a959ea61c"
+      },
+      {
+        "label": "Task owners",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/result.json",
+        "sha256": "d5f9fe30e7b9429005681bedd6ff632d1fe5b8b8c44e266330d2886b54338716"
+      },
+      {
+        "label": "Log fields",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/source.md",
+        "sha256": "af577d53ad7ef24a6dd8c86086500b8280260151edb58cf6da14b3a2f99bf293"
+      },
+      {
+        "label": "Reader",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/queue_events.py",
+        "sha256": "7f135d9caea4454f1d9d23dbcd980bbdb1470d4e7abf8b99974f5349e5dc0af5"
+      },
+      {
+        "label": "Replay",
+        "url": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/replay.py",
+        "sha256": "4c31d9dd9523bc4398c6e3e192b93cca77dd22e41519734adcd7dee88a2a3457"
+      }
+    ]
+  },
+  {
+    "key": "forecast",
+    "repo": "odoo-receipt-replay",
+    "title": "Checking delayed component receipts against two manufacturing orders in Odoo 19",
+    "decision": "Did changing the purchase deadline reveal the shortage?",
+    "outcome": "The day 10 forecast still included twelve incoming parts. Moving two units to day 14 in the stock schedule exposed a day 10 shortage of two.",
+    "note": "Emble Labs used two fictional manufacturing orders in a disposable Odoo 19 database. This finding applies to the tested configuration.",
+    "date": "2026-12-30",
+    "rev": "996435274e107f592bb92fe501b3e26d98c385c3",
+    "kind": "report",
+    "proof": [
+      {
+        "label": "Method",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/README.md",
+        "sha256": "6f5caa743623f2dae97605c32b8a5c4af80d670348a565d10258250b867c86d5"
+      },
+      {
+        "label": "Five forecasts",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/forecast.csv",
+        "sha256": "871b0733f4cb4a7144b0efe83c3782bfe82c4ba4fad6657f02f18bc666700c66"
+      },
+      {
+        "label": "Database exercise",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/experiment.py",
+        "sha256": "847892bba143ce958fcbfb8fc0b550e7d6a5af652110d5040b2ea6a8f46a4d62"
+      },
+      {
+        "label": "Checker",
+        "url": "https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/check.py",
+        "sha256": "835d51ec2950011c808ca6a8166028f7b4685cf4b9b8059ee5d928602ef0c72d"
+      }
+    ]
   }
 ]

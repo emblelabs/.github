@@ -292,5 +292,68 @@
     },
     "URL": "https://github.com/emblelabs/.github/blob/13e3c289a37ba29925b9153a57e825486613c9a8/buyer-review/rfp/template/README.md",
     "note": "Procurement template. The worked example uses fictional records. Source revision 13e3c289a37ba29925b9153a57e825486613c9a8."
+  },
+  {
+    "id": "emble-allocation",
+    "type": "report",
+    "title": "Approving competing manufacturing requests with the OpenAI Agents SDK and Google ADK",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/README.md",
+    "note": "Emble Labs ran two SDKs with scripted decisions and a local SQLite ledger using an Odoo export. The results compare allocation rules. No live model or ERP write was involved. Source revision 98892fecb01bcc67878479296edfcc8efe2088c7."
+  },
+  {
+    "id": "emble-reception",
+    "type": "report",
+    "title": "Matching missed calls to clinic reception tasks with Asterisk queue events and HAPI FHIR R4",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/README.md",
+    "note": "Emble Labs used invented Asterisk-format records and a disposable HAPI FHIR server. No live phone connection, clinical data or patient callback was involved. Source revision d460ccdfde16b3bd977eee389f6c14e644441534."
+  },
+  {
+    "id": "emble-forecast",
+    "type": "report",
+    "title": "Checking delayed component receipts against two manufacturing orders in Odoo 19",
+    "author": [
+      {
+        "literal": "Emble Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "URL": "https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/README.md",
+    "note": "Emble Labs used two fictional manufacturing orders in a disposable Odoo 19 database. This finding applies to the tested configuration. Source revision 996435274e107f592bb92fe501b3e26d98c385c3."
   }
 ]

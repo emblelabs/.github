@@ -8,7 +8,7 @@ import re
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 
 INDEX = Path(__file__).with_name("records.json")
-INDEX_HASH = "f601e3404f9ce288319f5c3ee3ae6417eaff3a44d988a584ff6d4e1b4c0fcf5b"
+INDEX_HASH = "1fcf07ef81611ec816525cdc1a0709e903547abd32785ec5f1ceeb18c8288142"
 CRM = ("handoff", "restart", "shift", "exit")
 LIMIT = 2 * 1024 * 1024
 
@@ -19,7 +19,7 @@ def source(repo, rev, url):
     if (not re.fullmatch(r"\.github|[a-z0-9-]+", repo)
             or not re.fullmatch(r"[a-f0-9]{40}", rev)
             or not url.startswith(prefix)
-            or not re.fullmatch(r"(?:[a-z0-9-]+/)*[A-Za-z0-9_-]+\.(?:md|csv|py)", path)):
+            or not re.fullmatch(r"(?:[a-z0-9-]+/)*[A-Za-z0-9_-]+\.(?:md|csv|py|json)", path)):
         raise ValueError("Expected a pinned Emble Labs GitHub file")
     return path, f"https://raw.githubusercontent.com/emblelabs/{repo}/{rev}/{path}"
 

@@ -12,6 +12,30 @@ Emble Labs builds custom AI agents and integrations. We recorded the tests and o
 
 ## Run a supplier demo
 
+### Which build gets the parts when both requests are approved?
+
+Each request saw ten parts. Using the original balance committed twelve. Checking again protected the balance but could leave eight idle when the smaller job went first. A reservation kept ten for the priority build.
+
+[Method](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/README.md) · [Saved decisions](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/results.csv) · [Demo brief](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/buyer.md) · [Blank return](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/blank.csv) · [Desk check](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/desk.py) · [Recorded result check](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/verify.py) · [Public run](https://github.com/emblelabs/langgraph-approval-tests/actions/runs/52732642182)
+
+*Emble Labs ran two SDKs with scripted decisions and a local SQLite ledger using an Odoo export. The results compare allocation rules. No live model or ERP write was involved.*
+
+### Why did three successful replies produce only two callback tasks?
+
+Two practices reused one call ID. Matching by practice as well as call ID saved all three tasks at the correct desks. Replaying the batch kept the accepted task intact.
+
+[Method](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/README.md) · [Task owners](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/result.json) · [Log fields](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/source.md) · [Reader](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/queue_events.py) · [Replay](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/replay.py) · [Public run](https://github.com/emblelabs/gp-missed-calls/actions/runs/52730428100)
+
+*Emble Labs used invented Asterisk-format records and a disposable HAPI FHIR server. No live phone connection, clinical data or patient callback was involved.*
+
+### Did changing the purchase deadline reveal the shortage?
+
+The day 10 forecast still included twelve incoming parts. Moving two units to day 14 in the stock schedule exposed a day 10 shortage of two.
+
+[Method](https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/README.md) · [Five forecasts](https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/forecast.csv) · [Database exercise](https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/experiment.py) · [Checker](https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/check.py) · [Public run](https://github.com/emblelabs/odoo-receipt-replay/actions/runs/52726106776)
+
+*Emble Labs used two fictional manufacturing orders in a disposable Odoo 19 database. This finding applies to the tested configuration.*
+
 ### Did the ERP wait for a new approval?
 
 P00010 and P00015 both ended at twelve cartons. Only P00015 waited after a count changed from two to one and back. Check the first attempt, before approval B.
@@ -188,7 +212,9 @@ python3 -B buyer-review/sources/fetch_pinned.py desks queue-check --verify
 python3 -B queue-check/desks/sampling/two-way/verify.py queue-check/desks/results/decisions.csv queue-check/desks/sampling/two-way/desks.csv
 ```
 
-To save all 70 files across fourteen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
+For the purchasing demo, run `python3 -B buyer-review/sources/fetch_pinned.py allocation parts-review`. Open `parts-review/allocation/review/buyer.md` for the five trials. Use the keys `forecast` and `reception` in fresh folders for the manufacturing and phone examples. The saved sets contain the cited evidence. Each method links to its full implementation.
+
+To save all 85 files across seventeen studies, use `python3 -B buyer-review/sources/fetch_pinned.py all shortlist`. Append `--verify` for an offline check. Run with `--help` to see every study key.
 
 The tool downloads from public GitHub revisions and checks every selected file against [records.json](records.json) before writing anything. It needs no login, follows no redirects and never runs downloaded code. Keep the script and its source list together. Verification stops on a missing or changed file. It covers only the files listed for your selection.
 

@@ -23,10 +23,12 @@ In our own release process, [coding agents caught three missing files](https://g
 
 [Book a 10-minute call](https://emblelabs.com/book?utm_source=github&utm_medium=referral) to scope a pilot. Bring one tricky request and the record you expect to see.
 
-## Three handovers to test before a pilot
+## Workflows to test before a pilot
 
 | Workflow | What we saw in a sandbox | What to check |
 | --- | --- | --- |
+| Production planning | Two approvals committed twelve parts when only ten were due. A reservation protected the main build. | [Try the five approval cases](https://github.com/emblelabs/langgraph-approval-tests/blob/98892fecb01bcc67878479296edfcc8efe2088c7/review/buyer.md) or [inspect the Odoo forecast](https://github.com/emblelabs/odoo-receipt-replay/blob/996435274e107f592bb92fe501b3e26d98c385c3/supplier-confirmation-lab/forecast/forecast.csv) |
+| Phone queues | Two practices shared a call ID. Three successful replies hid a missing callback task. | [Check the receiving desks in HAPI FHIR](https://github.com/emblelabs/gp-missed-calls/blob/d460ccdfde16b3bd977eee389f6c14e644441534/reception/README.md) |
 | Clinic callbacks | The second desk accepted an overdue call two minutes late. | [Find who owns the next attempt](https://github.com/emblelabs/.github/blob/main/buyer-review/clinic-handover/README.md) |
 | Referral tracking | One letter arrived twice. The checked queue kept two actions and recorded one acknowledgement. | [Check the receiving team’s saved rows](https://github.com/emblelabs/.github/blob/main/buyer-review/clinic-handover/evidence/readback.csv) |
 | Supplier email to ERP | Two orders ended with the same dates. One accepted an old approval twice. | [Inspect the purchase order changes](https://github.com/emblelabs/odoo-receipt-replay/blob/0cb66b527379bfb691898f120a0f70ed6a5dda7f/confirmation/README.md) |
