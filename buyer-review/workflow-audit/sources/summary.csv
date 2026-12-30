@@ -1,0 +1,6 @@
+scenario,total,booked,cancelled,distinct_calls_booked,distinct_starts_booked,promises_met_exclusively
+baseline,4,4,0,3,3,1
+checked,4,4,0,4,4,4
+replaced,5,4,1,4,4,4
+blind,5,5,0,4,4,3
+guarded,5,4,1,4,4,4

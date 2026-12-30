@@ -6,6 +6,8 @@
 
 **Comparing supplier confirmations with Odoo purchase orders?** [Try a price change during buyer review](https://github.com/emblelabs/odoo-receipt-replay/tree/main/skills/odoo-supplier-confirmation). In this second fictional exercise the order changed after the buyer opened the email. A fresh check cut the proposed increase from $6 to $3.
 
+**Can you reproduce both results?** [Run the two read-only MCP checks](https://github.com/emblelabs/.github/tree/main/buyer-review/workflow-audit) against our [saved booking counts](buyer-review/clinic-handover/fhir/evidence/summary.csv) and [purchase decisions](https://github.com/emblelabs/odoo-receipt-replay/blob/main/skills/odoo-supplier-confirmation/actions.csv). From the root of this repository, run `python3 -B buyer-review/workflow-audit/verify.py`. Add `--offline` to check the fictional records alone. [Book a 10-minute call](https://emblelabs.com/book?utm_source=github&utm_medium=referral) to discuss your own workflow.
+
 **Will the next rep see the open task?** [Check an Odoo CRM handoff](buyer-review/sources/crm/README.md). In two of six fictional Odoo trials, the new rep owned the deal but archiving the previous rep removed its open task. [Download the four studies together](https://raw.githubusercontent.com/emblelabs/.github/main/buyer-review/sources/crm/crm-handoff.zip).
 
 **Use Codex or Claude Code?** [Install one supplier check](buyer-review/install/README.md) and try the fictional records. Two help desks each got one ticket wrong. Find out which mistake the switch introduced.
