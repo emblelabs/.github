@@ -11,6 +11,8 @@
 
 [Run six fictional cases in n8n](https://github.com/emblelabs/n8n-vs-langgraph-retries/releases/tag/workflow-audit-v1) or [check the underlying records with Python](https://github.com/emblelabs/.github/tree/main/buyer-review/workflow-audit). Compare the [five appointment snapshots](https://github.com/emblelabs/.github/blob/main/buyer-review/clinic-handover/fhir/evidence/summary.csv) and the [buyer’s approval history](https://github.com/emblelabs/odoo-receipt-replay/blob/main/skills/odoo-supplier-confirmation/actions.csv). We saved the records in local Odoo and FHIR tests. The checks never connect to your systems.
 
+**Can the integration catch a bad answer?** [Run the five-case MCP client check offline](https://github.com/emblelabs/.github/blob/main/buyer-review/workflow-audit/client/README.md). A supplier promises to ship ten parts. We check what keeps the order on hold when nobody knows how many will arrive on time.
+
 For example, a support rep corrects the customer on a ticket after Sales has already opened a task. [Our proposed CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md) shows what the next rep should see and who decides which customer to contact.
 
 We tested three workflows using fictional data. [Check seven related studies against their source files](https://github.com/emblelabs/.github/blob/main/buyer-review/data/README.md#recalculate-the-findings-offline).

@@ -1,0 +1,40 @@
+{
+  "target": "loopback",
+  "sdk": "mcp 2.4.1",
+  "protocol": "2025-11-25",
+  "serverVersion": "1.0.0",
+  "outputSchemas": {
+    "audit_clinic_bookings": true,
+    "compare_odoo_confirmation": true
+  },
+  "observed": {
+    "clinic": {
+      "exclusiveMatches": 4,
+      "booked": 4,
+      "cancelled": 0
+    },
+    "custom": {
+      "exclusiveMatches": 1,
+      "booked": 3,
+      "cancelled": 1
+    },
+    "price_cut": {
+      "currentDeltaCents": -300,
+      "decision": "hold_for_review"
+    },
+    "dispatch": {
+      "shortageByDeadline": null,
+      "decision": "hold_for_review"
+    },
+    "matched": {
+      "shortageByDeadline": 0,
+      "decision": "matches_checked_fields"
+    }
+  },
+  "inMemoryControls": {
+    "missing_occupancy": "rejected",
+    "string_cents": "rejected",
+    "match_with_unknown_shortage": "rejected",
+    "exclusive_with_two_bookings": "rejected"
+  }
+}

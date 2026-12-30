@@ -1,0 +1,589 @@
+{
+  "tools": [
+    {
+      "name": "audit_clinic_bookings",
+      "title": "Check four clinic booking promises",
+      "description": "Test a fictional single-room schedule for missing, duplicated or conflicting bookings. Use a saved scenario OR up to eight simulated events. C004–C007 expect consecutive 15-minute slots from 17:00 UTC. No patient data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "checked",
+              "replaced",
+              "blind",
+              "guarded"
+            ],
+            "description": "Omit for baseline. Blind and guarded replay an old confirmation after cancellation."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "call": {
+                  "type": "string",
+                  "enum": [
+                    "C004",
+                    "C005",
+                    "C006",
+                    "C007"
+                  ]
+                },
+                "start": {
+                  "type": "string",
+                  "enum": [
+                    "17:00",
+                    "17:15",
+                    "17:30",
+                    "17:45"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "booked",
+                    "cancelled"
+                  ]
+                }
+              },
+              "required": [
+                "call",
+                "start",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8,
+            "description": "Optional synthetic replacement for a scenario. Each row is a different event."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar."
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "checked",
+              "replaced",
+              "blind",
+              "guarded",
+              "custom"
+            ]
+          },
+          "booked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "cancelled": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "exclusiveMatches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "promises": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "call": {
+                  "type": "string",
+                  "enum": [
+                    "C004",
+                    "C005",
+                    "C006",
+                    "C007"
+                  ]
+                },
+                "promised": {
+                  "type": "string",
+                  "enum": [
+                    "17:00",
+                    "17:15",
+                    "17:30",
+                    "17:45"
+                  ]
+                },
+                "saved": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "17:00",
+                      "17:15",
+                      "17:30",
+                      "17:45"
+                    ]
+                  },
+                  "maxItems": 8
+                },
+                "occupancy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8
+                },
+                "exclusive": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "call",
+                "promised",
+                "saved",
+                "occupancy",
+                "exclusive"
+              ],
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "exclusive": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "occupancy": {
+                    "const": 1
+                  },
+                  "saved": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                }
+              }
+            }
+          },
+          "referenceTrial": {
+            "type": "string",
+            "enum": [
+              "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "scenario",
+          "booked",
+          "cancelled",
+          "exclusiveMatches",
+          "promises",
+          "referenceTrial"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_odoo_confirmation",
+      "title": "Compare an Odoo order with a supplier confirmation",
+      "description": "Calculate how a buyer edit changes the price decision and whether promised deliveries meet a build deadline. Fictional quantities and integer cents only. No ERP access, approval or write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ordered": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 12,
+            "description": "Units on the order"
+          },
+          "due": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 10,
+            "description": "Units the build needs by its deadline"
+          },
+          "early": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 10,
+            "description": "Units the supplier promises by that deadline"
+          },
+          "late": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 2,
+            "description": "Units promised after it"
+          },
+          "originalCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "default": 1000,
+            "description": "Unit price when the review began, in cents"
+          },
+          "currentCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "default": 1025,
+            "description": "Unit price now on the order, in cents"
+          },
+          "offeredCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "default": 1050,
+            "description": "Supplier unit price in cents"
+          },
+          "timing": {
+            "type": "string",
+            "enum": [
+              "arrival",
+              "dispatch"
+            ],
+            "default": "arrival"
+          },
+          "revisionChanged": {
+            "type": "boolean",
+            "default": false,
+            "description": "A non-price field changed after review began"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write."
+            ]
+          },
+          "ordered": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "promised": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200000
+          },
+          "unallocatedUnits": {
+            "type": "integer",
+            "minimum": -199999,
+            "maximum": 100000
+          },
+          "shortageByDeadline": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A dispatch date leaves arrival unknown. Only a known arrival can establish zero shortage."
+          },
+          "initialDeltaCents": {
+            "type": "integer",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "currentDeltaCents": {
+            "type": "integer",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "hold_for_review",
+              "matches_checked_fields"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 4
+          },
+          "referenceTrial": {
+            "type": "string",
+            "enum": [
+              "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "ordered",
+          "promised",
+          "unallocatedUnits",
+          "shortageByDeadline",
+          "initialDeltaCents",
+          "currentDeltaCents",
+          "decision",
+          "checks",
+          "referenceTrial"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "decision": {
+              "const": "matches_checked_fields"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "shortageByDeadline": {
+              "const": 0
+            },
+            "unallocatedUnits": {
+              "const": 0
+            },
+            "initialDeltaCents": {
+              "const": 0
+            },
+            "currentDeltaCents": {
+              "const": 0
+            },
+            "checks": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "checks": {
+              "type": "array",
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "results": {
+    "clinic": {
+      "name": "audit_clinic_bookings",
+      "args": {
+        "scenario": "checked"
+      },
+      "result": {
+        "scope": "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar.",
+        "scenario": "checked",
+        "booked": 4,
+        "cancelled": 0,
+        "exclusiveMatches": 4,
+        "promises": [
+          {
+            "call": "C004",
+            "promised": "17:00",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C005",
+            "promised": "17:15",
+            "saved": [
+              "17:15"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C006",
+            "promised": "17:30",
+            "saved": [
+              "17:30"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C007",
+            "promised": "17:45",
+            "saved": [
+              "17:45"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          }
+        ],
+        "referenceTrial": "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+      }
+    },
+    "custom": {
+      "name": "audit_clinic_bookings",
+      "args": {
+        "events": [
+          {
+            "call": "C004",
+            "start": "17:00",
+            "status": "booked"
+          },
+          {
+            "call": "C005",
+            "start": "17:00",
+            "status": "booked"
+          },
+          {
+            "call": "C006",
+            "start": "17:30",
+            "status": "booked"
+          },
+          {
+            "call": "C007",
+            "start": "17:45",
+            "status": "cancelled"
+          }
+        ]
+      },
+      "result": {
+        "scope": "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar.",
+        "scenario": "custom",
+        "booked": 3,
+        "cancelled": 1,
+        "exclusiveMatches": 1,
+        "promises": [
+          {
+            "call": "C004",
+            "promised": "17:00",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 2,
+            "exclusive": false
+          },
+          {
+            "call": "C005",
+            "promised": "17:15",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 0,
+            "exclusive": false
+          },
+          {
+            "call": "C006",
+            "promised": "17:30",
+            "saved": [
+              "17:30"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C007",
+            "promised": "17:45",
+            "saved": [],
+            "occupancy": 0,
+            "exclusive": false
+          }
+        ],
+        "referenceTrial": "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+      }
+    },
+    "price_cut": {
+      "name": "compare_odoo_confirmation",
+      "args": {
+        "offeredCents": 1000
+      },
+      "result": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": -300,
+        "decision": "hold_for_review",
+        "checks": [
+          "Recheck the revised order with the buyer.",
+          "Review the remaining price difference."
+        ],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    },
+    "dispatch": {
+      "name": "compare_odoo_confirmation",
+      "args": {
+        "currentCents": 1000,
+        "offeredCents": 1000,
+        "timing": "dispatch"
+      },
+      "result": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": null,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "decision": "hold_for_review",
+        "checks": [
+          "Shipping dates cannot establish arrival by the deadline."
+        ],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    },
+    "matched": {
+      "name": "compare_odoo_confirmation",
+      "args": {
+        "currentCents": 1000,
+        "offeredCents": 1000,
+        "timing": "arrival"
+      },
+      "result": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "decision": "matches_checked_fields",
+        "checks": [],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    }
+  }
+}

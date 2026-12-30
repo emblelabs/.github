@@ -4,6 +4,8 @@ Before you give an agent permission to change bookings or orders, ask the suppli
 
 Emble Labs ran two exercises with fictional records. One replay brought a cancelled appointment back. In the other exercise a buyer edited a purchase order, cutting the remaining price decision from $6 to $3. You can check the public tools against the records below without connecting your calendar or purchasing system.
 
+**What if an agent receives an incomplete answer?** [Check the client before giving it a purchasing or booking task](client/README.md). The trial removes a room count and pairs an unknown arrival with a reported match. You can replay it offline.
+
 ## Try it in n8n
 
 [Import the workflow](https://github.com/emblelabs/n8n-vs-langgraph-retries/releases/tag/workflow-audit-v1) in a blank editor and run it manually. It sends six fictional cases to the [registered Emble Labs tools](https://registry.modelcontextprotocol.io/v0.1/servers/com.emblelabs%2Fworkflow-audit/versions/1.0.0) using the built-in MCP Client. Keep real records out.

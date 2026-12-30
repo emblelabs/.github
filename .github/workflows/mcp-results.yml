@@ -1,0 +1,36 @@
+name: Replay the five recorded MCP results offline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - buyer-review/workflow-audit/client/**
+      - .github/workflows/mcp-results.yml
+
+permissions: {}
+
+jobs:
+  results:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Read the public source without credentials
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install the SDK in a temporary environment
+        working-directory: buyer-review/workflow-audit/client
+        run: |
+          set -euo pipefail
+          python3.12 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --only-binary=:all: -r requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" -m pip check
+      - name: Check stored results and altered copies without invoking the service
+        working-directory: buyer-review/workflow-audit/client
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/venv/bin/python" -B offline.py | tee -a "$GITHUB_STEP_SUMMARY"
